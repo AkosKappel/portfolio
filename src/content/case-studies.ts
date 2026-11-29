@@ -281,11 +281,11 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "wydo",
     summary: {
-      en: "App for finding sports activities and people to play with. I started the Android and iOS app and the web app and wrote the largest share of both.",
-      sk: "Aplikácia na hľadanie športových aktivít a ľudí na hru. Založil som aplikáciu pre Android a iOS aj webovú aplikáciu a napísal najväčšiu časť oboch.",
-      de: "App, um Sportaktivitäten und Mitspieler zu finden. Ich habe die Android- und iOS-App und die Web-App begonnen und den größten Teil von beiden geschrieben.",
-      cs: "Aplikace pro hledání sportovních aktivit a lidí na hru. Založil jsem aplikaci pro Android a iOS i webovou aplikaci a napsal největší část obou.",
-      hu: "Alkalmazás sporttevékenységek és játszótársak kereséséhez. Én indítottam az Android- és iOS-alkalmazást és a webes alkalmazást, és mindkettő legnagyobb részét én írtam.",
+      en: "App for finding sports activities and people to play with. I work on the Android and iOS app and the web app in a team of three.",
+      sk: "Aplikácia na hľadanie športových aktivít a ľudí na hru. V trojčlennom tíme sa podieľam na vývoji aplikácie pre Android a iOS aj webovej aplikácie.",
+      de: "App, um Sportaktivitäten und Mitspieler zu finden. Im Dreierteam arbeite ich an der Android- und iOS-App und an der Web-App.",
+      cs: "Aplikace pro hledání sportovních aktivit a lidí na hru. V týmu tří se podílím na vývoji aplikace pro Android a iOS i webové aplikace.",
+      hu: "Alkalmazás sporttevékenységek és játszótársak kereséséhez. Egy háromfős csapatban az Android- és iOS-alkalmazáson és a webes alkalmazáson dolgozom.",
     },
     description: [
       {
@@ -296,11 +296,11 @@ export const caseStudies: CaseStudy[] = [
         hu: "A WYDO segít a közeli sporttevékenységek megtalálásában, csoportokhoz csatlakozni és játszótársakat találni. Androidon, iOS-en és a weben fut négy nyelven, Kotlin és Spring Boot backenddel.",
       },
       {
-        en: "I started the mobile app in Kotlin Multiplatform in February 2026 and later the React web app, and I wrote the largest share of both. I also built the promo site and added backend features in Spring Boot. The team has 3 developers.",
-        sk: "Mobilnú aplikáciu v Kotlin Multiplatform som založil vo februári 2026, neskôr aj webovú aplikáciu v Reacte, a napísal som najväčšiu časť oboch. Postavil som aj promo stránku a pridával funkcie do backendu v Spring Boote. Tím má 3 vývojárov.",
-        de: "Ich habe die mobile App in Kotlin Multiplatform im Februar 2026 begonnen, später die React-Web-App, und den größten Teil von beiden geschrieben. Außerdem habe ich die Promo-Website gebaut und Backend-Funktionen in Spring Boot ergänzt. Das Team hat 3 Entwickler.",
-        cs: "Mobilní aplikaci v Kotlin Multiplatform jsem založil v únoru 2026, později i webovou aplikaci v Reactu, a napsal jsem největší část obou. Postavil jsem také promo stránku a přidával funkce do backendu ve Spring Bootu. Tým má 3 vývojáře.",
-        hu: "A mobilalkalmazást Kotlin Multiplatformban 2026 februárjában indítottam, később a React webes alkalmazást is, és mindkettő legnagyobb részét én írtam. Én készítettem a promóciós oldalt is, és Spring Bootban backendfunkciókat adtam hozzá. A csapat 3 fejlesztőből áll.",
+        en: "Since February 2026 I have worked on the mobile app in Kotlin Multiplatform, and later also on the React web app. I also built the promo site and added backend features in Spring Boot. The team has 3 developers.",
+        sk: "Od februára 2026 pracujem na mobilnej aplikácii v Kotlin Multiplatform, neskôr aj na webovej aplikácii v Reacte. Postavil som aj promo stránku a pridával funkcie do backendu v Spring Boote. Tím má 3 vývojárov.",
+        de: "Seit Februar 2026 arbeite ich an der mobilen App in Kotlin Multiplatform, später auch an der React-Web-App. Außerdem habe ich die Promo-Website gebaut und Backend-Funktionen in Spring Boot ergänzt. Das Team hat 3 Entwickler.",
+        cs: "Od února 2026 pracuji na mobilní aplikaci v Kotlin Multiplatform, později i na webové aplikaci v Reactu. Postavil jsem také promo stránku a přidával funkce do backendu ve Spring Bootu. Tým má 3 vývojáře.",
+        hu: "2026 februárja óta dolgozom a Kotlin Multiplatformos mobilalkalmazáson, később a React webes alkalmazáson is. Én készítettem a promóciós oldalt is, és Spring Bootban backendfunkciókat adtam hozzá. A csapat 3 fejlesztőből áll.",
       },
     ],
     facts: [

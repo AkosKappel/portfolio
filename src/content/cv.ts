@@ -44,11 +44,11 @@ export const cv = {
           hu: "Felhasználói panaszok után felgyorsítottam a Core3 leglassabb oldalait: egy projekt megnyitása 2+ s és 300+ lekérdezés volt. N+1 lekérdezések javítása, gyorsítótár, háttérbetöltés.",
         },
         {
-          en: "Started the **WYDO** sports app in Kotlin Multiplatform and its React web app; top contributor in a team of 3.",
-          sk: "Založil som športovú aplikáciu **WYDO** v Kotlin Multiplatform aj jej web v Reacte; hlavný vývojár v tíme troch.",
-          de: "Die Sport-App **WYDO** in Kotlin Multiplatform und ihre React-Web-App gestartet; Hauptentwickler im Dreierteam.",
-          cs: "Založil jsem sportovní aplikaci **WYDO** v Kotlin Multiplatform i její web v Reactu; hlavní vývojář v týmu tří.",
-          hu: "Elindítottam a **WYDO** sportalkalmazást Kotlin Multiplatformban és a React webappját; fő fejlesztő egy háromfős csapatban.",
+          en: "Worked on the **WYDO** sports app in Kotlin Multiplatform and its React web app in a team of 3.",
+          sk: "Podieľal som sa na vývoji športovej aplikácie **WYDO** v Kotlin Multiplatform a jej webu v Reacte v trojčlennom tíme.",
+          de: "An der Sport-App **WYDO** in Kotlin Multiplatform und ihrer React-Web-App im Dreierteam mitentwickelt.",
+          cs: "Podílel jsem se na vývoji sportovní aplikace **WYDO** v Kotlin Multiplatform a jejího webu v Reactu v týmu tří.",
+          hu: "Részt vettem a **WYDO** sportalkalmazás Kotlin Multiplatformos és React webes verziójának fejlesztésében egy háromfős csapatban.",
         },
         {
           en: "Built the **CleanEEG** web app from scratch, including a WebGL viewer that compares raw and cleaned brain signals (EEG), and the frontend of **BDAP**, an analytics dashboard for an enterprise client.",
