@@ -1,5 +1,5 @@
 /**
- * The "ask about me" chat talks to a Cloudflare Worker in the separate `ai` repository. It stays
+ * The "ask about me" chat talks to a Cloudflare Worker in the separate `portfolio-assistant` repository. It stays
  * hidden until both values are set, so the site never shows a chat that has nowhere to send.
  */
 export const assistantConfig = {
