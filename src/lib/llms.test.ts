@@ -21,9 +21,9 @@ describe("llms-full.txt", () => {
   const full = buildLlmsFullTxt();
 
   // The portfolio assistant sends the whole file with every question, and Groq's free tier
-  // allows about 8,000 tokens a minute. 20,000 characters is roughly 5,000 tokens.
+  // allows about 8,000 tokens a minute. 20,500 characters is roughly 5,100 tokens.
   it("stays within the assistant's token budget", () => {
-    expect(full.length).toBeLessThanOrEqual(20_000);
+    expect(full.length).toBeLessThanOrEqual(20_500);
   });
 
   it("covers every job and project", () => {

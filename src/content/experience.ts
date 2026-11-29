@@ -24,11 +24,11 @@ export const jobs: Job[] = [
     },
     start: "2025-02",
     summary: {
-      en: "I work on several client products at once, in teams of two to eight developers, across web, mobile and backend. I joined as an Elixir developer and now work mostly with React, TypeScript and Kotlin.",
-      sk: "Pracujem na viacerých produktoch pre klientov naraz, v tímoch od dvoch do ôsmich vývojárov, naprieč webom, mobilom aj backendom. Nastúpil som ako vývojár v Elixire a dnes pracujem hlavne s Reactom, TypeScriptom a Kotlinom.",
-      de: "Ich arbeite gleichzeitig an mehreren Kundenprodukten, in Teams von zwei bis acht Entwicklern, über Web, Mobile und Backend hinweg. Ich habe als Elixir-Entwickler angefangen und arbeite heute vor allem mit React, TypeScript und Kotlin.",
-      cs: "Pracuji na několika produktech pro klienty zároveň, v týmech od dvou do osmi vývojářů, napříč webem, mobilem i backendem. Nastoupil jsem jako vývojář v Elixiru a dnes pracuji hlavně s Reactem, TypeScriptem a Kotlinem.",
-      hu: "Egyszerre több ügyfélterméken dolgozom, két-nyolc fős fejlesztőcsapatokban, weben, mobilon és backenden egyaránt. Elixir-fejlesztőként kezdtem, ma főleg Reacttal, TypeScripttel és Kotlinnal dolgozom.",
+      en: "I work on several client products at once, in teams of two to eight developers, across web, mobile and backend. I joined as an Elixir developer and now work mostly with React, TypeScript and Kotlin, with AI agents and tools such as Claude Code and Codex every day.",
+      sk: "Pracujem na viacerých produktoch pre klientov naraz, v tímoch od dvoch do ôsmich vývojárov, naprieč webom, mobilom aj backendom. Nastúpil som ako vývojár v Elixire a dnes pracujem hlavne s Reactom, TypeScriptom a Kotlinom, každý deň aj s AI agentmi a nástrojmi ako Claude Code a Codex.",
+      de: "Ich arbeite gleichzeitig an mehreren Kundenprodukten, in Teams von zwei bis acht Entwicklern, über Web, Mobile und Backend hinweg. Ich habe als Elixir-Entwickler angefangen und arbeite heute vor allem mit React, TypeScript und Kotlin, jeden Tag auch mit KI-Agenten und Tools wie Claude Code und Codex.",
+      cs: "Pracuji na několika produktech pro klienty zároveň, v týmech od dvou do osmi vývojářů, napříč webem, mobilem i backendem. Nastoupil jsem jako vývojář v Elixiru a dnes pracuji hlavně s Reactem, TypeScriptem a Kotlinem, každý den i s AI agenty a nástroji jako Claude Code a Codex.",
+      hu: "Egyszerre több ügyfélterméken dolgozom, két-nyolc fős fejlesztőcsapatokban, weben, mobilon és backenden egyaránt. Elixir-fejlesztőként kezdtem, ma főleg Reacttal, TypeScripttel és Kotlinnal dolgozom, és minden nap AI ágenseket és eszközöket is használok, például a Claude Code-ot és a Codexet.",
     },
     items: [
       {
