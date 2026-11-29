@@ -26,7 +26,8 @@ export function PdfViewer({
     <iframe
       src={`${src}#view=FitH&navpanes=0`}
       title={title}
-      className="h-[85vh] w-full rounded-xl border border-line bg-surface"
+      // One A4 page (297 / 210) at the frame's width plus the viewer's toolbar, so a one-page CV needs no scrollbar.
+      className="h-[calc(100cqw*297/210+4rem)] w-full rounded-xl border border-line bg-surface"
     />
   );
 }

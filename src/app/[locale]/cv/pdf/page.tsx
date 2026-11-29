@@ -55,7 +55,7 @@ export default async function CvPdfPage({ params }: PageProps<"/[locale]/cv/pdf"
           {t("webVersion")}
         </Link>
       </div>
-      <div className="mt-8 max-w-4xl">
+      <div className="@container mt-8 max-w-4xl">
         <PdfViewer src={cv.href} title={t("viewer")}>
           <div className="grid gap-4">
             {cv.pages.map((src, index) => (
