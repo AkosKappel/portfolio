@@ -234,7 +234,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {t("currentRole", {
               role: currentJob.role,
               company: currentJob.company,
-              start: formatMonth(currentJob.start, locale),
+              start: formatMonth(currentJob.start, locale, "genitive"),
             })}
           </p>
           <p className="mt-4 text-sm font-medium text-muted">{t("earlier")}</p>

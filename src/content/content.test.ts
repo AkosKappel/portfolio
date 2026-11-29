@@ -164,8 +164,10 @@ describe("skills", () => {
 describe("format", () => {
   it("formats months and ranges", () => {
     expect(formatMonth("2024-06", "en")).toBe("Jun 2024");
-    expect(formatMonth("2024-06", "sk")).toBe("06/2024");
-    expect(formatMonth("2024-06", "cs")).toBe("06/2024");
+    expect(formatMonth("2024-06", "sk")).toBe("jún 2024");
+    expect(formatMonth("2024-06", "cs")).toBe("červen 2024");
+    expect(formatMonth("2025-02", "sk", "genitive")).toBe("februára 2025");
+    expect(formatMonth("2025-02", "cs", "genitive")).toBe("února 2025");
     expect(monthsBetween("2024-06", "2025-01")).toBe(8);
     expect(yearRange(2021, 2026)).toBe("2021 – 2026");
     expect(yearRange(2024)).toBe("2024");
