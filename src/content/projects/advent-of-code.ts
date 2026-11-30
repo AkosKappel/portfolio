@@ -4,11 +4,11 @@ export const adventOfCode: Project = {
   slug: "advent-of-code",
   title: "Advent of Code",
   summary: {
-    en: "All 374 stars from 2018 to 2025, in a different language every year, tested in CI and shown on an advent calendar dashboard.",
-    sk: "Všetkých 374 hviezd z rokov 2018 až 2025, každý rok v inom jazyku, testované v CI a zobrazené na nástenke v podobe adventného kalendára.",
-    de: "Alle 374 Sterne von 2018 bis 2025, jedes Jahr in einer anderen Sprache, in CI getestet und auf einem Dashboard im Stil eines Adventskalenders dargestellt.",
-    cs: "Všech 374 hvězd z let 2018 až 2025, každý rok v jiném jazyce, testované v CI a zobrazené na nástěnce v podobě adventního kalendáře.",
-    hu: "Mind a 374 csillag 2018 és 2025 között, minden évben más nyelven, CI-ban tesztelve és egy adventi naptár formájú dashboardon bemutatva.",
+    en: "Every puzzle from 2015 to 2025, in a different language every year, tested in CI and shown on an advent calendar dashboard.",
+    sk: "Všetky úlohy z rokov 2015 až 2025, každý rok v inom jazyku, testované v CI a zobrazené na nástenke v podobe adventného kalendára.",
+    de: "Alle Rätsel von 2015 bis 2025, jedes Jahr in einer anderen Sprache, in CI getestet und auf einem Dashboard im Stil eines Adventskalenders dargestellt.",
+    cs: "Všechny úlohy z let 2015 až 2025, každý rok v jiném jazyce, testované v CI a zobrazené na nástěnce v podobě adventního kalendáře.",
+    hu: "Minden feladvány 2015 és 2025 között, minden évben más nyelven, CI-ban tesztelve és egy adventi naptár formájú dashboardon bemutatva.",
   },
   description: [
     {
@@ -19,11 +19,11 @@ export const adventOfCode: Project = {
       hu: "Az Advent of Code Eric Wastl évente megrendezett eseménye: december 1-jétől minden nap megnyílik egy új programozási feladvány, mindegyik két részből áll, a második az első egy csavaros változata. A feladványok egyszerűen indulnak, majd gráfkeresésbe, szimulációba, dinamikus programozásba és számelméletbe torkollanak, gyakran olyan nagy bemenetekkel, hogy a naiv megközelítés nem elég.",
     },
     {
-      en: "I use it to learn a new language each December, and I went back to finish the earlier years too: Go for 2018, Java for 2019, Kotlin for 2020, Python for 2021, TypeScript for 2022, JavaScript for 2023, C# for 2024 and Elixir for 2025. Every puzzle of all eight years is solved, 374 stars in total.",
-      sk: "Využívam ho na to, aby som sa každý december naučil nový jazyk, a dokončil som aj staršie ročníky: Go pre 2018, Java pre 2019, Kotlin pre 2020, Python pre 2021, TypeScript pre 2022, JavaScript pre 2023, C# pre 2024 a Elixir pre 2025. Vyriešené sú všetky úlohy všetkých ôsmich ročníkov, spolu 374 hviezd.",
-      de: "Ich nutze es, um jeden Dezember eine neue Sprache zu lernen, und habe auch die früheren Jahre nachgeholt: Go für 2018, Java für 2019, Kotlin für 2020, Python für 2021, TypeScript für 2022, JavaScript für 2023, C# für 2024 und Elixir für 2025. Jedes Rätsel aller acht Jahre ist gelöst, insgesamt 374 Sterne.",
-      cs: "Využívám ho k tomu, abych se každý prosinec naučil nový jazyk, a dokončil jsem i starší ročníky: Go pro 2018, Java pro 2019, Kotlin pro 2020, Python pro 2021, TypeScript pro 2022, JavaScript pro 2023, C# pro 2024 a Elixir pro 2025. Vyřešené jsou všechny úlohy všech osmi ročníků, celkem 374 hvězd.",
-      hu: "Arra használom, hogy minden decemberben megtanuljak egy új nyelvet, és a korábbi éveket is utólag befejeztem: Go 2018-ra, Java 2019-re, Kotlin 2020-ra, Python 2021-re, TypeScript 2022-re, JavaScript 2023-ra, C# 2024-re és Elixir 2025-re. Mind a nyolc év minden feladványa megoldva, összesen 374 csillag.",
+      en: "I use it to learn a new language each December, and I went back to finish the earlier years too: C for 2015, C++ for 2016, Rust for 2017, Go for 2018, Java for 2019, Kotlin for 2020, Python for 2021, TypeScript for 2022, JavaScript for 2023, C# for 2024 and Elixir for 2025.",
+      sk: "Využívam ho na to, aby som sa každý december naučil nový jazyk, a dokončil som aj staršie ročníky: C pre 2015, C++ pre 2016, Rust pre 2017, Go pre 2018, Java pre 2019, Kotlin pre 2020, Python pre 2021, TypeScript pre 2022, JavaScript pre 2023, C# pre 2024 a Elixir pre 2025.",
+      de: "Ich nutze es, um jeden Dezember eine neue Sprache zu lernen, und habe auch die früheren Jahre nachgeholt: C für 2015, C++ für 2016, Rust für 2017, Go für 2018, Java für 2019, Kotlin für 2020, Python für 2021, TypeScript für 2022, JavaScript für 2023, C# für 2024 und Elixir für 2025.",
+      cs: "Využívám ho k tomu, abych se každý prosinec naučil nový jazyk, a dokončil jsem i starší ročníky: C pro 2015, C++ pro 2016, Rust pro 2017, Go pro 2018, Java pro 2019, Kotlin pro 2020, Python pro 2021, TypeScript pro 2022, JavaScript pro 2023, C# pro 2024 a Elixir pro 2025.",
+      hu: "Arra használom, hogy minden decemberben megtanuljak egy új nyelvet, és a korábbi éveket is utólag befejeztem: C 2015-re, C++ 2016-ra, Rust 2017-re, Go 2018-ra, Java 2019-re, Kotlin 2020-ra, Python 2021-re, TypeScript 2022-re, JavaScript 2023-ra, C# 2024-re és Elixir 2025-re.",
     },
     {
       en: "Each year is a self-contained project with that language's usual tooling and tests. A GitHub Pages dashboard shows every puzzle as a door of an advent calendar, with links to the puzzle, the solution and its tests.",
@@ -35,11 +35,11 @@ export const adventOfCode: Project = {
   ],
   features: [
     {
-      en: "Advent calendar of all eight years, where the fill of each door shows how long the solution is",
-      sk: "Adventný kalendár všetkých ôsmich ročníkov, v ktorom výplň okienka ukazuje dĺžku riešenia",
-      de: "Adventskalender aller acht Jahre, in dem die Füllung jedes Türchens zeigt, wie lang die Lösung ist",
-      cs: "Adventní kalendář všech osmi ročníků, ve kterém výplň okénka ukazuje délku řešení",
-      hu: "Mind a nyolc év adventi naptára, ahol az ablakok kitöltése a megoldás hosszát mutatja",
+      en: "Advent calendar of every year, where the fill of each door shows how long the solution is",
+      sk: "Adventný kalendár všetkých ročníkov, v ktorom výplň okienka ukazuje dĺžku riešenia",
+      de: "Adventskalender aller Jahre, in dem die Füllung jedes Türchens zeigt, wie lang die Lösung ist",
+      cs: "Adventní kalendář všech ročníků, ve kterém výplň okénka ukazuje délku řešení",
+      hu: "Az összes év adventi naptára, ahol az ablakok kitöltése a megoldás hosszát mutatja",
     },
     {
       en: "Hover or click a door to preview the puzzle and open its solution; the arrow keys work too",
@@ -72,11 +72,11 @@ export const adventOfCode: Project = {
       hu: "Minden napot a feladvány példáin és a saját bemenetemen is tesztelek",
     },
     {
-      en: "One GitHub Actions workflow per year runs the example tests with that language's test framework: go test, JUnit, Kotlin test, pytest, Jest, NUnit and ExUnit",
-      sk: "Pre každý ročník jeden GitHub Actions workflow spúšťa testy na príkladoch v testovacom nástroji daného jazyka: go test, JUnit, Kotlin test, pytest, Jest, NUnit a ExUnit",
-      de: "Ein GitHub Actions-Workflow pro Jahr führt die Beispieltests mit dem Test-Framework der jeweiligen Sprache aus: go test, JUnit, Kotlin test, pytest, Jest, NUnit und ExUnit",
-      cs: "Pro každý ročník jeden GitHub Actions workflow spouští testy na příkladech v testovacím nástroji daného jazyka: go test, JUnit, Kotlin test, pytest, Jest, NUnit a ExUnit",
-      hu: "Évente egy GitHub Actions workflow futtatja a példateszteket az adott nyelv tesztkeretrendszerével: go test, JUnit, Kotlin test, pytest, Jest, NUnit és ExUnit",
+      en: "One GitHub Actions workflow per year runs the example tests with that language's test tooling: Make for C, cargo test, go test, JUnit, Kotlin test, pytest, Jest, NUnit and ExUnit",
+      sk: "Pre každý ročník jeden GitHub Actions workflow spúšťa testy na príkladoch v testovacom nástroji daného jazyka: Make pre C, cargo test, go test, JUnit, Kotlin test, pytest, Jest, NUnit a ExUnit",
+      de: "Ein GitHub Actions-Workflow pro Jahr führt die Beispieltests mit den Test-Tools der jeweiligen Sprache aus: Make für C, cargo test, go test, JUnit, Kotlin test, pytest, Jest, NUnit und ExUnit",
+      cs: "Pro každý ročník jeden GitHub Actions workflow spouští testy na příkladech v testovacím nástroji daného jazyka: Make pro C, cargo test, go test, JUnit, Kotlin test, pytest, Jest, NUnit a ExUnit",
+      hu: "Évente egy GitHub Actions workflow futtatja a példateszteket az adott nyelv teszteszközeivel: C-hez Make, cargo test, go test, JUnit, Kotlin test, pytest, Jest, NUnit és ExUnit",
     },
     {
       en: "A Python script builds the dashboard from the README and the solution files, and a workflow deploys it on every push",
@@ -96,8 +96,11 @@ export const adventOfCode: Project = {
   kind: "personal",
   areas: ["challenges"],
   year: 2022,
-  until: 2025,
+  until: 2026,
   stack: [
+    "C",
+    "C++",
+    "Rust",
     "Python",
     "Kotlin",
     "TypeScript",
