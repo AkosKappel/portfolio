@@ -128,15 +128,19 @@ function addCommit(
   }
 }
 
-/** `fetch` that retries dropped connections, which long paginated runs hit now and then. */
+/**
+ * `fetch` that retries dropped connections and server errors (GitHub answers some with an HTML
+ * gateway page), which long paginated runs hit now and then.
+ */
 async function request(url: string, init?: RequestInit, attempts = 3): Promise<Response> {
   try {
-    return await fetch(url, init);
+    const response = await fetch(url, init);
+    if (response.status < 500 || attempts <= 1) return response;
   } catch (error) {
     if (attempts <= 1) throw error;
-    await new Promise((done) => setTimeout(done, 2000));
-    return request(url, init, attempts - 1);
   }
+  await new Promise((done) => setTimeout(done, 2000));
+  return request(url, init, attempts - 1);
 }
 
 /** File extensions to GitHub's language names, so local clones and GitHub agree. */
@@ -184,8 +188,9 @@ async function github(): Promise<Collected> {
       headers: { Authorization: `bearer ${token}` },
       body: JSON.stringify({ query: text, variables }),
     });
+    if (!response.ok) throw new Error(`GitHub: ${response.status} ${response.statusText}`);
     const body = await response.json();
-    if (!response.ok || body.errors) throw new Error(`GitHub: ${JSON.stringify(body.errors)}`);
+    if (body.errors) throw new Error(`GitHub: ${JSON.stringify(body.errors)}`);
     return body.data;
   }
 
