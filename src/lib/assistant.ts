@@ -80,10 +80,10 @@ export function splitFollowUps(answer: string): { text: string; followUps: strin
   const lines = answer.trimEnd().split("\n");
   const last = lines.at(-1) ?? "";
   if (!/^\s*>/.test(last)) return { text: answer, followUps: [] };
+  // Models sometimes repeat the ">>" before every question, so it is removed from each one.
   const followUps = last
-    .replace(/^\s*>+/, "")
     .split("|")
-    .map((question) => question.trim())
+    .map((question) => question.replace(/^\s*>+/, "").trim())
     .filter((question) => question.length > 0 && question.length <= MAX_FOLLOW_UP_CHARS)
     .slice(0, 3);
   return { text: lines.slice(0, -1).join("\n").trimEnd(), followUps };

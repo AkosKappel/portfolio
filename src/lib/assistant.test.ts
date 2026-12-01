@@ -65,6 +65,13 @@ describe("splitFollowUps", () => {
     });
   });
 
+  it("removes a marker the model repeats before each question", () => {
+    expect(splitFollowUps("He works at IGT.\n>> Since when? | >> Remote?").followUps).toEqual([
+      "Since when?",
+      "Remote?",
+    ]);
+  });
+
   it("hides a follow-up line that is still streaming in", () => {
     expect(splitFollowUps("He works at IGT.\n>")).toEqual({
       text: "He works at IGT.",
