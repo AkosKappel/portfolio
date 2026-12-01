@@ -262,11 +262,11 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       hu: "AI ágensek, ellenőrizve",
     },
     text: {
-      en: "I use AI coding agents as a tool: I plan the work, build it with their help and review every change. Their code goes through the same tests, linting and review as mine.",
-      sk: "AI agentov používam ako nástroj: prácu naplánujem, vytvorím ju s ich pomocou a každú zmenu skontrolujem. Ich kód prechádza rovnakými testami, lintingom a review ako môj.",
-      de: "KI-Coding-Agenten nutze ich als Werkzeug: Ich plane die Arbeit, setze sie mit ihrer Hilfe um und prüfe jede Änderung. Ihr Code durchläuft dieselben Tests, dasselbe Linting und Review wie meiner.",
-      cs: "AI agenty používám jako nástroj: práci naplánuji, vytvořím ji s jejich pomocí a každou změnu zkontroluji. Jejich kód prochází stejnými testy, lintingem a review jako můj.",
-      hu: "Az AI kódoló ágenseket eszközként használom: megtervezem a munkát, a segítségükkel elkészítem, és minden változtatást átnézek. Az ő kódjuk ugyanazokon a teszteken, lintingen és review-n megy át, mint az enyém.",
+      en: "I use AI coding agents as a tool: I plan the work, build it with their help and review every change. They work inside a setup I keep: written project rules, a backlog that carries the state between sessions, one task at a time, and the same tests, linting and review as my own code.",
+      sk: "AI agentov používam ako nástroj: prácu naplánujem, vytvorím ju s ich pomocou a každú zmenu skontrolujem. Pracujú v prostredí, ktoré udržiavam: spísané pravidlá projektu, backlog, ktorý nesie stav medzi reláciami, jedna úloha naraz a rovnaké testy, linting a review ako pri mojom kóde.",
+      de: "KI-Coding-Agenten nutze ich als Werkzeug: Ich plane die Arbeit, setze sie mit ihrer Hilfe um und prüfe jede Änderung. Sie arbeiten in einem Rahmen, den ich pflege: schriftliche Projektregeln, ein Backlog, der den Stand zwischen Sitzungen festhält, eine Aufgabe nach der anderen und dieselben Tests, dasselbe Linting und Review wie bei meinem eigenen Code.",
+      cs: "AI agenty používám jako nástroj: práci naplánuji, vytvořím ji s jejich pomocí a každou změnu zkontroluji. Pracují v prostředí, které udržuji: sepsaná pravidla projektu, backlog, který nese stav mezi relacemi, jeden úkol najednou a stejné testy, linting a review jako u mého kódu.",
+      hu: "Az AI kódoló ágenseket eszközként használom: megtervezem a munkát, a segítségükkel elkészítem, és minden változtatást átnézek. Egy általam karbantartott keretben dolgoznak: leírt projektszabályok, egy backlog, amely a munkamenetek között megőrzi az állapotot, egyszerre egy feladat, és ugyanazok a tesztek, linting és review, mint a saját kódomnál.",
     },
   },
 ];
