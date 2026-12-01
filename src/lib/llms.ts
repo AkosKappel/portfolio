@@ -96,9 +96,11 @@ export function buildLlmsFullTxt() {
     return `### ${project.title} (${yearRange(project.year, project.until)}, ${project.kind})\n\n${t(project.summary)}${role}\n\nStack: ${project.stack.join(", ")}\n\n${links.join("\n")}`;
   });
 
-  const about = site.about.map(
-    (section) => `### ${t(section.title)}\n\n${section.paragraphs.map(t).join("\n\n")}`,
-  );
+  // "How I got here" retells the Experience and Education sections below, and the file has to
+  // stay within the assistant's token budget.
+  const about = site.about
+    .filter((section) => section.id !== "how-i-got-here")
+    .map((section) => `### ${t(section.title)}\n\n${section.paragraphs.map(t).join("\n\n")}`);
 
   return `${header()}
 
