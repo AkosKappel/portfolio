@@ -1,9 +1,10 @@
 import { ArrowRight, Briefcase, ExternalLink, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { StackTimeline } from "@/components/experience/stack-timeline";
 import { AnchorHeading } from "@/components/ui/anchor-heading";
 import { Page, PageHeader } from "@/components/ui/page";
-import { StackList } from "@/components/ui/tech-badge";
+import { logoRef, StackList } from "@/components/ui/tech-badge";
 import { hasCaseStudy } from "@/content/case-studies";
 import { jobs } from "@/content/experience";
 import { pick } from "@/content/types";
@@ -11,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDuration, formatMonth } from "@/lib/format";
 import { alternates } from "@/lib/metadata";
+import { stackTimeline } from "@/lib/stack-timeline";
 
 export async function generateMetadata({
   params,
@@ -30,6 +32,14 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ex
   const tCommon = await getTranslations("common");
   const t = await getTranslations("experience");
   const duration = (start: string, end?: string) => formatDuration(start, end, tCommon);
+  const period = (start: string, end?: string) =>
+    tCommon("period", {
+      start: formatMonth(start, locale),
+      end: end ? formatMonth(end, locale) : tCommon("present"),
+    });
+  // The page is static, so the axis ends at the build month; the weekly activity commit redeploys it.
+  const timeline = stackTimeline(jobs, new Date().toISOString().slice(0, 7));
+  const tech = (name: string) => ({ name, logo: logoRef(name) });
 
   return (
     <Page>
@@ -46,6 +56,30 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ex
           </a>
         ))}
       </nav>
+      <section aria-labelledby="stack-over-time" className="mb-16">
+        <AnchorHeading
+          id="stack-over-time"
+          label={tCommon("anchor")}
+          className="text-2xl font-semibold"
+        >
+          {t("stackTitle")}
+        </AnchorHeading>
+        <p className="mt-2 mb-5 text-muted">{t("stackLead")}</p>
+        <StackTimeline
+          jobs={timeline.jobs.map((job) => ({
+            ...job,
+            period: period(job.start, job.end),
+            stack: job.stack.map(tech),
+          }))}
+          years={timeline.years}
+          filter={timeline.filter.map(tech)}
+          labels={{
+            filter: t("stackFilter"),
+            all: t("stackAll"),
+            more: t.raw("stackMore") as string,
+          }}
+        />
+      </section>
       <ol>
         {jobs.map((job) => (
           <li key={job.id} className="reveal grid gap-4 pb-16 md:grid-cols-[11rem_1fr] md:gap-10">
