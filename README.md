@@ -49,13 +49,40 @@ Personal website of Ákos Kappel, full-stack software engineer: projects and wor
 - React `ViewTransition` for route and image transitions
 - Biome for linting and formatting, Vitest for content checks, Playwright with axe for end-to-end and accessibility tests, Lighthouse CI
 
-## Development
+## Architecture
 
-Requires Node 24 (see `.nvmrc`) and pnpm 12 (pinned in `package.json` as `packageManager`).
+```mermaid
+flowchart LR
+  content["src/content + messages<br/>typed content in 5 languages"]
+  content --> build["next build<br/>static pages, sitemap, llms.txt"]
+  content --> cv["cv-latex.ts → LaTeX → PDF CV"]
+  build --> vercel["Vercel CDN"]
+  visitor(["Visitor"]) --> vercel
+  vercel -- "contact form<br/>(Server Action)" --> resend["Resend API"]
+  vercel -- "/api/demo-status<br/>(cached 5 min)" --> demos["Deployed demos<br/>home server, Vercel, Pages"]
+  visitor -- "chat (on first open)" --> worker["Cloudflare Worker<br/>portfolio-assistant"]
+  worker -- "reads" --> llms["/llms-full.txt"]
+  activity["Weekly jobs<br/>GitHub Action + home-server timer"] -- "commit activity.json" --> content
+```
+
+Everything a visitor reads is built ahead of time from `src/content/`. The only runtime parts are the contact form, the demo status check and the chat, and the site works without any of them.
+
+## Run it locally
+
+Takes about five minutes with Node 24 (see `.nvmrc`). pnpm 12 is pinned in `package.json` and comes through Corepack.
 
 ```bash
+git clone https://github.com/AkosKappel/portfolio.git && cd portfolio
+corepack enable
 pnpm install
 pnpm dev
+```
+
+Open http://localhost:3000. No environment variables are needed: without them the contact form answers with an error that points to the e-mail address, and the chat stays hidden. To check a change the way CI does:
+
+```bash
+pnpm lint && pnpm typecheck && pnpm test
+pnpm build && pnpm test:e2e
 ```
 
 | Script                                              | What it does                                                                                                   |
@@ -72,7 +99,25 @@ pnpm dev
 | `pnpm lighthouse`                                   | Lighthouse CI against the production build, with a 320 KB budget for compressed JavaScript per page            |
 | `pnpm lighthouse --config=lighthouserc.mobile.json` | Mobile Lighthouse report (throttled phone); CI shows its scores in the run summary without failing             |
 
-GitHub Actions runs all of these on every push and pull request. Vercel builds and deploys `main` to production, and every other branch and pull request to its own preview URL (linked from the pull request, behind Vercel login and marked `noindex`).
+GitHub Actions runs the checks above (lint, types, unit, end-to-end with axe, Lighthouse) on every push and pull request. Vercel builds and deploys `main` to production, and every other branch and pull request to its own preview URL (linked from the pull request, behind Vercel login and marked `noindex`).
+
+## How I use AI coding tools
+
+I build this site with AI coding agents (Claude Code) as a tool. I plan each change as a backlog item, the agent drafts it, and I read the diff before it is committed. Generated code is held to the same gates as mine:
+
+- **Tests:** Vitest checks content, translations and helpers, and fails when the generated CV LaTeX is out of date. Playwright runs every page in both themes on desktop and mobile, with axe for accessibility.
+- **Static checks:** Biome lint and format, and a strict TypeScript check, locally and in CI.
+- **Budgets:** Lighthouse CI fails a page over its performance, accessibility, SEO or JavaScript size budget.
+- **Review:** I check behaviour in the running app, not only the diff, and reject changes that add dependencies or abstractions without a clear need.
+
+`AGENTS.md` holds the rules agents follow in this repository, for example to read the bundled Next.js 16 docs before writing code, since the APIs changed after most models were trained.
+
+## What went wrong and how I fixed it
+
+- **Slow on phones.** Desktop Lighthouse was fine, mobile was not: most of the time went into React parsing and rendering the server payload after load. `/projects` repeated each technology logo's SVG paths up to three times per page and re-rendered the whole archive on the client because it read the query string. Logos now come from one cached `/tech-icons.svg` sprite through `<use>`, and the archive reads the query string with `useSyncExternalStore`, so it hydrates instead of rendering twice. CI now reports mobile scores on every run, so a regression shows up in the pull request.
+- **Animations that hid content.** The old entrance animations (framer-motion) left sections invisible in headless browsers and without JavaScript. They became CSS scroll-driven reveals that do nothing where scroll timelines are missing. The first version faded cards in, and axe flagged a half-faded card at the screen edge for low contrast, so the reveal now only rises and scales.
+- **Dead demo links.** When a cloud VM went down, several project demos linked to nothing and nobody noticed for a while. `pnpm check:links` now requests every external link in the content, and a weekly workflow runs it. It warns instead of failing, because a third-party site being down should not block a deploy.
+- **JavaScript on every page.** The JavaScript budget caught pages growing after the 404 card and the chat button were added: Next.js ships the client components of the layout and the not-found boundary with every page, even when they do not render. The chat button stays small and the panel and Turnstile load only when a visitor opens the chat. The budget was raised once, on purpose, after checking where the bytes came from.
 
 ## Contact form
 
