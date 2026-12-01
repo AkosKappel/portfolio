@@ -185,6 +185,40 @@ export const principles: { id: string; title: Text; text: Text }[] = [
     },
   },
   {
+    id: "architecture",
+    title: {
+      en: "Design before code",
+      sk: "Najprv návrh, potom kód",
+      de: "Erst entwerfen, dann coden",
+      cs: "Nejdřív návrh, pak kód",
+      hu: "Előbb terv, aztán kód",
+    },
+    text: {
+      en: "Before I write code I make sure I understand the problem and sketch the solution: the data model, the boundaries between modules and what can change later. I prefer the simple design that fits today and is easy to extend over a clever one.",
+      sk: "Kým začnem písať kód, chcem rozumieť problému a mať načrtnuté riešenie: dátový model, hranice medzi modulmi a čo sa môže neskôr zmeniť. Radšej volím jednoduchý návrh, ktorý sedí dnes a dá sa ľahko rozšíriť, než ten najdômyselnejší.",
+      de: "Bevor ich Code schreibe, will ich das Problem verstehen und die Lösung skizzieren: das Datenmodell, die Grenzen zwischen Modulen und was sich später ändern kann. Ich wähle lieber das einfache Design, das heute passt und sich leicht erweitern lässt, als ein raffiniertes.",
+      cs: "Než začnu psát kód, chci rozumět problému a mít načrtnuté řešení: datový model, hranice mezi moduly a co se může později změnit. Raději volím jednoduchý návrh, který sedí dnes a dá se snadno rozšířit, než ten nejdůmyslnější.",
+      hu: "Mielőtt kódot írok, meg akarom érteni a problémát és felvázolni a megoldást: az adatmodellt, a modulok közötti határokat és azt, mi változhat később. Inkább az egyszerű tervet választom, amely ma megfelel és könnyen bővíthető, mint a túl okosat.",
+    },
+  },
+  {
+    id: "apis",
+    title: {
+      en: "Clear APIs and types",
+      sk: "Jasné API a typy",
+      de: "Klare APIs und Typen",
+      cs: "Jasná API a typy",
+      hu: "Tiszta API-k és típusok",
+    },
+    text: {
+      en: "I design REST APIs around resources with predictable errors, and share types or schemas between the client and the server, for example one Zod schema for a form and its endpoint. Strict TypeScript and Kotlin catch a whole class of bugs before they run.",
+      sk: "REST API navrhujem okolo zdrojov s predvídateľnými chybami a typy alebo schémy zdieľam medzi klientom a serverom, napríklad jednu Zod schému pre formulár aj jeho endpoint. Prísny TypeScript a Kotlin zachytia celú skupinu chýb ešte pred spustením.",
+      de: "REST-APIs entwerfe ich rund um Ressourcen mit vorhersehbaren Fehlern und teile Typen oder Schemas zwischen Client und Server, etwa ein Zod-Schema für ein Formular und seinen Endpunkt. Striktes TypeScript und Kotlin fangen eine ganze Klasse von Fehlern ab, bevor der Code läuft.",
+      cs: "REST API navrhuji kolem zdrojů s předvídatelnými chybami a typy nebo schémata sdílím mezi klientem a serverem, například jedno Zod schéma pro formulář i jeho endpoint. Přísný TypeScript a Kotlin zachytí celou skupinu chyb ještě před spuštěním.",
+      hu: "A REST API-kat erőforrások köré tervezem, kiszámítható hibákkal, a típusokat vagy sémákat pedig megosztom a kliens és a szerver között, például egy Zod sémát az űrlapnak és a végpontjának. A szigorú TypeScript és Kotlin a hibák egész csoportját elkapja még futás előtt.",
+    },
+  },
+  {
     id: "ux",
     title: {
       en: "Good UX in the details",
@@ -219,6 +253,23 @@ export const principles: { id: string; title: Text; text: Text }[] = [
     },
   },
   {
+    id: "security",
+    title: {
+      en: "Secure by default",
+      sk: "Bezpečné od základu",
+      de: "Sicher von Grund auf",
+      cs: "Bezpečné od základu",
+      hu: "Alapból biztonságos",
+    },
+    text: {
+      en: "I validate input at every boundary, check permissions on the server and not only in the interface, and keep secrets out of the code. Sign-in uses proven libraries with JWT, passkeys and roles, and public forms get rate limits and a Content Security Policy.",
+      sk: "Vstupy overujem na každej hranici, oprávnenia kontrolujem na serveri, nie iba v rozhraní, a tajné kľúče držím mimo kódu. Prihlasovanie stavia na overených knižniciach s JWT, passkeys a rolami a verejné formuláre majú obmedzenie počtu požiadaviek a Content Security Policy.",
+      de: "Eingaben prüfe ich an jeder Grenze, Berechtigungen auf dem Server und nicht nur in der Oberfläche, und Secrets halte ich aus dem Code heraus. Die Anmeldung setzt auf bewährte Bibliotheken mit JWT, Passkeys und Rollen, öffentliche Formulare bekommen Rate Limits und eine Content Security Policy.",
+      cs: "Vstupy ověřuji na každé hranici, oprávnění kontroluji na serveru, ne jen v rozhraní, a tajné klíče držím mimo kód. Přihlašování staví na ověřených knihovnách s JWT, passkeys a rolemi a veřejné formuláře mají omezení počtu požadavků a Content Security Policy.",
+      hu: "A bemenetet minden határon ellenőrzöm, a jogosultságokat a szerveren is, nem csak a felületen, a titkos kulcsokat pedig a kódon kívül tartom. A bejelentkezés bevált könyvtárakra épül JWT-vel, passkeyekkel és szerepkörökkel, a nyilvános űrlapok pedig kérésszám-korlátot és Content Security Policyt kapnak.",
+    },
+  },
+  {
     id: "quality",
     title: {
       en: "Tested and reviewed",
@@ -236,6 +287,40 @@ export const principles: { id: string; title: Text; text: Text }[] = [
     },
   },
   {
+    id: "i18n",
+    title: {
+      en: "Ready for every language",
+      sk: "Pripravené pre každý jazyk",
+      de: "Bereit für jede Sprache",
+      cs: "Připravené pro každý jazyk",
+      hu: "Minden nyelvre felkészítve",
+    },
+    text: {
+      en: "I keep all text out of the code from the start, with proper plural rules and dates, numbers and currencies formatted for each locale. This site runs in five languages, and a test fails when a translation is missing.",
+      sk: "Všetky texty držím od začiatku mimo kódu, so správnymi pravidlami pre množné číslo a s dátumami, číslami a menami formátovanými podľa jazyka. Táto stránka beží v piatich jazykoch a test zlyhá, keď niektorý preklad chýba.",
+      de: "Alle Texte halte ich von Anfang an aus dem Code heraus, mit korrekten Pluralregeln und Datums-, Zahlen- und Währungsformaten je Sprache. Diese Website läuft in fünf Sprachen, und ein Test schlägt fehl, wenn eine Übersetzung fehlt.",
+      cs: "Všechny texty držím od začátku mimo kód, se správnými pravidly pro množné číslo a s daty, čísly a měnami formátovanými podle jazyka. Tento web běží v pěti jazycích a test selže, když některý překlad chybí.",
+      hu: "Minden szöveget kezdettől a kódon kívül tartok, helyes többes számú szabályokkal, és nyelvenként formázott dátumokkal, számokkal és pénznemekkel. Ez az oldal öt nyelven fut, és egy teszt elbukik, ha hiányzik egy fordítás.",
+    },
+  },
+  {
+    id: "seo",
+    title: {
+      en: "Easy to find",
+      sk: "Ľahko nájditeľné",
+      de: "Leicht zu finden",
+      cs: "Snadno k nalezení",
+      hu: "Könnyen megtalálható",
+    },
+    text: {
+      en: "Pages render on the server with real titles, descriptions and structured data, a sitemap, language alternates and a link preview for sharing. Fast, accessible pages help search engines too, so SEO mostly follows from doing the rest well.",
+      sk: "Stránky sa vykresľujú na serveri so skutočnými titulkami, popismi a štruktúrovanými dátami, so sitemapou, jazykovými verziami a náhľadom na zdieľanie. Rýchle a prístupné stránky pomáhajú aj vyhľadávačom, takže SEO väčšinou vyplynie z toho, že ostatné robím dobre.",
+      de: "Seiten werden auf dem Server gerendert, mit echten Titeln, Beschreibungen und strukturierten Daten, einer Sitemap, Sprachvarianten und einer Linkvorschau zum Teilen. Schnelle, barrierefreie Seiten helfen auch Suchmaschinen, SEO ergibt sich also größtenteils daraus, den Rest gut zu machen.",
+      cs: "Stránky se vykreslují na serveru se skutečnými titulky, popisy a strukturovanými daty, se sitemapou, jazykovými verzemi a náhledem pro sdílení. Rychlé a přístupné stránky pomáhají i vyhledávačům, takže SEO většinou vyplyne z toho, že ostatní dělám dobře.",
+      hu: "Az oldalak a szerveren renderelődnek, valódi címekkel, leírásokkal és strukturált adatokkal, sitemappel, nyelvi változatokkal és megosztási előnézettel. A gyors, akadálymentes oldalak a keresőknek is segítenek, így a SEO nagyrészt abból következik, hogy a többit jól csinálom.",
+    },
+  },
+  {
     id: "performance",
     title: {
       en: "Measured performance",
@@ -250,6 +335,23 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       de: "Ich messe, bevor ich optimiere, mit Lighthouse, dem Browser-Profiler oder Abfrageplänen der Datenbank. Budgets in der CI sorgen dafür, dass keine Seite unbemerkt langsamer wird.",
       cs: "Před optimalizací měřím, přes Lighthouse, profiler v prohlížeči nebo plány databázových dotazů. Limity v CI hlídají, aby se stránka nezpomalila bez povšimnutí.",
       hu: "Optimalizálás előtt mérek: Lighthouse-szal, a böngésző profilozójával vagy az adatbázis lekérdezési terveivel. A CI-ban beállított keretek biztosítják, hogy egy oldal se lassuljon le észrevétlenül.",
+    },
+  },
+  {
+    id: "delivery",
+    title: {
+      en: "Shipped and watched",
+      sk: "Nasadené a pod dohľadom",
+      de: "Ausgeliefert und überwacht",
+      cs: "Nasazené a pod dohledem",
+      hu: "Élesítve és figyelve",
+    },
+    text: {
+      en: "Apps run in Docker containers, CI builds and checks every change, and a deploy is one repeatable step with a smoke test after it. I run my own projects on a home server with monitoring, backups and a status page, so I know what it takes to keep something running.",
+      sk: "Aplikácie bežia v Docker kontajneroch, CI zostaví a skontroluje každú zmenu a nasadenie je jeden opakovateľný krok so smoke testom na konci. Vlastné projekty prevádzkujem na domácom serveri s monitoringom, zálohami a stavovou stránkou, takže viem, čo obnáša udržať niečo v prevádzke.",
+      de: "Apps laufen in Docker-Containern, die CI baut und prüft jede Änderung, und ein Deployment ist ein wiederholbarer Schritt mit einem Smoke-Test danach. Meine eigenen Projekte betreibe ich auf einem Heimserver mit Monitoring, Backups und Statusseite, ich weiß also, was der Betrieb verlangt.",
+      cs: "Aplikace běží v Docker kontejnerech, CI sestaví a zkontroluje každou změnu a nasazení je jeden opakovatelný krok se smoke testem na konci. Vlastní projekty provozuji na domácím serveru s monitoringem, zálohami a stavovou stránkou, takže vím, co obnáší udržet něco v provozu.",
+      hu: "Az alkalmazások Docker konténerekben futnak, a CI minden változtatást lefordít és ellenőriz, az élesítés pedig egy megismételhető lépés, utána smoke teszttel. A saját projektjeimet otthoni szerveren futtatom monitorozással, mentésekkel és státuszoldallal, így tudom, mit jelent valamit üzemben tartani.",
     },
   },
   {

@@ -92,6 +92,7 @@ export default async function SkillsPage({ params }: PageProps<"/[locale]/skills
           ...skillGroups.map((group) => ({ id: group.id, name: pick(group.name, locale) })),
           { id: "workflow", name: t("workflow") },
           { id: "practices", name: t("practices") },
+          { id: "how-i-work", name: t("howIWork") },
         ].map((section) => (
           <a
             key={section.id}
@@ -154,19 +155,25 @@ export default async function SkillsPage({ params }: PageProps<"/[locale]/skills
         <AnchorHeading id="practices" label={tCommon("anchor")} className="text-2xl font-semibold">
           {t("practices")}
         </AnchorHeading>
-        <p className="mt-2 text-muted">{t("practicesLead")}</p>
+        <p className="mt-2 max-w-3xl text-muted">{t("practicesLead")}</p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {practices.map((practice) => (
+            <li key={practice.en} className="rounded-lg border border-line bg-surface px-3 py-1.5">
+              {pick(practice, locale)}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="how-i-work" className="mt-16 border-t border-line pt-12">
+        <AnchorHeading id="how-i-work" label={tCommon("anchor")} className="text-2xl font-semibold">
+          {t("howIWork")}
+        </AnchorHeading>
+        <p className="mt-2 text-muted">{t("howIWorkLead")}</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {principles.map((principle) => (
             <li key={principle.id} className="reveal rounded-xl border border-line bg-surface p-5">
               <h3 className="text-lg font-semibold">{pick(principle.title, locale)}</h3>
               <p className="mt-1 text-sm text-muted">{pick(principle.text, locale)}</p>
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {practices.map((practice) => (
-            <li key={practice.en} className="rounded-lg border border-line bg-surface px-3 py-1.5">
-              {pick(practice, locale)}
             </li>
           ))}
         </ul>
