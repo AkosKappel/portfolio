@@ -7,7 +7,7 @@ import { Page, PageHeader } from "@/components/ui/page";
 import { TechLogo } from "@/components/ui/tech-badge";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
-import { practices, skillGroups, skillLevel, skillLevels } from "@/content/skills";
+import { practices, principles, skillGroups, skillLevel, skillLevels } from "@/content/skills";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -155,7 +155,15 @@ export default async function SkillsPage({ params }: PageProps<"/[locale]/skills
           {t("practices")}
         </AnchorHeading>
         <p className="mt-2 text-muted">{t("practicesLead")}</p>
-        <ul className="mt-5 flex flex-wrap gap-2">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {principles.map((principle) => (
+            <li key={principle.id} className="reveal rounded-xl border border-line bg-surface p-5">
+              <h3 className="text-lg font-semibold">{pick(principle.title, locale)}</h3>
+              <p className="mt-1 text-sm text-muted">{pick(principle.text, locale)}</p>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-8 flex flex-wrap gap-2">
           {practices.map((practice) => (
             <li key={practice.en} className="rounded-lg border border-line bg-surface px-3 py-1.5">
               {pick(practice, locale)}

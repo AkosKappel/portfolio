@@ -300,11 +300,11 @@
     "title": "Dovednosti",
     "description": "Frontend, backend, mobilní vývoj, data, AI, DevOps a testování: technologie, se kterými pracuji.",
     "lead": "Rozdělené podle oblastí a podle toho, jak často je používám: denně, ovládám dobře nebo znám z předchozích projektů. Technologie použité v mých projektech na ně odkazují a ikona šipky otevře oficiální web. Postupy jako testování, přístupnost a SEO jsou na konci.",
-    "practices": "Postupy",
+    "practices": "Jak pracuji",
     "projectCount": "{count, plural, one {# projekt} few {# projekty} other {# projektů}}",
     "workflow": "Od nápadu po produkci",
     "workflowLead": "Fáze, kterými projde každý projekt, od prvního rozhovoru až po provoz v produkci.",
-    "practicesLead": "Jak pracuji, kromě nástrojů.",
+    "practicesLead": "Na čem mi záleží u každé změny a postupy, které používám každý den.",
     "levels": {
       "daily": "Používám denně",
       "comfortable": "Ovládám dobře",

@@ -300,11 +300,11 @@
     "title": "Skills",
     "description": "Frontend, backend, mobile, data, AI, DevOps and testing: the technologies I work with.",
     "lead": "Grouped by area and marked by how much I use them: daily use, comfortable, or familiar from earlier projects. Technologies used in my projects link to them, and the arrow icon opens the official site. Ways of working such as testing, accessibility and SEO are listed at the end.",
-    "practices": "Practices",
+    "practices": "How I work",
     "projectCount": "{count, plural, one {# project} other {# projects}}",
     "workflow": "From idea to production",
     "workflowLead": "The stages every project goes through, from the first conversation to running in production.",
-    "practicesLead": "How I work, apart from the tools.",
+    "practicesLead": "What I care about in every change, followed by the practices I use day to day.",
     "levels": {
       "daily": "Daily use",
       "comfortable": "Comfortable",

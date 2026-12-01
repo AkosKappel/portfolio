@@ -4,7 +4,7 @@ import { degrees, secondarySchool, university } from "../content/education";
 import { jobs } from "../content/experience";
 import { projects } from "../content/projects";
 import { navigation, secondaryNavigation, site } from "../content/site";
-import { practices, skillGroups, skillLevel, skillLevels } from "../content/skills";
+import { practices, principles, skillGroups, skillLevel, skillLevels } from "../content/skills";
 import type { Project, Text } from "../content/types";
 import { formatMonth, yearRange } from "./format";
 
@@ -127,6 +127,8 @@ ${education.join("\n\n")}
 ## Skills
 
 Main stack: ${site.stack.join(", ")}
+
+How I work: ${principles.map((principle) => t(principle.title)).join(", ")}
 
 Ways of working: ${practices.map(t).join(", ")}
 

@@ -165,6 +165,112 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 /** Ways of working, shown next to the technologies, without logos. */
+/** The practices behind the work, shown in detail above the short list of `practices`. */
+export const principles: { id: string; title: Text; text: Text }[] = [
+  {
+    id: "agile",
+    title: {
+      en: "Agile, in sprints",
+      sk: "Agilne, v šprintoch",
+      de: "Agil, in Sprints",
+      cs: "Agilně, ve sprintech",
+      hu: "Agilisan, sprintekben",
+    },
+    text: {
+      en: "In a team I work in sprints: we plan the work together, split it into small tasks and look back at what we delivered at the end. I keep my changes small and easy to review, and I say early when an estimate does not hold.",
+      sk: "V tíme pracujem v šprintoch: prácu plánujeme spoločne, delíme ju na menšie úlohy a na konci sa pozrieme, čo sme dodali. Zmeny robím malé a ľahko skontrolovateľné a včas poviem, keď odhad neplatí.",
+      de: "Im Team arbeite ich in Sprints: Wir planen die Arbeit gemeinsam, teilen sie in kleine Aufgaben und schauen am Ende auf das, was wir geliefert haben. Meine Änderungen halte ich klein und leicht zu reviewen, und ich sage früh Bescheid, wenn eine Schätzung nicht hält.",
+      cs: "V týmu pracuji ve sprintech: práci plánujeme společně, dělíme ji na menší úkoly a na konci se podíváme, co jsme dodali. Změny dělám malé a snadno zkontrolovatelné a včas řeknu, když odhad neplatí.",
+      hu: "Csapatban sprintekben dolgozom: közösen tervezzük meg a munkát, kis feladatokra bontjuk, és a végén átnézzük, mit szállítottunk. A változtatásaimat kicsinek és könnyen átnézhetőnek tartom, és időben szólok, ha egy becslés nem tartható.",
+    },
+  },
+  {
+    id: "ux",
+    title: {
+      en: "Good UX in the details",
+      sk: "Dobré UX v detailoch",
+      de: "Gute UX im Detail",
+      cs: "Dobré UX v detailech",
+      hu: "Jó UX a részletekben",
+    },
+    text: {
+      en: "I think about the whole experience, not only the happy path: loading, empty and error states, clear wording, sensible defaults and forms that keep what people typed. I check my work on a phone as well as on a desktop.",
+      sk: "Myslím na celý zážitok, nielen na ideálny prípad: načítavanie, prázdne a chybové stavy, zrozumiteľné texty, rozumné predvolené hodnoty a formuláre, ktoré nestratia, čo človek napísal. Prácu kontrolujem na mobile aj na počítači.",
+      de: "Ich denke an das ganze Erlebnis, nicht nur an den Idealfall: Lade-, Leer- und Fehlerzustände, klare Texte, sinnvolle Voreinstellungen und Formulare, die Eingaben nicht verlieren. Meine Arbeit prüfe ich auf dem Smartphone und am Desktop.",
+      cs: "Myslím na celý zážitek, nejen na ideální případ: načítání, prázdné a chybové stavy, srozumitelné texty, rozumné výchozí hodnoty a formuláře, které neztratí, co člověk napsal. Práci kontroluji na mobilu i na počítači.",
+      hu: "Az egész élményre gondolok, nem csak az ideális esetre: betöltési, üres és hibaállapotok, érthető szövegek, észszerű alapértékek és űrlapok, amelyek nem vesztik el, amit beírtak. A munkámat telefonon és asztali gépen is ellenőrzöm.",
+    },
+  },
+  {
+    id: "a11y",
+    title: {
+      en: "Accessible from the start",
+      sk: "Prístupnosť od začiatku",
+      de: "Barrierefrei von Anfang an",
+      cs: "Přístupnost od začátku",
+      hu: "Akadálymentesség az elejétől",
+    },
+    text: {
+      en: "I build to WCAG 2.2 AA: semantic HTML, full keyboard use, visible focus, enough contrast and labels for screen readers. Automated axe checks run in my tests, and I still try every new screen with the keyboard myself.",
+      sk: "Tvorím podľa WCAG 2.2 AA: sémantické HTML, plné ovládanie klávesnicou, viditeľný fokus, dostatočný kontrast a popisy pre čítačky obrazovky. Automatické kontroly axe bežia v testoch a každú novú obrazovku si aj tak sám vyskúšam klávesnicou.",
+      de: "Ich entwickle nach WCAG 2.2 AA: semantisches HTML, vollständige Tastaturbedienung, sichtbarer Fokus, genug Kontrast und Beschriftungen für Screenreader. Automatische axe-Prüfungen laufen in meinen Tests, und jede neue Ansicht probiere ich trotzdem selbst mit der Tastatur aus.",
+      cs: "Tvořím podle WCAG 2.2 AA: sémantické HTML, plné ovládání klávesnicí, viditelný fokus, dostatečný kontrast a popisky pro čtečky obrazovky. Automatické kontroly axe běží v testech a každou novou obrazovku si stejně sám vyzkouším klávesnicí.",
+      hu: "WCAG 2.2 AA szerint dolgozom: szemantikus HTML, teljes billentyűzetes kezelés, látható fókusz, elég kontraszt és feliratok a képernyőolvasóknak. Az automatikus axe-ellenőrzések a tesztjeimben futnak, de minden új képernyőt magam is kipróbálok billentyűzettel.",
+    },
+  },
+  {
+    id: "quality",
+    title: {
+      en: "Tested and reviewed",
+      sk: "Otestované a skontrolované",
+      de: "Getestet und reviewt",
+      cs: "Otestované a zkontrolované",
+      hu: "Tesztelve és átnézve",
+    },
+    text: {
+      en: "Logic gets unit tests, the main user flows get end-to-end tests, and every change goes through code review and CI before it is merged. Linting and strict types catch the small mistakes, so reviews can focus on the design.",
+      sk: "Logika má unit testy, hlavné používateľské scenáre end-to-end testy a každá zmena prejde code review a CI, kým sa zlúči. Linting a prísne typy zachytia drobné chyby, takže review sa môže sústrediť na návrh.",
+      de: "Logik bekommt Unit-Tests, die wichtigsten Abläufe End-to-End-Tests, und jede Änderung geht vor dem Merge durch Code-Review und CI. Linting und strikte Typen fangen die kleinen Fehler ab, damit sich das Review auf das Design konzentrieren kann.",
+      cs: "Logika má unit testy, hlavní uživatelské scénáře end-to-end testy a každá změna projde code review a CI, než se sloučí. Linting a přísné typy zachytí drobné chyby, takže review se může soustředit na návrh.",
+      hu: "A logika unit teszteket kap, a fő felhasználói folyamatok end-to-end teszteket, és minden változtatás code review-n és CI-on megy át, mielőtt bekerül. A linting és a szigorú típusok elkapják az apró hibákat, így a review a tervezésre figyelhet.",
+    },
+  },
+  {
+    id: "performance",
+    title: {
+      en: "Measured performance",
+      sk: "Výkon podľa meraní",
+      de: "Gemessene Performance",
+      cs: "Výkon podle měření",
+      hu: "Mért teljesítmény",
+    },
+    text: {
+      en: "I measure before I optimize, with Lighthouse, the browser profiler or database query plans. Budgets in CI make sure a page does not get slower without anyone noticing.",
+      sk: "Pred optimalizáciou merám, cez Lighthouse, profiler v prehliadači alebo plány databázových dopytov. Limity v CI strážia, aby sa stránka nespomalila bez povšimnutia.",
+      de: "Ich messe, bevor ich optimiere, mit Lighthouse, dem Browser-Profiler oder Abfrageplänen der Datenbank. Budgets in der CI sorgen dafür, dass keine Seite unbemerkt langsamer wird.",
+      cs: "Před optimalizací měřím, přes Lighthouse, profiler v prohlížeči nebo plány databázových dotazů. Limity v CI hlídají, aby se stránka nezpomalila bez povšimnutí.",
+      hu: "Optimalizálás előtt mérek: Lighthouse-szal, a böngésző profilozójával vagy az adatbázis lekérdezési terveivel. A CI-ban beállított keretek biztosítják, hogy egy oldal se lassuljon le észrevétlenül.",
+    },
+  },
+  {
+    id: "ai",
+    title: {
+      en: "AI agents, reviewed",
+      sk: "AI agenti pod kontrolou",
+      de: "KI-Agenten, geprüft",
+      cs: "AI agenti pod kontrolou",
+      hu: "AI ágensek, ellenőrizve",
+    },
+    text: {
+      en: "I use AI coding agents as a tool: I plan the work, build it with their help and review every change. Their code goes through the same tests, linting and review as mine.",
+      sk: "AI agentov používam ako nástroj: prácu naplánujem, vytvorím ju s ich pomocou a každú zmenu skontrolujem. Ich kód prechádza rovnakými testami, lintingom a review ako môj.",
+      de: "KI-Coding-Agenten nutze ich als Werkzeug: Ich plane die Arbeit, setze sie mit ihrer Hilfe um und prüfe jede Änderung. Ihr Code durchläuft dieselben Tests, dasselbe Linting und Review wie meiner.",
+      cs: "AI agenty používám jako nástroj: práci naplánuji, vytvořím ji s jejich pomocí a každou změnu zkontroluji. Jejich kód prochází stejnými testy, lintingem a review jako můj.",
+      hu: "Az AI kódoló ágenseket eszközként használom: megtervezem a munkát, a segítségükkel elkészítem, és minden változtatást átnézek. Az ő kódjuk ugyanazokon a teszteken, lintingen és review-n megy át, mint az enyém.",
+    },
+  },
+];
+
 export const practices: Text[] = [
   {
     en: "AI-assisted development",
