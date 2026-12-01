@@ -1,6 +1,7 @@
 # Portfolio
 
 [![CI](https://github.com/AkosKappel/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/AkosKappel/portfolio/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/AkosKappel/portfolio/graph/badge.svg)](https://codecov.io/gh/AkosKappel/portfolio)
 [![Live site](https://img.shields.io/badge/live-akoskappel.dev-1f3a5f)](https://akoskappel.dev)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
 ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
@@ -91,6 +92,7 @@ pnpm build && pnpm test:e2e
 | `pnpm check`                                        | Biome with safe fixes applied                                                                                  |
 | `pnpm typecheck`                                    | TypeScript                                                                                                     |
 | `pnpm test`                                         | Vitest content and helper tests                                                                                |
+| `pnpm test:coverage`                                | The same tests with coverage of `src/lib` (the badge above); pages and components are covered by Playwright    |
 | `pnpm check:links`                                  | Requests every external link in `src/content/` (projects, demos, profiles, theses); also runs weekly on GitHub |
 | `pnpm build`                                        | Production build                                                                                               |
 | `pnpm analyze`                                      | Turbopack bundle analyzer in the browser (per route, client and server)                                        |
@@ -103,14 +105,13 @@ GitHub Actions runs the checks above (lint, types, unit, end-to-end with axe, Li
 
 ## How I use AI coding tools
 
-I build this site with AI coding agents (Claude Code) as a tool. I plan each change as a backlog item, the agent drafts it, and I read the diff before it is committed. Generated code is held to the same gates as mine:
+I build this site with AI coding agents (Claude Code) as a tool. I plan the work, the agent drafts it, and I review every change before it is committed. What keeps that reliable is the setup around the agent, not the model:
 
-- **Tests:** Vitest checks content, translations and helpers, and fails when the generated CV LaTeX is out of date. Playwright runs every page in both themes on desktop and mobile, with axe for accessibility.
-- **Static checks:** Biome lint and format, and a strict TypeScript check, locally and in CI.
-- **Budgets:** Lighthouse CI fails a page over its performance, accessibility, SEO or JavaScript size budget.
-- **Review:** I check behaviour in the running app, not only the diff, and reject changes that add dependencies or abstractions without a clear need.
-
-`AGENTS.md` holds the rules agents follow in this repository, for example to read the bundled Next.js 16 docs before writing code, since the APIs changed after most models were trained.
+- **Instructions:** a workspace `AGENTS.md` sets the rules for every project (scope, git, writing style, limits of the home server the agents run on), and this repository's `AGENTS.md` adds its own, for example to read the bundled Next.js 16 docs first, since the APIs changed after most models were trained.
+- **State:** a backlog (kept out of git) with one item per change and dated notes of what was done and decided, plus the git history, so the next session picks up where the last one stopped.
+- **Verification:** generated code passes the same gates as mine. Vitest checks content, translations and helpers, and fails when the generated CV LaTeX is out of date. Biome and strict TypeScript run on every change. Playwright runs every page in both themes on desktop and mobile with axe, and Lighthouse CI fails a page over its performance, accessibility, SEO or JavaScript budget.
+- **Scope:** one backlog item at a time, one focused commit per item, no drive-by refactors and no new dependency without a clear need. An item is done when the checks pass and I have seen it working in the app.
+- **Session end:** the agent stops the servers and browsers it started, removes its scratch files and branches, and reports what is left. I push and deploy myself.
 
 ## What went wrong and how I fixed it
 
