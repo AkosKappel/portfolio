@@ -307,6 +307,8 @@
     "practicesLead": "Die Methoden, die ich neben den Sprachen und Frameworks oben in ein Projekt einbringe: wie ich Software entwerfe, entwickle und teste, wie ich sie ausliefere und betreibe, und was jedes Produkt richtig machen sollte, etwa Barrierefreiheit, SEO und Lokalisierung.",
     "howIWork": "Wie ich arbeite",
     "howIWorkLead": "Wie diese Arbeitsweisen in meinem Alltag aussehen und worauf ich bei jeder Änderung achte.",
+    "more": "Mehr",
+    "agentsLink": "Wie diese Website mit Agenten entsteht",
     "levels": {
       "daily": "Täglich im Einsatz",
       "comfortable": "Sicher",
@@ -439,6 +441,13 @@
         ]
       },
       {
+        "id": "agents",
+        "title": "Mit KI-Agenten gebaut",
+        "paragraphs": [
+          "Ich baue diese Website mit KI-Coding-Agenten als Werkzeug. Den Code schreibt das Modell, ob er gut genug ist, entscheidet aber der Rahmen darum: schriftliche Regeln, ein Backlog, der den Stand hält, Prüfungen bei jeder Änderung und mein eigenes Review."
+        ]
+      },
+      {
         "id": "hosting",
         "title": "Hosting und Datenschutz",
         "paragraphs": [
@@ -454,7 +463,78 @@
         ]
       }
     ],
-    "assistantPrivacy": "Der Chat-Assistent sendet Ihre Fragen ohne Cookies oder Kennungen an kostenlose Anbieter von KI-Modellen (Groq, Cloudflare, Google und OpenRouter), die sie nach ihren eigenen Bedingungen speichern können. Der Assistent selbst speichert sie nicht, und Cloudflare Turnstile prüft, dass ein Mensch fragt. Die Unterhaltung bleibt in diesem Browser-Tab, bis Sie ihn schließen. Die Spracheingabe nutzt die Spracherkennung Ihres Browsers, die in Chrome den Ton an Google sendet."
+    "assistantPrivacy": "Der Chat-Assistent sendet Ihre Fragen ohne Cookies oder Kennungen an kostenlose Anbieter von KI-Modellen (Groq, Cloudflare, Google und OpenRouter), die sie nach ihren eigenen Bedingungen speichern können. Der Assistent selbst speichert sie nicht, und Cloudflare Turnstile prüft, dass ein Mensch fragt. Die Unterhaltung bleibt in diesem Browser-Tab, bis Sie ihn schließen. Die Spracheingabe nutzt die Spracherkennung Ihres Browsers, die in Chrome den Ton an Google sendet.",
+    "diagram": {
+      "label": "Wie die Website gebaut und ausgeliefert wird",
+      "build": "Beim Build",
+      "runtime": "Zur Laufzeit",
+      "content": {
+        "name": "Inhalt",
+        "detail": "Typisierte Module in fünf Sprachen"
+      },
+      "next": {
+        "name": "Next.js-Build",
+        "detail": "Jede Seite vorab generiert"
+      },
+      "cdn": {
+        "name": "Vercel CDN",
+        "detail": "Statische Seiten nah am Besucher"
+      },
+      "form": {
+        "name": "Kontaktformular",
+        "detail": "Resend"
+      },
+      "status": {
+        "name": "Demo-Status",
+        "detail": "Demo-Server, 5 Min. gecacht"
+      },
+      "chat": {
+        "name": "Chat",
+        "detail": "Cloudflare Worker"
+      },
+      "caption": "Alles, was Sie lesen, ist vorab gebaut. Die drei Laufzeitteile sind optional: Die Website funktioniert auch ohne sie."
+    },
+    "loop": {
+      "label": "Eine Änderung, Schritt für Schritt",
+      "hint": "Wählen Sie einen Schritt.",
+      "next": "Nächster Backlog-Eintrag",
+      "steps": [
+        {
+          "name": "Planen",
+          "detail": "Ich wähle einen Backlog-Eintrag und schreibe auf, wann er fertig ist."
+        },
+        {
+          "name": "Entwurf",
+          "detail": "Der Agent setzt ihn nach den Regeln in AGENTS.md um."
+        },
+        {
+          "name": "Prüfen",
+          "detail": "Biome, TypeScript, Vitest, Playwright mit axe und Lighthouse laufen auf der Änderung."
+        },
+        {
+          "name": "Review",
+          "detail": "Ich lese den Diff und probiere die Änderung in der laufenden App aus."
+        },
+        {
+          "name": "Ausliefern",
+          "detail": "Ein fokussierter Commit und eine datierte Notiz im Backlog. Pushen tue ich selbst."
+        }
+      ],
+      "harness": [
+        {
+          "name": "Regeln",
+          "detail": "AGENTS.md für Workspace und Projekt"
+        },
+        {
+          "name": "Stand",
+          "detail": "Backlog-Notizen und Git-Historie"
+        },
+        {
+          "name": "Aufräumen",
+          "detail": "Server gestoppt, Arbeitsdateien gelöscht"
+        }
+      ]
+    }
   },
   "terminal": {
     "title": "Terminal",

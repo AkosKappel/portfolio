@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AgentLoop, type AgentLoopText } from "@/components/colophon/agent-loop";
+import { SiteDiagram, type SiteDiagramText } from "@/components/colophon/site-diagram";
 import { AnchorHeading } from "@/components/ui/anchor-heading";
 import { EmailLink } from "@/components/ui/email-link";
 import { Page, PageHeader } from "@/components/ui/page";
@@ -57,6 +59,10 @@ export default async function ColophonPage({ params }: PageProps<"/[locale]/colo
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {section.id === "architecture" ? (
+                <SiteDiagram text={t.raw("diagram") as SiteDiagramText} />
+              ) : null}
+              {section.id === "agents" ? <AgentLoop text={t.raw("loop") as AgentLoopText} /> : null}
               {section.id === "hosting" && assistantEnabled ? <p>{t("assistantPrivacy")}</p> : null}
               {section.id === "accessibility" ? (
                 <p>

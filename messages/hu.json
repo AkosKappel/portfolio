@@ -307,6 +307,8 @@
     "practicesLead": "A módszerek, amelyeket a fenti nyelvek és keretrendszerek mellett egy projektbe hozok: hogyan tervezek, fejlesztek és tesztelek szoftvert, hogyan szállítom és üzemeltetem, és mit kell minden terméknek jól csinálnia, például az akadálymentességet, a SEO-t és a lokalizációt.",
     "howIWork": "Hogyan dolgozom",
     "howIWorkLead": "Hogyan jelennek meg ezek a gyakorlatok a mindennapi munkámban, és mire figyelek minden változtatásnál.",
+    "more": "Bővebben",
+    "agentsLink": "Hogyan készül ez az oldal ágensekkel",
     "levels": {
       "daily": "Naponta használom",
       "comfortable": "Magabiztosan",
@@ -439,6 +441,13 @@
         ]
       },
       {
+        "id": "agents",
+        "title": "AI ágensekkel készült",
+        "paragraphs": [
+          "Ezt az oldalt AI kódoló ágensekkel mint eszközzel építem. A kódot a modell írja, de hogy elég jó-e, azt a köré épített keret dönti el: leírt szabályok, egy backlog, amely őrzi az állapotot, ellenőrzések minden változtatásnál és a saját review-m."
+        ]
+      },
+      {
         "id": "hosting",
         "title": "Hoszting és adatvédelem",
         "paragraphs": [
@@ -454,7 +463,78 @@
         ]
       }
     ],
-    "assistantPrivacy": "A csevegőasszisztens a kérdéseit sütik és azonosítók nélkül ingyenes AI-modell-szolgáltatóknak (Groq, Cloudflare, Google és OpenRouter) küldi, amelyek a saját feltételeik szerint megőrizhetik azokat. Maga az asszisztens nem tárolja őket, a Cloudflare Turnstile pedig ellenőrzi, hogy ember kérdez. A beszélgetés ebben a böngészőlapban marad, amíg be nem zárja. A hangalapú bevitel a böngésző beszédfelismerését használja, amely Chrome-ban a hangot a Google-nek küldi."
+    "assistantPrivacy": "A csevegőasszisztens a kérdéseit sütik és azonosítók nélkül ingyenes AI-modell-szolgáltatóknak (Groq, Cloudflare, Google és OpenRouter) küldi, amelyek a saját feltételeik szerint megőrizhetik azokat. Maga az asszisztens nem tárolja őket, a Cloudflare Turnstile pedig ellenőrzi, hogy ember kérdez. A beszélgetés ebben a böngészőlapban marad, amíg be nem zárja. A hangalapú bevitel a böngésző beszédfelismerését használja, amely Chrome-ban a hangot a Google-nek küldi.",
+    "diagram": {
+      "label": "Hogyan épül és jut el hozzád az oldal",
+      "build": "Fordításkor",
+      "runtime": "Futás közben",
+      "content": {
+        "name": "Tartalom",
+        "detail": "Típusos modulok öt nyelven"
+      },
+      "next": {
+        "name": "Next.js build",
+        "detail": "Minden oldal előre generálva"
+      },
+      "cdn": {
+        "name": "Vercel CDN",
+        "detail": "Statikus oldalak a látogató közelében"
+      },
+      "form": {
+        "name": "Kapcsolati űrlap",
+        "detail": "Resend"
+      },
+      "status": {
+        "name": "Demók állapota",
+        "detail": "Demószerverek, 5 percig cache-elve"
+      },
+      "chat": {
+        "name": "Chat",
+        "detail": "Cloudflare Worker"
+      },
+      "caption": "Minden, amit olvasol, előre elkészül. A három futásidejű rész opcionális: az oldal nélkülük is működik."
+    },
+    "loop": {
+      "label": "Egy változtatás lépésről lépésre",
+      "hint": "Válassz egy lépést.",
+      "next": "Következő backlog-elem",
+      "steps": [
+        {
+          "name": "Terv",
+          "detail": "Kiválasztok egy backlog-elemet, és leírom, mikor van kész."
+        },
+        {
+          "name": "Vázlat",
+          "detail": "Az ágens elkészíti az AGENTS.md szabályai szerint."
+        },
+        {
+          "name": "Ellenőrzés",
+          "detail": "A változtatáson lefut a Biome, a TypeScript, a Vitest, a Playwright axe-szal és a Lighthouse."
+        },
+        {
+          "name": "Review",
+          "detail": "Elolvasom a diffet, és kipróbálom a változtatást a futó alkalmazásban."
+        },
+        {
+          "name": "Élesítés",
+          "detail": "Egy fókuszált commit és egy dátumozott jegyzet a backlogban. A pusht én végzem."
+        }
+      ],
+      "harness": [
+        {
+          "name": "Szabályok",
+          "detail": "AGENTS.md a workspace-hez és a projekthez"
+        },
+        {
+          "name": "Állapot",
+          "detail": "Backlog-jegyzetek és git-előzmények"
+        },
+        {
+          "name": "Rendrakás",
+          "detail": "Leállított szerverek, törölt munkafájlok"
+        }
+      ]
+    }
   },
   "terminal": {
     "title": "Terminál",

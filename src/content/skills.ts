@@ -164,9 +164,8 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-/** Ways of working, shown next to the technologies, without logos. */
-/** The practices behind the work, shown in detail above the short list of `practices`. */
-export const principles: { id: string; title: Text; text: Text }[] = [
+/** How I work: a one-line `summary` on the card and the full `text` behind "More". */
+export const principles: { id: string; title: Text; summary: Text; text: Text }[] = [
   {
     id: "agile",
     title: {
@@ -175,6 +174,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       de: "Agil, in Sprints",
       cs: "Agilně, ve sprintech",
       hu: "Agilisan, sprintekben",
+    },
+    summary: {
+      en: "Small, reviewable steps and honest estimates.",
+      sk: "Malé, ľahko skontrolovateľné kroky a úprimné odhady.",
+      de: "Kleine, gut prüfbare Schritte und ehrliche Schätzungen.",
+      cs: "Malé, snadno zkontrolovatelné kroky a upřímné odhady.",
+      hu: "Kis, könnyen átnézhető lépések és őszinte becslések.",
     },
     text: {
       en: "In a team I work in sprints: we plan the work together, split it into small tasks and look back at what we delivered at the end. I keep my changes small and easy to review, and I say early when an estimate does not hold.",
@@ -193,6 +199,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       cs: "Nejdřív návrh, pak kód",
       hu: "Előbb terv, aztán kód",
     },
+    summary: {
+      en: "Understand the problem, then pick the simple design.",
+      sk: "Najprv pochopiť problém, potom zvoliť jednoduchý návrh.",
+      de: "Erst das Problem verstehen, dann das einfache Design wählen.",
+      cs: "Nejdřív pochopit problém, pak zvolit jednoduchý návrh.",
+      hu: "Előbb megérteni a problémát, aztán az egyszerű tervet választani.",
+    },
     text: {
       en: "Before I write code I make sure I understand the problem and sketch the solution: the data model, the boundaries between modules and what can change later. I prefer the simple design that fits today and is easy to extend over a clever one.",
       sk: "Kým začnem písať kód, chcem rozumieť problému a mať načrtnuté riešenie: dátový model, hranice medzi modulmi a čo sa môže neskôr zmeniť. Radšej volím jednoduchý návrh, ktorý sedí dnes a dá sa ľahko rozšíriť, než ten najdômyselnejší.",
@@ -209,6 +222,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       de: "Klare APIs und Typen",
       cs: "Jasná API a typy",
       hu: "Tiszta API-k és típusok",
+    },
+    summary: {
+      en: "Predictable REST APIs with types shared end to end.",
+      sk: "Predvídateľné REST API a typy zdieľané od klienta po server.",
+      de: "Vorhersehbare REST-APIs mit durchgängig geteilten Typen.",
+      cs: "Předvídatelná REST API a typy sdílené od klienta po server.",
+      hu: "Kiszámítható REST API-k, végig megosztott típusokkal.",
     },
     text: {
       en: "I design REST APIs around resources with predictable errors, and share types or schemas between the client and the server, for example one Zod schema for a form and its endpoint. Strict TypeScript and Kotlin catch a whole class of bugs before they run.",
@@ -227,6 +247,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       cs: "Dobré UX v detailech",
       hu: "Jó UX a részletekben",
     },
+    summary: {
+      en: "Loading, empty and error states, not only the happy path.",
+      sk: "Načítavanie, prázdne aj chybové stavy, nielen ideálny prípad.",
+      de: "Lade-, Leer- und Fehlerzustände, nicht nur der Idealfall.",
+      cs: "Načítání, prázdné i chybové stavy, nejen ideální případ.",
+      hu: "Betöltési, üres és hibaállapotok, nem csak az ideális eset.",
+    },
     text: {
       en: "I think about the whole experience, not only the happy path: loading, empty and error states, clear wording, sensible defaults and forms that keep what people typed. I check my work on a phone as well as on a desktop.",
       sk: "Myslím na celý zážitok, nielen na ideálny prípad: načítavanie, prázdne a chybové stavy, zrozumiteľné texty, rozumné predvolené hodnoty a formuláre, ktoré nestratia, čo človek napísal. Prácu kontrolujem na mobile aj na počítači.",
@@ -243,6 +270,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       de: "Barrierefrei von Anfang an",
       cs: "Přístupnost od začátku",
       hu: "Akadálymentesség az elejétől",
+    },
+    summary: {
+      en: "WCAG 2.2 AA, keyboard first, checked in every test run.",
+      sk: "WCAG 2.2 AA, ovládanie klávesnicou, kontrola v každom teste.",
+      de: "WCAG 2.2 AA, Tastatur zuerst, in jedem Testlauf geprüft.",
+      cs: "WCAG 2.2 AA, ovládání klávesnicí, kontrola v každém testu.",
+      hu: "WCAG 2.2 AA, billentyűzet előbb, minden tesztfutásban ellenőrizve.",
     },
     text: {
       en: "I build to WCAG 2.2 AA: semantic HTML, full keyboard use, visible focus, enough contrast and labels for screen readers. Automated axe checks run in my tests, and I still try every new screen with the keyboard myself.",
@@ -261,6 +295,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       cs: "Bezpečné od základu",
       hu: "Alapból biztonságos",
     },
+    summary: {
+      en: "Validated input, server-side permissions, no secrets in code.",
+      sk: "Overené vstupy, oprávnenia na serveri, žiadne tajomstvá v kóde.",
+      de: "Geprüfte Eingaben, Berechtigungen auf dem Server, keine Secrets im Code.",
+      cs: "Ověřené vstupy, oprávnění na serveru, žádná tajemství v kódu.",
+      hu: "Ellenőrzött bemenet, szerveroldali jogosultságok, nincs titok a kódban.",
+    },
     text: {
       en: "I validate input at every boundary, check permissions on the server and not only in the interface, and keep secrets out of the code. Sign-in uses proven libraries with JWT, passkeys and roles, and public forms get rate limits and a Content Security Policy.",
       sk: "Vstupy overujem na každej hranici, oprávnenia kontrolujem na serveri, nie iba v rozhraní, a tajné kľúče držím mimo kódu. Prihlasovanie stavia na overených knižniciach s JWT, passkeys a rolami a verejné formuláre majú obmedzenie počtu požiadaviek a Content Security Policy.",
@@ -277,6 +318,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       de: "Getestet und reviewt",
       cs: "Otestované a zkontrolované",
       hu: "Tesztelve és átnézve",
+    },
+    summary: {
+      en: "Unit and end-to-end tests, code review and CI on every change.",
+      sk: "Unit a end-to-end testy, code review a CI pri každej zmene.",
+      de: "Unit- und End-to-End-Tests, Code-Review und CI bei jeder Änderung.",
+      cs: "Unit a end-to-end testy, code review a CI u každé změny.",
+      hu: "Unit és end-to-end tesztek, code review és CI minden változtatásnál.",
     },
     text: {
       en: "Logic gets unit tests, the main user flows get end-to-end tests, and every change goes through code review and CI before it is merged. Linting and strict types catch the small mistakes, so reviews can focus on the design.",
@@ -295,6 +343,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       cs: "Připravené pro každý jazyk",
       hu: "Minden nyelvre felkészítve",
     },
+    summary: {
+      en: "Text outside the code, formats per locale, five languages here.",
+      sk: "Texty mimo kódu, formáty podľa jazyka, tu päť jazykov.",
+      de: "Texte außerhalb des Codes, Formate je Sprache, hier fünf Sprachen.",
+      cs: "Texty mimo kód, formáty podle jazyka, tady pět jazyků.",
+      hu: "Szövegek a kódon kívül, nyelvenkénti formátumok, itt öt nyelv.",
+    },
     text: {
       en: "I keep all text out of the code from the start, with proper plural rules and dates, numbers and currencies formatted for each locale. This site runs in five languages, and a test fails when a translation is missing.",
       sk: "Všetky texty držím od začiatku mimo kódu, so správnymi pravidlami pre množné číslo a s dátumami, číslami a menami formátovanými podľa jazyka. Táto stránka beží v piatich jazykoch a test zlyhá, keď niektorý preklad chýba.",
@@ -311,6 +366,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       de: "Leicht zu finden",
       cs: "Snadno k nalezení",
       hu: "Könnyen megtalálható",
+    },
+    summary: {
+      en: "Server-rendered pages with metadata, sitemap and previews.",
+      sk: "Stránky zo servera s metadátami, sitemapou a náhľadmi.",
+      de: "Serverseitig gerenderte Seiten mit Metadaten, Sitemap und Vorschau.",
+      cs: "Stránky ze serveru s metadaty, sitemapou a náhledy.",
+      hu: "Szerveren renderelt oldalak metaadatokkal, sitemappel és előnézettel.",
     },
     text: {
       en: "Pages render on the server with real titles, descriptions and structured data, a sitemap, language alternates and a link preview for sharing. Fast, accessible pages help search engines too, so SEO mostly follows from doing the rest well.",
@@ -329,6 +391,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       cs: "Výkon podle měření",
       hu: "Mért teljesítmény",
     },
+    summary: {
+      en: "Measure first, then keep it fast with budgets in CI.",
+      sk: "Najprv merať, potom držať rýchlosť limitmi v CI.",
+      de: "Erst messen, dann mit Budgets in der CI schnell halten.",
+      cs: "Nejdřív měřit, pak držet rychlost limity v CI.",
+      hu: "Előbb mérni, aztán CI-keretekkel gyorsan tartani.",
+    },
     text: {
       en: "I measure before I optimize, with Lighthouse, the browser profiler or database query plans. Budgets in CI make sure a page does not get slower without anyone noticing.",
       sk: "Pred optimalizáciou merám, cez Lighthouse, profiler v prehliadači alebo plány databázových dopytov. Limity v CI strážia, aby sa stránka nespomalila bez povšimnutia.",
@@ -345,6 +414,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       de: "Ausgeliefert und überwacht",
       cs: "Nasazené a pod dohledem",
       hu: "Élesítve és figyelve",
+    },
+    summary: {
+      en: "Containers, repeatable deploys, monitoring and backups.",
+      sk: "Kontajnery, opakovateľné nasadenia, monitoring a zálohy.",
+      de: "Container, wiederholbare Deployments, Monitoring und Backups.",
+      cs: "Kontejnery, opakovatelná nasazení, monitoring a zálohy.",
+      hu: "Konténerek, megismételhető élesítés, monitorozás és mentések.",
     },
     text: {
       en: "Apps run in Docker containers, CI builds and checks every change, and a deploy is one repeatable step with a smoke test after it. I run my own projects on a home server with monitoring, backups and a status page, so I know what it takes to keep something running.",
@@ -363,6 +439,13 @@ export const principles: { id: string; title: Text; text: Text }[] = [
       cs: "AI agenti pod kontrolou",
       hu: "AI ágensek, ellenőrizve",
     },
+    summary: {
+      en: "Agents speed me up; I plan the work and review every change.",
+      sk: "Agenti ma zrýchľujú; prácu plánujem a každú zmenu kontrolujem.",
+      de: "Agenten machen mich schneller; ich plane und prüfe jede Änderung.",
+      cs: "Agenti mě zrychlují; práci plánuji a každou změnu kontroluji.",
+      hu: "Az ágensek gyorsítanak; én tervezek és minden változtatást átnézek.",
+    },
     text: {
       en: "I use AI coding agents as a tool: I plan the work, build it with their help and review every change. They work inside a setup I keep: written project rules, a backlog that carries the state between sessions, one task at a time, and the same tests, linting and review as my own code.",
       sk: "AI agentov používam ako nástroj: prácu naplánujem, vytvorím ju s ich pomocou a každú zmenu skontrolujem. Pracujú v prostredí, ktoré udržiavam: spísané pravidlá projektu, backlog, ktorý nesie stav medzi reláciami, jedna úloha naraz a rovnaké testy, linting a review ako pri mojom kóde.",
@@ -373,6 +456,7 @@ export const principles: { id: string; title: Text; text: Text }[] = [
   },
 ];
 
+/** Ways of working, shown next to the technologies, without logos. */
 export const practices: Text[] = [
   {
     en: "AI-assisted development",

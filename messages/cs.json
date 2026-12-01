@@ -307,6 +307,8 @@
     "practicesLead": "Metody, které do projektu přináším vedle jazyků a frameworků výše: jak software navrhuji, vyvíjím a testuji, jak ho nasazuji a provozuji a co by měl mít v pořádku každý produkt, například přístupnost, SEO a lokalizaci.",
     "howIWork": "Jak pracuji",
     "howIWorkLead": "Jak tyto postupy vypadají v mé každodenní práci a na čem mi záleží u každé změny.",
+    "more": "Více",
+    "agentsLink": "Jak vzniká tento web s agenty",
     "levels": {
       "daily": "Používám denně",
       "comfortable": "Ovládám dobře",
@@ -439,6 +441,13 @@
         ]
       },
       {
+        "id": "agents",
+        "title": "Vytvořeno s AI agenty",
+        "paragraphs": [
+          "Tento web vytvářím s AI agenty jako nástrojem. Kód píše model, ale jestli je dost dobrý, rozhoduje prostředí kolem něj: sepsaná pravidla, backlog, který drží stav, kontroly u každé změny a moje vlastní review."
+        ]
+      },
+      {
         "id": "hosting",
         "title": "Hosting a soukromí",
         "paragraphs": [
@@ -454,7 +463,78 @@
         ]
       }
     ],
-    "assistantPrivacy": "Chatovací asistent posílá vaše otázky bez cookies a identifikátorů bezplatným poskytovatelům AI modelů (Groq, Cloudflare, Google a OpenRouter), kteří si je mohou ponechat podle vlastních podmínek. Samotný asistent je neukládá a Cloudflare Turnstile ověřuje, že se ptá člověk. Konverzace zůstává v této kartě prohlížeče, dokud ji nezavřete. Hlasový vstup používá rozpoznávání řeči vašeho prohlížeče, které v Chromu posílá zvuk společnosti Google."
+    "assistantPrivacy": "Chatovací asistent posílá vaše otázky bez cookies a identifikátorů bezplatným poskytovatelům AI modelů (Groq, Cloudflare, Google a OpenRouter), kteří si je mohou ponechat podle vlastních podmínek. Samotný asistent je neukládá a Cloudflare Turnstile ověřuje, že se ptá člověk. Konverzace zůstává v této kartě prohlížeče, dokud ji nezavřete. Hlasový vstup používá rozpoznávání řeči vašeho prohlížeče, které v Chromu posílá zvuk společnosti Google.",
+    "diagram": {
+      "label": "Jak se web sestavuje a doručuje",
+      "build": "Při sestavení",
+      "runtime": "Za běhu",
+      "content": {
+        "name": "Obsah",
+        "detail": "Typované moduly v pěti jazycích"
+      },
+      "next": {
+        "name": "Sestavení Next.js",
+        "detail": "Každá stránka předem vygenerovaná"
+      },
+      "cdn": {
+        "name": "Vercel CDN",
+        "detail": "Statické stránky blízko návštěvníka"
+      },
+      "form": {
+        "name": "Kontaktní formulář",
+        "detail": "Resend"
+      },
+      "status": {
+        "name": "Stav ukázek",
+        "detail": "Servery ukázek, cache 5 min"
+      },
+      "chat": {
+        "name": "Chat",
+        "detail": "Cloudflare Worker"
+      },
+      "caption": "Vše, co čtete, je sestavené předem. Tři části za běhu jsou volitelné: web funguje i bez nich."
+    },
+    "loop": {
+      "label": "Jedna změna krok za krokem",
+      "hint": "Vyberte krok.",
+      "next": "Další úkol z backlogu",
+      "steps": [
+        {
+          "name": "Plán",
+          "detail": "Vyberu jeden úkol z backlogu a zapíšu, kdy je hotový."
+        },
+        {
+          "name": "Návrh",
+          "detail": "Agent ho vytvoří podle pravidel v AGENTS.md."
+        },
+        {
+          "name": "Kontrola",
+          "detail": "Na změně běží Biome, TypeScript, Vitest, Playwright s axe a Lighthouse."
+        },
+        {
+          "name": "Review",
+          "detail": "Přečtu diff a změnu vyzkouším v běžící aplikaci."
+        },
+        {
+          "name": "Nasazení",
+          "detail": "Jeden cílený commit a datovaná poznámka v backlogu. Pushuji sám."
+        }
+      ],
+      "harness": [
+        {
+          "name": "Pravidla",
+          "detail": "AGENTS.md pro workspace i projekt"
+        },
+        {
+          "name": "Stav",
+          "detail": "Poznámky v backlogu a historie v gitu"
+        },
+        {
+          "name": "Úklid",
+          "detail": "Zastavené servery, smazané pracovní soubory"
+        }
+      ]
+    }
   },
   "terminal": {
     "title": "Terminál",

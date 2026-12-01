@@ -307,6 +307,8 @@
     "practicesLead": "Metódy, ktoré do projektu prinášam popri jazykoch a frameworkoch vyššie: ako softvér navrhujem, vyvíjam a testujem, ako ho nasadzujem a prevádzkujem a čo by mal mať v poriadku každý produkt, napríklad prístupnosť, SEO a lokalizáciu.",
     "howIWork": "Ako pracujem",
     "howIWorkLead": "Ako tieto postupy vyzerajú v mojej každodennej práci a na čom mi záleží pri každej zmene.",
+    "more": "Viac",
+    "agentsLink": "Ako vzniká táto stránka s agentmi",
     "levels": {
       "daily": "Používam denne",
       "comfortable": "Ovládam dobre",
@@ -439,6 +441,13 @@
         ]
       },
       {
+        "id": "agents",
+        "title": "Vytvorené s AI agentmi",
+        "paragraphs": [
+          "Túto stránku vytváram s AI agentmi ako nástrojom. Kód píše model, ale či je dosť dobrý, rozhoduje prostredie okolo neho: spísané pravidlá, backlog, ktorý drží stav, kontroly pri každej zmene a moje vlastné review."
+        ]
+      },
+      {
         "id": "hosting",
         "title": "Hosting a súkromie",
         "paragraphs": [
@@ -454,7 +463,78 @@
         ]
       }
     ],
-    "assistantPrivacy": "Chatovací asistent posiela vaše otázky bez cookies a identifikátorov bezplatným poskytovateľom AI modelov (Groq, Cloudflare, Google a OpenRouter), ktorí si ich môžu ponechať podľa vlastných podmienok. Samotný asistent ich neukladá a Cloudflare Turnstile overuje, že sa pýta človek. Konverzácia zostáva v tejto karte prehliadača, kým ju nezatvoríte. Hlasový vstup používa rozpoznávanie reči vášho prehliadača, ktoré v Chrome posiela zvuk spoločnosti Google."
+    "assistantPrivacy": "Chatovací asistent posiela vaše otázky bez cookies a identifikátorov bezplatným poskytovateľom AI modelov (Groq, Cloudflare, Google a OpenRouter), ktorí si ich môžu ponechať podľa vlastných podmienok. Samotný asistent ich neukladá a Cloudflare Turnstile overuje, že sa pýta človek. Konverzácia zostáva v tejto karte prehliadača, kým ju nezatvoríte. Hlasový vstup používa rozpoznávanie reči vášho prehliadača, ktoré v Chrome posiela zvuk spoločnosti Google.",
+    "diagram": {
+      "label": "Ako sa stránka zostavuje a doručuje",
+      "build": "Pri zostavení",
+      "runtime": "Počas behu",
+      "content": {
+        "name": "Obsah",
+        "detail": "Typované moduly v piatich jazykoch"
+      },
+      "next": {
+        "name": "Zostavenie Next.js",
+        "detail": "Každá stránka vopred vygenerovaná"
+      },
+      "cdn": {
+        "name": "Vercel CDN",
+        "detail": "Statické stránky blízko návštevníka"
+      },
+      "form": {
+        "name": "Kontaktný formulár",
+        "detail": "Resend"
+      },
+      "status": {
+        "name": "Stav ukážok",
+        "detail": "Servery ukážok, cache 5 min"
+      },
+      "chat": {
+        "name": "Chat",
+        "detail": "Cloudflare Worker"
+      },
+      "caption": "Všetko, čo čítate, je zostavené vopred. Tri časti počas behu sú voliteľné: stránka funguje aj bez nich."
+    },
+    "loop": {
+      "label": "Jedna zmena krok za krokom",
+      "hint": "Vyberte krok.",
+      "next": "Ďalšia úloha z backlogu",
+      "steps": [
+        {
+          "name": "Plán",
+          "detail": "Vyberiem jednu úlohu z backlogu a zapíšem, kedy je hotová."
+        },
+        {
+          "name": "Návrh",
+          "detail": "Agent ju vytvorí podľa pravidiel v AGENTS.md."
+        },
+        {
+          "name": "Kontrola",
+          "detail": "Na zmene bežia Biome, TypeScript, Vitest, Playwright s axe a Lighthouse."
+        },
+        {
+          "name": "Review",
+          "detail": "Prečítam diff a zmenu vyskúšam v bežiacej aplikácii."
+        },
+        {
+          "name": "Nasadenie",
+          "detail": "Jeden cielený commit a datovaná poznámka v backlogu. Pushujem sám."
+        }
+      ],
+      "harness": [
+        {
+          "name": "Pravidlá",
+          "detail": "AGENTS.md pre workspace aj projekt"
+        },
+        {
+          "name": "Stav",
+          "detail": "Poznámky v backlogu a história v gite"
+        },
+        {
+          "name": "Upratanie",
+          "detail": "Zastavené servery, zmazané pracovné súbory"
+        }
+      ]
+    }
   },
   "terminal": {
     "title": "Terminál",

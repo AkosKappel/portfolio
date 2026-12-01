@@ -307,6 +307,8 @@
     "practicesLead": "The methods I bring to a project besides the languages and frameworks above: how I design, build and test software, how I ship and run it, and what every product should get right, such as accessibility, SEO and localization.",
     "howIWork": "How I work",
     "howIWorkLead": "What these practices look like in my daily work, and what I care about in every change.",
+    "more": "More",
+    "agentsLink": "How this site is built with agents",
     "levels": {
       "daily": "Daily use",
       "comfortable": "Comfortable",
@@ -439,6 +441,13 @@
         ]
       },
       {
+        "id": "agents",
+        "title": "Built with AI agents",
+        "paragraphs": [
+          "I build this site with AI coding agents as a tool. The model writes code, but the setup around it decides whether that code is good enough: written rules, a backlog that keeps the state, checks on every change and my own review."
+        ]
+      },
+      {
         "id": "hosting",
         "title": "Hosting and privacy",
         "paragraphs": [
@@ -454,7 +463,78 @@
         ]
       }
     ],
-    "assistantPrivacy": "The chat assistant sends your questions, without any cookies or identifiers, to free AI model providers (Groq, Cloudflare, Google and OpenRouter), which may keep them under their own terms. The assistant itself does not store them, and Cloudflare Turnstile checks that a person is asking. The conversation stays in this browser tab until you close it. Voice input uses your browser's speech recognition, which in Chrome sends the audio to Google."
+    "assistantPrivacy": "The chat assistant sends your questions, without any cookies or identifiers, to free AI model providers (Groq, Cloudflare, Google and OpenRouter), which may keep them under their own terms. The assistant itself does not store them, and Cloudflare Turnstile checks that a person is asking. The conversation stays in this browser tab until you close it. Voice input uses your browser's speech recognition, which in Chrome sends the audio to Google.",
+    "diagram": {
+      "label": "How the site is built and served",
+      "build": "Build time",
+      "runtime": "At runtime",
+      "content": {
+        "name": "Content",
+        "detail": "Typed modules in five languages"
+      },
+      "next": {
+        "name": "Next.js build",
+        "detail": "Every page generated ahead of time"
+      },
+      "cdn": {
+        "name": "Vercel CDN",
+        "detail": "Static pages close to the visitor"
+      },
+      "form": {
+        "name": "Contact form",
+        "detail": "Resend"
+      },
+      "status": {
+        "name": "Demo status",
+        "detail": "Demo hosts, cached 5 min"
+      },
+      "chat": {
+        "name": "Chat",
+        "detail": "Cloudflare Worker"
+      },
+      "caption": "Everything you read is built ahead of time. The three runtime parts are optional: the site works without them."
+    },
+    "loop": {
+      "label": "One change, step by step",
+      "hint": "Select a step.",
+      "next": "Next backlog item",
+      "steps": [
+        {
+          "name": "Plan",
+          "detail": "I pick one backlog item and write down when it is done."
+        },
+        {
+          "name": "Draft",
+          "detail": "The agent builds it, following the rules in AGENTS.md."
+        },
+        {
+          "name": "Check",
+          "detail": "Biome, TypeScript, Vitest, Playwright with axe and Lighthouse run on the change."
+        },
+        {
+          "name": "Review",
+          "detail": "I read the diff and try the change in the running app."
+        },
+        {
+          "name": "Ship",
+          "detail": "One focused commit and a dated note in the backlog. I push it myself."
+        }
+      ],
+      "harness": [
+        {
+          "name": "Rules",
+          "detail": "AGENTS.md for the workspace and the project"
+        },
+        {
+          "name": "State",
+          "detail": "Backlog notes and git history"
+        },
+        {
+          "name": "Clean-up",
+          "detail": "Servers stopped, scratch files removed"
+        }
+      ]
+    }
   },
   "terminal": {
     "title": "Terminal",
