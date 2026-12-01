@@ -12,6 +12,7 @@ import { oasis } from "./oasis";
 import { oriel } from "./oriel";
 import { petguide } from "./petguide";
 import { pokedex } from "./pokedex";
+import { portfolioAssistant } from "./portfolio-assistant";
 import { sketchbook } from "./sketchbook";
 import { skysense } from "./skysense";
 import { smarttechEShop } from "./smarttech-e-shop";
@@ -20,6 +21,7 @@ import { wacMicrofrontends } from "./wac-microfrontends";
 /** Order is the "Recommended" order on the projects page. */
 export const projects: Project[] = [
   skysense,
+  portfolioAssistant,
   feastFinder,
   modernFashionStore,
   budgetMaster,
