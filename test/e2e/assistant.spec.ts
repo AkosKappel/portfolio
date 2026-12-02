@@ -121,6 +121,33 @@ test("the chat sends the conversation and the page language", async ({ page }) =
   });
 });
 
+test("the full-screen chat continues the conversation from the floating chat", async ({ page }) => {
+  await stubTurnstile(page);
+  await stubWorker(
+    page,
+    { status: 200, body: "He works at IGT Systems." },
+    { status: 200, body: "Yes, he is." },
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ask about me" }).click();
+  const input = page.getByRole("textbox", { name: "Ask a question about Ákos" });
+  await input.fill("Where does he work?");
+  await input.press("Enter");
+  await expect(page.getByRole("dialog").getByText("He works at IGT Systems.")).toBeVisible();
+
+  await page.getByRole("link", { name: "Open in full screen" }).click();
+  await expect(page).toHaveURL(/\/chat$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Ask about Ákos" })).toBeVisible();
+  // The floating button steps aside, and the conversation carries over.
+  await expect(page.getByRole("button", { name: "Ask about me" })).toHaveCount(0);
+  const conversation = page.getByRole("list", { name: "Conversation" });
+  await expect(conversation.getByText("He works at IGT Systems.")).toBeVisible();
+
+  await input.fill("Is he open to remote work?");
+  await input.press("Enter");
+  await expect(conversation.getByText("Yes, he is.")).toBeVisible();
+});
+
 test("the chat explains errors and retries when the assistant is busy", async ({ page }) => {
   await stubTurnstile(page);
   await stubWorker(

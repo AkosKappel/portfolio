@@ -11,7 +11,8 @@
     "cv": "Životopis",
     "main": "Hlavní",
     "colophon": "O tomto webu",
-    "assistant": "AI chat",
+    "chat": "AI chat",
+    "assistant": "Jak funguje chat",
     "terminal": "Terminál"
   },
   "common": {
@@ -676,12 +677,14 @@
       "botCheck": "Ověření, že nejste robot, selhalo. Obnovte prosím stránku a zkuste to znovu.",
       "cutOff": "Odpověď byla přerušena.",
       "failed": "Něco se pokazilo. Zkuste to prosím znovu."
-    }
+    },
+    "fullScreen": "Otevřít na celou obrazovku"
   },
   "assistantPage": {
     "title": "Jak funguje chat",
     "description": "AI asistent na tomto webu: jak odpovídá na otázky, které bezplatné modely odpovídají, jak se kontrolují odpovědi a co se děje s vašimi údaji.",
     "lead": "Chat „Zeptejte se na mě“ je samostatný malý AI systém. Tato stránka vysvětluje, jak odpovídá na otázky, jaké bezplatné modely používá, jak si vede v pravidelných testech a co se děje s vašimi údaji.",
+    "openChat": "Otevřít chat",
     "flowTitle": "Od otázky k odpovědi",
     "steps": [
       "Váš prohlížeč pošle otázku, dosavadní konverzaci a stránku, na které jste, do Cloudflare Workeru spolu s neviditelnou kontrolou Turnstile proti robotům.",
@@ -706,5 +709,10 @@
     "privacyText": "Otázky jdou poskytovatelům modelů bez cookies a identifikátorů a poskytovatelé si je mohou ponechat podle vlastních podmínek. Worker neukládá žádné konverzace a zaznamenává jen to, který model odpověděl a jak rychle. Hodnocení posílá jen název modelu a palec nahoru nebo dolů. Hlasový vstup používá rozpoznávání řeči vašeho prohlížeče, které v Chromu posílá zvuk společnosti Google.",
     "builtTitle": "Jak je postavený",
     "builtText": "Cloudflare Worker v TypeScriptu s poskytovateli Groq, Google AI Studio, OpenRouter a Cloudflare Workers AI a front end tohoto webu v Next.js. Ákos ho navrhl a zkontroloval každou změnu; při psaní pomáhali AI agenti pro programování."
+  },
+  "chatPage": {
+    "title": "AI chat",
+    "description": "Zeptejte se AI asistenta na mou práci, projekty a dovednosti v chatu na celou obrazovku. Odpovídá z obsahu tohoto webu.",
+    "off": "Chat není v této verzi webu dostupný. Kontaktovat mě můžete přes stránku Kontakt."
   }
 }

@@ -11,7 +11,8 @@
     "cv": "CV",
     "main": "Main",
     "colophon": "About this site",
-    "assistant": "AI chat",
+    "chat": "AI chat",
+    "assistant": "How the chat works",
     "terminal": "Terminal"
   },
   "common": {
@@ -676,12 +677,14 @@
       "botCheck": "The bot check failed. Please reload the page and try again.",
       "cutOff": "The answer was cut off.",
       "failed": "Something went wrong. Please try again."
-    }
+    },
+    "fullScreen": "Open in full screen"
   },
   "assistantPage": {
     "title": "How the chat works",
     "description": "The AI assistant on this site: how it answers a question, which free models answer, how its answers are checked and what happens to your data.",
     "lead": "The \"Ask about me\" chat is a small AI system of its own. This page explains how it answers a question, which free models it uses, how well it scores in regular tests and what happens to your data.",
+    "openChat": "Open the chat",
     "flowTitle": "From question to answer",
     "steps": [
       "Your browser sends the question, the conversation so far and the page you are on to a Cloudflare Worker, together with an invisible Turnstile check against bots.",
@@ -706,5 +709,10 @@
     "privacyText": "Questions go to the model providers without cookies or identifiers, and the providers may keep them under their own terms. The Worker stores no conversations and logs only which model answered and how fast. A rating sends only the model's name and thumbs up or down. Voice input uses your browser's speech recognition, which in Chrome sends the audio to Google.",
     "builtTitle": "How it is built",
     "builtText": "A Cloudflare Worker in TypeScript with Groq, Google AI Studio, OpenRouter and Cloudflare Workers AI as providers, and this site's Next.js front end. Ákos designed it and reviewed every change; AI coding agents helped write it."
+  },
+  "chatPage": {
+    "title": "AI chat",
+    "description": "Ask the AI assistant about my work, projects and skills in a full-screen chat. It answers from this site.",
+    "off": "The chat is not available on this version of the site. You can still reach me through the contact page."
   }
 }

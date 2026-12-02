@@ -4,6 +4,7 @@ import { MessageCircle, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "@/i18n/navigation";
 
 // The panel, Turnstile and the chat logic load only when the visitor first opens the chat, so
 // pages pay for the button alone.
@@ -17,6 +18,7 @@ export function AssistantLauncher() {
   const [open, setOpen] = useState(false);
   const [started, setStarted] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
 
   const close = () => {
     setOpen(false);
@@ -34,6 +36,9 @@ export function AssistantLauncher() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
+
+  // The /chat page shows the same conversation full screen, so the floating chat steps aside.
+  if (pathname === "/chat") return null;
 
   return (
     <>

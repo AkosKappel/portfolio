@@ -11,7 +11,8 @@
     "cv": "Životopis",
     "main": "Hlavná",
     "colophon": "O tejto stránke",
-    "assistant": "AI chat",
+    "chat": "AI chat",
+    "assistant": "Ako funguje chat",
     "terminal": "Terminál"
   },
   "common": {
@@ -676,12 +677,14 @@
       "botCheck": "Overenie, že nie ste robot, zlyhalo. Obnovte prosím stránku a skúste to znova.",
       "cutOff": "Odpoveď bola prerušená.",
       "failed": "Niečo sa pokazilo. Skúste to prosím znova."
-    }
+    },
+    "fullScreen": "Otvoriť na celú obrazovku"
   },
   "assistantPage": {
     "title": "Ako funguje chat",
     "description": "AI asistent na tejto stránke: ako odpovedá na otázky, ktoré bezplatné modely odpovedajú, ako sa kontrolujú odpovede a čo sa deje s vašimi údajmi.",
     "lead": "Chat „Opýtajte sa na mňa“ je samostatný malý AI systém. Táto stránka vysvetľuje, ako odpovedá na otázky, aké bezplatné modely používa, ako dobre obstojí v pravidelných testoch a čo sa deje s vašimi údajmi.",
+    "openChat": "Otvoriť chat",
     "flowTitle": "Od otázky k odpovedi",
     "steps": [
       "Váš prehliadač pošle otázku, doterajšiu konverzáciu a stránku, na ktorej ste, do Cloudflare Workera spolu s neviditeľnou kontrolou Turnstile proti robotom.",
@@ -706,5 +709,10 @@
     "privacyText": "Otázky idú poskytovateľom modelov bez cookies a identifikátorov a poskytovatelia si ich môžu ponechať podľa vlastných podmienok. Worker neukladá žiadne konverzácie a zaznamenáva len to, ktorý model odpovedal a ako rýchlo. Hodnotenie posiela len názov modelu a palec hore alebo dole. Hlasový vstup používa rozpoznávanie reči vášho prehliadača, ktoré v Chrome posiela zvuk spoločnosti Google.",
     "builtTitle": "Ako je postavený",
     "builtText": "Cloudflare Worker v TypeScripte s poskytovateľmi Groq, Google AI Studio, OpenRouter a Cloudflare Workers AI a front end tohto webu v Next.js. Ákos ho navrhol a skontroloval každú zmenu; pri písaní pomáhali AI agenti na programovanie."
+  },
+  "chatPage": {
+    "title": "AI chat",
+    "description": "Opýtajte sa AI asistenta na moju prácu, projekty a zručnosti v chate na celú obrazovku. Odpovedá z obsahu tejto stránky.",
+    "off": "Chat nie je v tejto verzii stránky dostupný. Kontaktovať ma môžete cez stránku Kontakt."
   }
 }

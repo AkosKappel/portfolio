@@ -11,7 +11,8 @@
     "cv": "Lebenslauf",
     "main": "Hauptmenü",
     "colophon": "Über diese Seite",
-    "assistant": "KI-Chat",
+    "chat": "KI-Chat",
+    "assistant": "So funktioniert der Chat",
     "terminal": "Terminal"
   },
   "common": {
@@ -676,12 +677,14 @@
       "botCheck": "Die Bot-Prüfung ist fehlgeschlagen. Bitte laden Sie die Seite neu und versuchen Sie es erneut.",
       "cutOff": "Die Antwort wurde unterbrochen.",
       "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
-    }
+    },
+    "fullScreen": "Im Vollbild öffnen"
   },
   "assistantPage": {
     "title": "So funktioniert der Chat",
     "description": "Der KI-Assistent dieser Website: wie er Fragen beantwortet, welche kostenlosen Modelle antworten, wie die Antworten geprüft werden und was mit Ihren Daten geschieht.",
     "lead": "Der Chat „Fragen zu mir“ ist ein eigenes kleines KI-System. Diese Seite erklärt, wie er eine Frage beantwortet, welche kostenlosen Modelle er nutzt, wie gut er in regelmäßigen Tests abschneidet und was mit Ihren Daten passiert.",
+    "openChat": "Chat öffnen",
     "flowTitle": "Von der Frage zur Antwort",
     "steps": [
       "Ihr Browser sendet die Frage, die bisherige Unterhaltung und die Seite, auf der Sie sind, an einen Cloudflare Worker, zusammen mit einer unsichtbaren Turnstile-Prüfung gegen Bots.",
@@ -706,5 +709,10 @@
     "privacyText": "Fragen gehen ohne Cookies oder Kennungen an die Modellanbieter, die sie nach ihren eigenen Bedingungen speichern können. Der Worker speichert keine Unterhaltungen und protokolliert nur, welches Modell wie schnell geantwortet hat. Eine Bewertung sendet nur den Modellnamen und Daumen hoch oder runter. Die Spracheingabe nutzt die Spracherkennung Ihres Browsers, die in Chrome den Ton an Google sendet.",
     "builtTitle": "Wie er gebaut ist",
     "builtText": "Ein Cloudflare Worker in TypeScript mit Groq, Google AI Studio, OpenRouter und Cloudflare Workers AI als Anbietern und das Next.js-Frontend dieser Website. Ákos hat ihn entworfen und jede Änderung geprüft; KI-Coding-Agenten haben beim Schreiben geholfen."
+  },
+  "chatPage": {
+    "title": "KI-Chat",
+    "description": "Fragen Sie den KI-Assistenten im Vollbild-Chat nach meiner Arbeit, meinen Projekten und Fähigkeiten. Er antwortet anhand dieser Website.",
+    "off": "Der Chat ist in dieser Version der Website nicht verfügbar. Sie erreichen mich weiterhin über die Kontaktseite."
   }
 }

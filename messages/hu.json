@@ -11,7 +11,8 @@
     "cv": "Önéletrajz",
     "main": "Főmenü",
     "colophon": "Az oldalról",
-    "assistant": "AI-csevegő",
+    "chat": "AI-csevegő",
+    "assistant": "Így működik a csevegő",
     "terminal": "Terminál"
   },
   "common": {
@@ -676,12 +677,14 @@
       "botCheck": "A robotellenőrzés nem sikerült. Kérem, töltse újra az oldalt, és próbálja újra.",
       "cutOff": "A válasz megszakadt.",
       "failed": "Valami hiba történt. Kérem, próbálja újra."
-    }
+    },
+    "fullScreen": "Megnyitás teljes képernyőn"
   },
   "assistantPage": {
     "title": "Így működik a csevegő",
     "description": "Az oldal AI-asszisztense: hogyan válaszol a kérdésekre, mely ingyenes modellek válaszolnak, hogyan ellenőrizzük a válaszokat, és mi történik az adataival.",
     "lead": "A „Kérdezzen rólam” csevegő egy önálló kis AI-rendszer. Ez az oldal elmagyarázza, hogyan válaszol egy kérdésre, milyen ingyenes modelleket használ, milyen jól teljesít a rendszeres teszteken, és mi történik az adataival.",
+    "openChat": "Csevegő megnyitása",
     "flowTitle": "A kérdéstől a válaszig",
     "steps": [
       "A böngészője elküldi a kérdést, az eddigi beszélgetést és az oldalt, amelyen éppen van, egy Cloudflare Workernek, egy láthatatlan Turnstile-ellenőrzéssel együtt a robotok ellen.",
@@ -706,5 +709,10 @@
     "privacyText": "A kérdések sütik és azonosítók nélkül jutnak el a modellszolgáltatókhoz, amelyek a saját feltételeik szerint megőrizhetik azokat. A Worker nem tárol beszélgetéseket, csak azt naplózza, melyik modell válaszolt és milyen gyorsan. Az értékelés csak a modell nevét és a felfelé vagy lefelé mutató hüvelykujjat küldi el. A hangalapú bevitel a böngésző beszédfelismerését használja, amely Chrome-ban a hangot a Google-nek küldi.",
     "builtTitle": "Hogyan épül fel",
     "builtText": "Egy TypeScriptben írt Cloudflare Worker, Groq, Google AI Studio, OpenRouter és Cloudflare Workers AI szolgáltatókkal, valamint ennek az oldalnak a Next.js-frontendje. Ákos tervezte meg és nézett át minden változtatást; a megírásában AI kódoló ügynökök segítettek."
+  },
+  "chatPage": {
+    "title": "AI-csevegő",
+    "description": "Kérdezd az AI asszisztenst a munkámról, projektjeimről és készségeimről teljes képernyős csevegőben. Az oldal tartalmából válaszol.",
+    "off": "A csevegő az oldal ezen verziójában nem érhető el. A kapcsolati oldalon továbbra is elérsz."
   }
 }

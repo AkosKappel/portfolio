@@ -1,8 +1,16 @@
+import { MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Page, PageHeader } from "@/components/ui/page";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { assistantConfig, type EvalRun, modelLabel, passRate } from "@/lib/assistant";
+import {
+  assistantConfig,
+  assistantEnabled,
+  type EvalRun,
+  modelLabel,
+  passRate,
+} from "@/lib/assistant";
 import { alternates } from "@/lib/metadata";
 
 // The weekly eval results come from the Worker (`GET /evals`) and are fetched again once a day.
@@ -48,6 +56,17 @@ export default async function AssistantPage({ params }: PageProps<"/[locale]/ass
   return (
     <Page>
       <PageHeader title={t("title")} lead={t("lead")} />
+      {assistantEnabled ? (
+        <p className="-mt-2 mb-12">
+          <Link
+            href="/chat"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-opacity hover:opacity-90"
+          >
+            <MessageCircle aria-hidden size={18} />
+            {t("openChat")}
+          </Link>
+        </p>
+      ) : null}
       <div className="grid max-w-3xl gap-12 pb-16 text-lg">
         <section aria-labelledby="flow">
           <h2 id="flow" className="text-2xl font-semibold">

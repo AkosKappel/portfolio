@@ -5,6 +5,7 @@ import {
   Check,
   CircleAlert,
   Copy,
+  Maximize2,
   Mic,
   MicOff,
   RotateCcw,
@@ -146,10 +147,23 @@ function Sources({ sources, onNavigate }: { sources: Source[]; onNavigate: () =>
 const iconButton =
   "grid size-7 place-items-center rounded-full text-muted hover:bg-accent-soft hover:text-ink aria-pressed:text-accent";
 
-type Props = { id: string; open: boolean; onClose: () => void };
+type Props =
+  | { id: string; variant?: "floating"; open: boolean; onClose: () => void }
+  | { id: string; variant: "page"; open?: undefined; onClose?: undefined };
 
-/** The chat panel. Loaded only when the visitor first opens the chat. */
-export default function AssistantPanel({ id, open, onClose }: Props) {
+const noop = () => {};
+
+/**
+ * The chat. `floating` is the panel behind the "Ask about me" button, loaded when the visitor
+ * first opens it; `page` fills the /chat page. Both keep the same conversation in sessionStorage.
+ */
+export default function AssistantPanel({
+  id,
+  variant = "floating",
+  open = true,
+  onClose = noop,
+}: Props) {
+  const page = variant === "page";
   const t = useTranslations("assistant");
   const locale = useLocale();
   const titleId = useId();
@@ -291,40 +305,60 @@ export default function AssistantPanel({ id, open, onClose }: Props) {
   }
 
   const suggestions = t.raw("suggestions") as string[];
+  const Heading = page ? "h1" : "h2";
+  // On the page the content keeps a readable width while the scroll area spans the window.
+  const column = page ? "px-[max(1rem,calc((100%-48rem)/2))]" : "px-4";
   const lastIndex = messages.length - 1;
 
   return (
     <section
       id={id}
-      role="dialog"
+      role={page ? undefined : "dialog"}
       aria-labelledby={titleId}
       hidden={!open}
-      className="fixed right-3 bottom-20 z-50 [view-transition-name:assistant-panel] flex h-[min(36rem,calc(100dvh-7rem))] w-[min(26rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl sm:right-5 print:hidden"
+      className={
+        page
+          ? "flex h-[calc(100dvh-4rem)] flex-col bg-surface/60"
+          : "fixed right-3 bottom-20 z-50 [view-transition-name:assistant-panel] flex h-[min(36rem,calc(100dvh-7rem))] w-[min(26rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl sm:right-5 print:hidden"
+      }
     >
-      <header className="flex items-start gap-3 border-b border-line px-4 py-3">
-        <Sparkles aria-hidden size={20} className="mt-0.5 shrink-0 text-accent" />
+      <header className={`flex items-start gap-3 border-b border-line py-3 ${column}`}>
+        <Sparkles aria-hidden size={page ? 24 : 20} className="mt-0.5 shrink-0 text-accent" />
         <div className="flex-1">
-          <h2 id={titleId} className="font-semibold">
+          <Heading id={titleId} className={page ? "text-xl font-semibold" : "font-semibold"}>
             {t("title")}
-          </h2>
+          </Heading>
           <p className="text-sm text-muted">{t("subtitle")}</p>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t("close")}
-          title={t("close")}
-          className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-accent-soft"
-        >
-          <X aria-hidden size={18} />
-        </button>
+        {page ? null : (
+          <>
+            <Link
+              href="/chat"
+              onClick={onClose}
+              aria-label={t("fullScreen")}
+              title={t("fullScreen")}
+              className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-accent-soft"
+            >
+              <Maximize2 aria-hidden size={16} />
+            </Link>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t("close")}
+              title={t("close")}
+              className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-accent-soft"
+            >
+              <X aria-hidden size={18} />
+            </button>
+          </>
+        )}
       </header>
 
       <ol
         ref={list}
         aria-label={t("conversation")}
         aria-busy={busy}
-        className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4"
+        className={`flex flex-1 flex-col gap-3 overflow-y-auto py-4 ${column}`}
       >
         {messages.length === 0 ? (
           <li className="grid gap-3">
@@ -491,7 +525,7 @@ export default function AssistantPanel({ id, open, onClose }: Props) {
       </p>
 
       <form
-        className="grid gap-2 border-t border-line p-3"
+        className={`grid gap-2 border-t border-line py-3 ${column}`}
         onSubmit={(event) => {
           event.preventDefault();
           submit(draft);
