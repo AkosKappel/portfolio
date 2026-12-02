@@ -580,7 +580,7 @@ export default function AssistantPanel({
           if (message.role === "user") {
             return (
               <li
-                // biome-ignore lint/suspicious/noArrayIndexKey: messages are only ever appended
+                // biome-ignore lint/suspicious/noArrayIndexKey: messages hold no state of their own, so a key by position stays correct when a chat grows or another chat replaces it
                 key={index}
                 className="max-w-[85%] self-end rounded-2xl rounded-br-sm bg-accent px-3.5 py-2 text-on-accent"
               >
@@ -602,7 +602,7 @@ export default function AssistantPanel({
           const streaming = busy && index === lastIndex;
           return (
             <li
-              // biome-ignore lint/suspicious/noArrayIndexKey: messages are only ever appended
+              // biome-ignore lint/suspicious/noArrayIndexKey: messages hold no state of their own, so a key by position stays correct when a chat grows or another chat replaces it
               key={index}
               className="grid max-w-[92%] gap-2 self-start"
             >

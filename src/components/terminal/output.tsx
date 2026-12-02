@@ -29,8 +29,7 @@ export function Lines({ lines }: { lines: ReactNode[] }) {
   return (
     <>
       {lines.map((line, index) => (
-        // Lines are static once printed, so their position is a stable key.
-        // biome-ignore lint/suspicious/noArrayIndexKey: see above
+        // biome-ignore lint/suspicious/noArrayIndexKey: lines never change once printed, so their position is a stable key
         <p key={index}>{line}</p>
       ))}
     </>
