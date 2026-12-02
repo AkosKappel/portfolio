@@ -72,6 +72,7 @@
   },
   "commands": {
     "open": "Hľadať a príkazy",
+    "ask": "Opýtať sa AI",
     "title": "Paleta príkazov",
     "close": "Zavrieť",
     "placeholder": "Prejsť na stránku, projekt alebo nastavenie",
@@ -645,6 +646,7 @@
     }
   },
   "assistant": {
+    "jumpToLatest": "Prejsť na najnovšie",
     "open": "Opýtajte sa na mňa",
     "close": "Zavrieť chat",
     "title": "Opýtajte sa na Ákosa",

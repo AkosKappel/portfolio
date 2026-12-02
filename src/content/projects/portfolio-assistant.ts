@@ -273,21 +273,21 @@ export const portfolioAssistant: Project = {
   repoUrl: "https://github.com/AkosKappel/portfolio-assistant",
   liveUrl: "https://akoskappel.dev/assistant",
   image: {
-    src: "/images/projects/portfolio-assistant-2026.webp",
+    src: "/images/projects/portfolio-assistant/api-docs.webp",
     width: 1280,
     height: 800,
     alt: {
-      en: "The chat open on the home page, answering where Ákos works now, with sources and follow-up questions",
-      sk: "Chat otvorený na úvodnej stránke odpovedá, kde Ákos teraz pracuje, so zdrojmi a ďalšími otázkami",
-      de: "Der Chat auf der Startseite beantwortet, wo Ákos jetzt arbeitet, mit Quellen und Folgefragen",
-      cs: "Chat otevřený na úvodní stránce odpovídá, kde Ákos teď pracuje, se zdroji a dalšími otázkami",
-      hu: "A kezdőlapon megnyitott chat arra válaszol, hol dolgozik most Ákos, forrásokkal és további kérdésekkel",
+      en: "Swagger UI listing the chat, feedback, evals and health endpoints",
+      sk: "Swagger UI so zoznamom endpointov chat, feedback, evals a health",
+      de: "Swagger UI mit den Endpunkten chat, feedback, evals und health",
+      cs: "Swagger UI se seznamem endpointů chat, feedback, evals a health",
+      hu: "Swagger UI a chat, feedback, evals és health végpontokkal",
     },
   },
   gallery: [
     {
-      src: "/images/projects/portfolio-assistant/demo.webp",
-      video: "/images/projects/portfolio-assistant/demo.mp4",
+      src: "/images/projects/portfolio-assistant/chat-demo.webp",
+      video: "/images/projects/portfolio-assistant/chat-demo.mp4",
       width: 1280,
       height: 800,
       alt: {
@@ -306,7 +306,7 @@ export const portfolioAssistant: Project = {
       },
     },
     {
-      src: "/images/projects/portfolio-assistant/recruiter.webp",
+      src: "/images/projects/portfolio-assistant/chat-recruiter.webp",
       width: 1280,
       height: 800,
       alt: {

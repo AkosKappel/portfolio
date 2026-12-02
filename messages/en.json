@@ -72,6 +72,7 @@
   },
   "commands": {
     "open": "Search and commands",
+    "ask": "Ask the AI",
     "title": "Command palette",
     "close": "Close",
     "placeholder": "Go to a page, project or setting",
@@ -641,6 +642,7 @@
     }
   },
   "assistant": {
+    "jumpToLatest": "Jump to latest",
     "open": "Ask about me",
     "close": "Close chat",
     "title": "Ask about Ákos",

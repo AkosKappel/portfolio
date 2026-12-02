@@ -72,6 +72,7 @@
   },
   "commands": {
     "open": "Keresés és parancsok",
+    "ask": "Kérdezze az AI-t",
     "title": "Parancspaletta",
     "close": "Bezárás",
     "placeholder": "Oldal, projekt vagy beállítás keresése",
@@ -641,6 +642,7 @@
     }
   },
   "assistant": {
+    "jumpToLatest": "Ugrás a legújabbra",
     "open": "Kérdezzen rólam",
     "close": "Csevegés bezárása",
     "title": "Kérdezzen Ákosról",

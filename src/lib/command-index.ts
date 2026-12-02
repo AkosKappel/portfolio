@@ -11,12 +11,23 @@ import type { Command } from "./commands";
 
 type Messages = typeof messages;
 
-/** Every page, project and section anchor plus the appearance and language settings, from the site's data. */
+/**
+ * Every page, project and section anchor plus the appearance and language settings, from the
+ * site's data. "Ask the AI" comes first and stands in for the /chat page entry.
+ */
 export function buildCommandIndex(locale: Locale, m: Messages): Command[] {
+  const ask: Command = {
+    id: "ask",
+    group: m.nav.chat,
+    label: m.commands.ask,
+    keywords: ["AI", "chat", "assistant", m.assistant.open],
+    href: "/chat",
+  };
+
   const pages: Command[] = [
     { href: "/", key: "home" } as const,
     ...navigation,
-    ...secondaryNavigation,
+    ...secondaryNavigation.filter(({ key }) => key !== "chat"),
   ].map(({ href, key }) => ({
     id: `page:${key}`,
     group: m.commands.pages,
@@ -102,5 +113,5 @@ export function buildCommandIndex(locale: Locale, m: Messages): Command[] {
     },
   ];
 
-  return [...pages, ...projectCommands, ...sections, ...settings];
+  return [ask, ...pages, ...projectCommands, ...sections, ...settings];
 }

@@ -72,6 +72,7 @@
   },
   "commands": {
     "open": "Suche und Befehle",
+    "ask": "Die KI fragen",
     "title": "Befehlspalette",
     "close": "Schließen",
     "placeholder": "Zu einer Seite, einem Projekt oder einer Einstellung",
@@ -645,6 +646,7 @@
     }
   },
   "assistant": {
+    "jumpToLatest": "Zum Neuesten springen",
     "open": "Fragen zu mir",
     "close": "Chat schließen",
     "title": "Fragen zu Ákos",

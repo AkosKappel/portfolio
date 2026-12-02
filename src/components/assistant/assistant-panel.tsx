@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowDown,
   Briefcase,
   Check,
   CircleAlert,
@@ -175,6 +176,8 @@ export default function AssistantPanel({
   const [announcement, setAnnouncement] = useState("");
   const [copied, setCopied] = useState<number | null>(null);
   const [recruiter, setRecruiter] = useState(false);
+  // False while the visitor has scrolled up to read; new text then stops pulling them down.
+  const [atBottom, setAtBottom] = useState(true);
   const pathname = usePathname();
   const input = useRef<HTMLTextAreaElement>(null);
   const list = useRef<HTMLOListElement>(null);
@@ -192,11 +195,16 @@ export default function AssistantPanel({
     if (open) input.current?.focus();
   }, [open]);
 
-  // Keeps the newest text in view while an answer streams in.
+  // Keeps the newest text in view while an answer streams in, unless the visitor scrolled up.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every new piece of the answer
   useEffect(() => {
-    list.current?.scrollTo({ top: list.current.scrollHeight });
+    if (atBottom) list.current?.scrollTo({ top: list.current.scrollHeight });
   }, [messages, error]);
+
+  function jumpToLatest() {
+    setAtBottom(true);
+    list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
+  }
 
   /** Sends the conversation and streams the answer into a new message at the end. */
   async function ask(history: Turn[]) {
@@ -269,6 +277,7 @@ export default function AssistantPanel({
     speech.stop();
     setDraft("");
     setRecruiter(false);
+    setAtBottom(true);
     ask([
       ...messages,
       recruiter ? { role: "user", content, mode: "recruiter" } : { role: "user", content },
@@ -358,6 +367,10 @@ export default function AssistantPanel({
         ref={list}
         aria-label={t("conversation")}
         aria-busy={busy}
+        onScroll={(event) => {
+          const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
+          setAtBottom(scrollHeight - scrollTop - clientHeight < 40);
+        }}
         className={`flex flex-1 flex-col gap-3 overflow-y-auto py-4 ${column}`}
       >
         {messages.length === 0 ? (
@@ -519,6 +532,19 @@ export default function AssistantPanel({
           </li>
         ) : null}
       </ol>
+
+      {atBottom ? null : (
+        <div className="relative">
+          <button
+            type="button"
+            onClick={jumpToLatest}
+            className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm shadow-md hover:border-accent"
+          >
+            <ArrowDown aria-hidden size={14} />
+            {t("jumpToLatest")}
+          </button>
+        </div>
+      )}
 
       <p aria-live="polite" className="sr-only">
         {busy ? "" : announcement}
