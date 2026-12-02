@@ -96,7 +96,11 @@ test("area filter and table view sort projects", async ({ page }) => {
   await page.getByRole("button", { name: "AI", exact: true }).click();
   await page.getByRole("button", { name: "Table view" }).click();
   await page.getByLabel("Sort").selectOption("year-asc");
-  await expect(page.getByRole("rowheader")).toHaveText(["PetGuide", "Glaucoma Segmentation"]);
+  await expect(page.getByRole("rowheader")).toHaveText([
+    "PetGuide",
+    "Glaucoma Segmentation",
+    "Portfolio Assistant",
+  ]);
   await expect(page).toHaveURL(/area=ai/);
 });
 

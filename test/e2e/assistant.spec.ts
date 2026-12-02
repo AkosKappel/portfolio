@@ -133,7 +133,9 @@ test("the full-screen chat continues the conversation from the floating chat", a
   const input = page.getByRole("textbox", { name: "Ask a question about Ákos" });
   await input.fill("Where does he work?");
   await input.press("Enter");
-  await expect(page.getByRole("dialog").getByText("He works at IGT Systems.")).toBeVisible();
+  // The conversation list, not the screen reader announcement that repeats the answer.
+  const panel = page.getByRole("dialog").getByRole("list", { name: "Conversation" });
+  await expect(panel.getByText("He works at IGT Systems.")).toBeVisible();
 
   await page.getByRole("link", { name: "Open in full screen" }).click();
   await expect(page).toHaveURL(/\/chat$/);
