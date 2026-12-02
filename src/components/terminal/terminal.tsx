@@ -16,10 +16,10 @@ import { useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
 import {
-  ALIASES,
   complete,
   completionOptions,
   displayPath,
+  expandAlias,
   expandHistory,
   HOME,
   KONAMI,
@@ -248,9 +248,7 @@ export function Terminal({ data }: { data: TerminalData }) {
       append({ command: typed, cwd: prompt, output: t("eventNotFound", { event: typed }) });
       return;
     }
-    const [first, ...rest] = expanded.split(" ");
-    const alias = ALIASES[first.toLowerCase()];
-    const line = alias ? [alias, ...rest].join(" ") : expanded;
+    const line = expandAlias(expanded);
     if (line.trim().toLowerCase() === "clear") {
       setEntries([]);
       return;

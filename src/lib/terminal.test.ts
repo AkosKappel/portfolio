@@ -6,6 +6,7 @@ import {
   cowsay,
   dir,
   displayPath,
+  expandAlias,
   expandHistory,
   file,
   grep,
@@ -75,6 +76,13 @@ describe("terminal suggestions", () => {
     expect(closest("lss", ["ls", "cat"])).toBe("ls");
     expect(closest("whaomi", ["whoami"])).toBe("whoami");
     expect(closest("banana", ["ls", "cat"])).toBeUndefined();
+  });
+
+  it("expands aliases, but not names an object inherits", () => {
+    expect(expandAlias("ll projects")).toBe("ls -l projects");
+    expect(expandAlias("LL")).toBe("ls -l");
+    expect(expandAlias("constructor")).toBe("constructor");
+    expect(expandAlias("toString x")).toBe("toString x");
   });
 
   it("expands !! and !n", () => {

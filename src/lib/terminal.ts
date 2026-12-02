@@ -40,6 +40,13 @@ export const ALIASES: Record<string, string> = {
   "?": "help",
 };
 
+/** Replaces a leading alias ("ll" becomes "ls -l"). Names like "constructor" are not aliases. */
+export function expandAlias(line: string): string {
+  const [first, ...rest] = line.split(" ");
+  const name = first.toLowerCase();
+  return Object.hasOwn(ALIASES, name) ? [ALIASES[name], ...rest].join(" ") : line;
+}
+
 const PATH_COMMANDS = new Set(["cd", "ls", "cat", "tree", "grep"]);
 
 export const KONAMI = [
