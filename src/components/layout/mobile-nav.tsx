@@ -2,9 +2,10 @@
 
 import { Menu, X } from "lucide-react";
 import { useRef } from "react";
+import { Modal } from "@/components/ui/modal";
 import { NavLinks } from "./nav-links";
 
-/** Uses a native modal <dialog>, which traps focus, closes on Esc and restores focus. */
+/** The menu on small screens, in a modal that slides in from the right. */
 export function MobileNav({
   labels,
 }: {
@@ -25,14 +26,10 @@ export function MobileNav({
       >
         <Menu aria-hidden size={20} />
       </button>
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: backdrop click is a mouse shortcut; Esc already closes a modal dialog */}
-      <dialog
+      <Modal
         ref={dialogRef}
         aria-label={labels.menu}
         className="mt-0 mr-0 ml-auto h-dvh max-h-none w-[min(20rem,85vw)] bg-surface p-5 text-ink shadow-2xl backdrop:bg-ink/30 backdrop:backdrop-blur-sm open:animate-[slide-in_200ms_ease-out] motion-reduce:open:animate-none"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) close();
-        }}
       >
         <div className="flex justify-end">
           <button
@@ -48,7 +45,7 @@ export function MobileNav({
         <nav aria-label={labels.nav} className="mt-4">
           <NavLinks className="flex flex-col gap-1 text-lg" onNavigate={close} menu />
         </nav>
-      </dialog>
+      </Modal>
     </div>
   );
 }

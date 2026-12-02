@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { useId, useRef, useState } from "react";
+import { Modal } from "@/components/ui/modal";
 import { Link } from "@/i18n/navigation";
 
 const icons: Record<string, LucideIcon> = {
@@ -88,14 +89,10 @@ export function PrincipleCards({
           );
         })}
       </ul>
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: backdrop click is a mouse shortcut; Esc already closes a modal dialog */}
-      <dialog
+      <Modal
         ref={dialogRef}
         aria-labelledby={titleId}
         className="m-auto w-[min(34rem,calc(100vw-2rem))] max-w-none rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm open:animate-[wf-scene_150ms_ease-out] motion-reduce:open:animate-none"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
         onClose={() => setOpenId(undefined)}
       >
         {selected && SelectedIcon ? (
@@ -130,7 +127,7 @@ export function PrincipleCards({
             ) : null}
           </div>
         ) : null}
-      </dialog>
+      </Modal>
     </>
   );
 }

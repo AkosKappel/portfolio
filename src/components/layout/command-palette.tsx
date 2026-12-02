@@ -3,6 +3,7 @@
 import { Check, Search, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { Modal } from "@/components/ui/modal";
 import { site } from "@/content/site";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { type Command, filterCommands } from "@/lib/commands";
@@ -120,14 +121,10 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           : null;
 
   return (
-    // biome-ignore lint/a11y/useKeyWithClickEvents: backdrop click is a mouse shortcut; Esc already closes a modal dialog
-    <dialog
+    <Modal
       ref={dialogRef}
       aria-label={t("title")}
       className="mx-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-ink/30 backdrop:backdrop-blur-sm"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
-      }}
       onClose={() => {
         setQuery("");
         setActive(0);
@@ -145,7 +142,6 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           aria-controls={`${id}-listbox`}
           aria-autocomplete="list"
           aria-activedescendant={current >= 0 ? optionId(current) : undefined}
-          autoFocus
           autoComplete="off"
           spellCheck={false}
           value={query}
@@ -205,6 +201,6 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       <p className="hidden border-t border-line px-4 py-2 text-xs text-muted sm:block">
         {t("hint")}
       </p>
-    </dialog>
+    </Modal>
   );
 }
