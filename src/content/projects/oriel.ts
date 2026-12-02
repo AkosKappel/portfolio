@@ -180,6 +180,7 @@ export const oriel: Project = {
     "React Aria",
     "Tailwind CSS",
     "Paraglide",
+    "Vitest",
     "Playwright",
     "Docker",
   ],

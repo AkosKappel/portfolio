@@ -25,7 +25,6 @@ export const skillLevelOf: Record<string, Exclude<SkillLevel, "comfortable">> = 
   Playwright: "daily",
   Angular: "familiar",
   Bootstrap: "familiar",
-  Java: "familiar",
   Laravel: "familiar",
   "C#": "familiar",
   Redis: "familiar",

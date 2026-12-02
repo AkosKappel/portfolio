@@ -3,6 +3,8 @@ import { type TechIcon, techIcons, techLinks } from "./tech-icons.data";
 /** Logos whose brand is not in Simple Icons, kept as files in public/icons. */
 const imageIcons: Record<string, string> = {
   "C#": "/icons/csharp.svg",
+  // Devicon's coffee cup (MIT): the Simple Icons "Java" glyph is not recognisable as Java.
+  Java: "/icons/java.svg",
   Matplotlib: "/icons/matplotlib.svg",
   Playwright: "/icons/playwright.svg",
   PowerSync: "/icons/powersync.svg",
@@ -20,7 +22,9 @@ const aliases: Record<string, string> = {
   "Tailscale Funnel": "Tailscale",
   "TanStack DB": "TanStack",
   "TanStack Start": "TanStack",
+  "TanStack Form": "TanStack",
   "OpenAI API": "OpenAI",
+  "Claude API": "Claude Code",
   Codex: "OpenAI",
   Canvas: "HTML",
 };
@@ -37,7 +41,6 @@ export function iconId(name: string) {
 /** Brands whose Simple Icons colour is plain black although their logo is known in colour. */
 const brandColors: Record<string, string> = {
   Angular: "DD0031",
-  Java: "ED8B00",
 };
 
 /** The dark theme's card surface: the darkest place a logo sits on. */

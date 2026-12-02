@@ -42,6 +42,7 @@ import { LogoMark, type LogoRef } from "@/components/ui/tech-logo-mark";
 import { type ProjectArea, type ProjectSummary, pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { usesTech } from "@/lib/tech-match";
 import { ProjectCard, projectYears } from "./project-card";
 
 const features = tableFeatures({
@@ -59,17 +60,21 @@ type Features = typeof features;
 /**
  * Ranks each field on its own so a loose match in a long summary cannot win:
  * titles and technologies allow missing letters ("kotln" finds Kotlin),
- * the summary only matches whole substrings.
+ * the summary only matches whole substrings. A query that names a technology exactly
+ * (as the skills page links do) keeps only the projects that use it, so "Java" leaves
+ * out JavaScript projects.
  */
-function fuzzyFilter(locale: Locale): FilterFn<Features, ProjectSummary> {
+function fuzzyFilter(locale: Locale, techNames: Set<string>): FilterFn<Features, ProjectSummary> {
   return (row, _columnId, value: string) =>
-    rankItem(row.original, value, {
-      accessors: [
-        (project) => project.title,
-        (project) => project.stack,
-        { accessor: (project) => pick(project.summary, locale), threshold: rankings.CONTAINS },
-      ],
-    }).passed;
+    techNames.has(value.trim().toLowerCase())
+      ? usesTech(row.original.stack, value)
+      : rankItem(row.original, value, {
+          accessors: [
+            (project) => project.title,
+            (project) => project.stack,
+            { accessor: (project) => pick(project.summary, locale), threshold: rankings.CONTAINS },
+          ],
+        }).passed;
 }
 
 const helper = createColumnHelper<Features, ProjectSummary>();
@@ -152,7 +157,12 @@ export function ProjectArchive({
   );
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);
   const searchId = useId();
-  const globalFilterFn = useMemo(() => fuzzyFilter(locale), [locale]);
+  const globalFilterFn = useMemo(() => {
+    const techNames = new Set(
+      projects.flatMap((project) => project.stack.map((t) => t.toLowerCase())),
+    );
+    return fuzzyFilter(locale, techNames);
+  }, [locale, projects]);
 
   const query = searchParams.get("q") ?? "";
   const area = searchParams.get("area") ?? "";

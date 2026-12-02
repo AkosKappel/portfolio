@@ -99,6 +99,7 @@ test("area filter and table view sort projects", async ({ page }) => {
   await expect(page.getByRole("rowheader")).toHaveText([
     "PetGuide",
     "Glaucoma Segmentation",
+    "BudgetMaster",
     "Portfolio Assistant",
   ]);
   await expect(page).toHaveURL(/area=ai/);

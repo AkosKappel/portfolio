@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { alternates } from "@/lib/metadata";
 import { techUrl } from "@/lib/tech-icons";
+import { usesTech } from "@/lib/tech-match";
 
 export async function generateMetadata({
   params,
@@ -27,12 +28,9 @@ export async function generateMetadata({
   };
 }
 
-/** Projects whose stack mentions the skill, e.g. "Phoenix" also counts "Phoenix LiveView". */
+/** Projects whose stack lists the skill, e.g. "Phoenix" also counts "Phoenix LiveView". */
 function projectCount(skill: string) {
-  const name = skill.toLowerCase();
-  return projects.filter((project) =>
-    project.stack.some((item) => item.toLowerCase().startsWith(name)),
-  ).length;
+  return projects.filter((project) => usesTech(project.stack, skill)).length;
 }
 
 export default async function SkillsPage({ params }: PageProps<"/[locale]/skills">) {
