@@ -501,30 +501,49 @@
       },
       "caption": "Minden, amit olvasol, előre elkészül. A három futásidejű rész opcionális: az oldal nélkülük is működik."
     },
-    "loop": {
-      "label": "Egy változtatás lépésről lépésre",
-      "harnessTitle": "Ami összetartja",
-      "next": "Következő backlog-elem",
-      "steps": {
-        "define": "A backlog-elemet én írom meg: mire való a változtatás, mi nem tartozik bele, és miből látom, hogy működik. Az ágens ebből a jegyzetből indul, nem egy homályos promptból.",
-        "plan": "Bármi esetén, ami nagyobb egy apró javításnál, az ágens előbb elolvassa az érintett kódot, és tervet javasol. Jóváhagyom vagy kijavítom, mielőtt bármelyik fájl megváltozik.",
-        "build": "Az ágens az AGENTS.md szabályai szerint írja a kódot: a projekt konvenciói, nincs új függőség világos ok nélkül, és nincs oda nem tartozó refaktorálás. Ha elkalandozik, visszaterelem.",
-        "test": "A változtatáson lefut a Biome, a TypeScript, a Vitest, a Playwright axe-szal és a Lighthouse keretei. Utána elolvasom a diffet, és kipróbálom a változtatást a futó alkalmazásban.",
-        "ship": "Elemenként egy fókuszált commit érthető üzenettel, és egy dátumozott jegyzet a backlogban. A pusht és az élesítést én végzem, utána ellenőrzöm, hogy minden CI-job átment.",
-        "run": "Az ágens leállítja az általa indított szervereket és böngészőket, és törli a munkafájljait. A következő munkamenet a backlog-jegyzetekből és a git-előzményekből folytatja."
-      },
-      "harness": [
+    "harness": {
+      "label": "Az ágens körüli keret",
+      "band": "Harness",
+      "caption": "A kódot a modell írja. Hogy elég jó-e az élesítéshez, ez az öt rész dönti el, az eredményt pedig én nézem át.",
+      "parts": [
         {
-          "name": "Szabályok",
-          "detail": "AGENTS.md a workspace-hez és a projekthez"
+          "id": "instructions",
+          "name": "Utasítások",
+          "purpose": "Amit az ágens tud, mielőtt elkezdi.",
+          "items": [
+            "AGENTS.md a workspace-hez",
+            "AGENTS.md a projekthez",
+            "Next.js dokumentáció a node_modules-ban"
+          ]
         },
         {
+          "id": "state",
           "name": "Állapot",
-          "detail": "Backlog-jegyzetek és git-előzmények"
+          "purpose": "Ami megmarad a munkamenetek között.",
+          "items": ["Backlog dátumozott jegyzetekkel", "Git-előzmények"]
         },
         {
-          "name": "Rendrakás",
-          "detail": "Leállított szerverek, törölt munkafájlok"
+          "id": "verification",
+          "name": "Ellenőrzés",
+          "purpose": "Aminek át kell mennie, mielőtt megnézem.",
+          "items": ["Biome", "TypeScript", "Vitest", "Playwright + axe", "Lighthouse CI"]
+        },
+        {
+          "id": "scope",
+          "name": "Terjedelem",
+          "purpose": "Mennyi változhat egyszerre.",
+          "items": ["Egy backlog-elem", "Egy fókuszált commit", "Kész, ha láttam működni"]
+        },
+        {
+          "id": "lifecycle",
+          "name": "Munkamenet",
+          "purpose": "Hogyan kezdődik és végződik egy munkamenet.",
+          "items": [
+            "Előbb a szerverterhelés ellenőrzése",
+            "Saját szerverek leállítva",
+            "Munkafájlok törölve",
+            "Jelentés arról, mi maradt"
+          ]
         }
       ]
     }

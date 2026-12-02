@@ -501,30 +501,53 @@
       },
       "caption": "Alles, was Sie lesen, ist vorab gebaut. Die drei Laufzeitteile sind optional: Die Website funktioniert auch ohne sie."
     },
-    "loop": {
-      "label": "Eine Änderung, Schritt für Schritt",
-      "harnessTitle": "Was alles zusammenhält",
-      "next": "Nächster Backlog-Eintrag",
-      "steps": {
-        "define": "Den Backlog-Eintrag schreibe ich selbst: wofür die Änderung ist, was nicht dazugehört und woran ich erkenne, dass sie funktioniert. Der Agent startet von dieser Notiz, nicht von einem vagen Prompt.",
-        "plan": "Bei allem, was größer ist als ein kleiner Fix, liest der Agent zuerst den betroffenen Code und schlägt einen Plan vor. Ich gebe ihn frei oder korrigiere ihn, bevor sich eine Datei ändert.",
-        "build": "Der Agent schreibt den Code nach den Regeln in AGENTS.md: die Konventionen des Projekts, keine neue Abhängigkeit ohne klaren Grund und keine fremden Refactorings. Wenn er abdriftet, lenke ich ihn zurück.",
-        "test": "Biome, TypeScript, Vitest, Playwright mit axe und Lighthouse-Budgets laufen auf der Änderung. Danach lese ich den Diff und probiere die Änderung in der laufenden App aus.",
-        "ship": "Ein fokussierter Commit pro Eintrag mit klarer Nachricht und eine datierte Notiz im Backlog. Pushen und deployen tue ich selbst und prüfe dann, dass alle CI-Jobs grün sind.",
-        "run": "Der Agent stoppt die Server und Browser, die er gestartet hat, und löscht seine Arbeitsdateien. Die nächste Sitzung setzt bei den Backlog-Notizen und der Git-Historie an."
-      },
-      "harness": [
+    "harness": {
+      "label": "Der Rahmen um den Agenten",
+      "band": "Harness",
+      "caption": "Den Code schreibt das Modell. Ob er gut genug zum Ausliefern ist, entscheiden diese fünf Teile, und das Ergebnis prüfe ich.",
+      "parts": [
         {
-          "name": "Regeln",
-          "detail": "AGENTS.md für Workspace und Projekt"
+          "id": "instructions",
+          "name": "Anweisungen",
+          "purpose": "Was der Agent weiß, bevor er anfängt.",
+          "items": [
+            "AGENTS.md für den Workspace",
+            "AGENTS.md für das Projekt",
+            "Next.js-Doku in node_modules"
+          ]
         },
         {
+          "id": "state",
           "name": "Stand",
-          "detail": "Backlog-Notizen und Git-Historie"
+          "purpose": "Was zwischen Sitzungen erhalten bleibt.",
+          "items": ["Backlog mit datierten Notizen", "Git-Historie"]
         },
         {
-          "name": "Aufräumen",
-          "detail": "Server gestoppt, Arbeitsdateien gelöscht"
+          "id": "verification",
+          "name": "Prüfung",
+          "purpose": "Was bestehen muss, bevor ich es ansehe.",
+          "items": ["Biome", "TypeScript", "Vitest", "Playwright + axe", "Lighthouse CI"]
+        },
+        {
+          "id": "scope",
+          "name": "Umfang",
+          "purpose": "Wie viel sich auf einmal ändern darf.",
+          "items": [
+            "Ein Backlog-Eintrag",
+            "Ein fokussierter Commit",
+            "Fertig heißt: läuft sichtbar"
+          ]
+        },
+        {
+          "id": "lifecycle",
+          "name": "Sitzungsablauf",
+          "purpose": "Wie eine Sitzung beginnt und endet.",
+          "items": [
+            "Zuerst Serverlast prüfen",
+            "Eigene Server gestoppt",
+            "Arbeitsdateien gelöscht",
+            "Bericht, was offen ist"
+          ]
         }
       ]
     }

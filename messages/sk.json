@@ -501,30 +501,53 @@
       },
       "caption": "Všetko, čo čítate, je zostavené vopred. Tri časti počas behu sú voliteľné: stránka funguje aj bez nich."
     },
-    "loop": {
-      "label": "Jedna zmena krok za krokom",
-      "harnessTitle": "Čo to drží pokope",
-      "next": "Ďalšia úloha z backlogu",
-      "steps": {
-        "define": "Úlohu do backlogu píšem sám: na čo zmena slúži, čo do nej nepatrí a ako spoznám, že funguje. Agent začína z tejto poznámky, nie z vágneho zadania.",
-        "plan": "Pri všetkom väčšom než drobná oprava si agent najprv prečíta kód, ktorého sa zmena týka, a navrhne plán. Ten schválim alebo opravím skôr, než sa zmení akýkoľvek súbor.",
-        "build": "Agent píše kód podľa pravidiel v AGENTS.md: konvencie projektu, žiadna nová závislosť bez jasného dôvodu a žiadne nesúvisiace refaktoringy. Keď sa odkloní, nasmerujem ho späť.",
-        "test": "Na zmene bežia Biome, TypeScript, Vitest, Playwright s axe a limity Lighthouse. Potom si prečítam diff a zmenu vyskúšam v bežiacej aplikácii.",
-        "ship": "Jeden cielený commit na úlohu s jasnou správou a datovaná poznámka v backlogu. Pushujem a nasadzujem sám a potom skontrolujem, že prešli všetky joby v CI.",
-        "run": "Agent zastaví servery a prehliadače, ktoré spustil, a zmaže svoje pracovné súbory. Ďalšia relácia nadviaže na poznámky v backlogu a históriu v gite."
-      },
-      "harness": [
+    "harness": {
+      "label": "Prostredie okolo agenta",
+      "band": "Harness",
+      "caption": "Kód píše model. Či je dosť dobrý na nasadenie, rozhoduje týchto päť častí a výsledok kontrolujem ja.",
+      "parts": [
         {
-          "name": "Pravidlá",
-          "detail": "AGENTS.md pre workspace aj projekt"
+          "id": "instructions",
+          "name": "Pokyny",
+          "purpose": "Čo agent vie skôr, než začne.",
+          "items": [
+            "AGENTS.md pre workspace",
+            "AGENTS.md pre projekt",
+            "Dokumentácia Next.js v node_modules"
+          ]
         },
         {
+          "id": "state",
           "name": "Stav",
-          "detail": "Poznámky v backlogu a história v gite"
+          "purpose": "Čo sa prenáša medzi reláciami.",
+          "items": ["Backlog s datovanými poznámkami", "História v gite"]
         },
         {
-          "name": "Upratanie",
-          "detail": "Zastavené servery, zmazané pracovné súbory"
+          "id": "verification",
+          "name": "Overenie",
+          "purpose": "Čo musí prejsť, kým sa na to pozriem.",
+          "items": ["Biome", "TypeScript", "Vitest", "Playwright + axe", "Lighthouse CI"]
+        },
+        {
+          "id": "scope",
+          "name": "Rozsah",
+          "purpose": "Koľko sa smie zmeniť naraz.",
+          "items": [
+            "Jedna úloha z backlogu",
+            "Jeden cielený commit",
+            "Hotové je, keď to vidím fungovať"
+          ]
+        },
+        {
+          "id": "lifecycle",
+          "name": "Priebeh relácie",
+          "purpose": "Ako relácia začína a končí.",
+          "items": [
+            "Najprv kontrola záťaže servera",
+            "Vlastné servery zastavené",
+            "Pracovné súbory zmazané",
+            "Správa o tom, čo zostáva"
+          ]
         }
       ]
     }

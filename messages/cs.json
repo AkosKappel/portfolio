@@ -501,30 +501,53 @@
       },
       "caption": "Vše, co čtete, je sestavené předem. Tři části za běhu jsou volitelné: web funguje i bez nich."
     },
-    "loop": {
-      "label": "Jedna změna krok za krokem",
-      "harnessTitle": "Co to drží pohromadě",
-      "next": "Další úkol z backlogu",
-      "steps": {
-        "define": "Úkol do backlogu píšu sám: k čemu změna slouží, co do ní nepatří a jak poznám, že funguje. Agent začíná z této poznámky, ne z vágního zadání.",
-        "plan": "U všeho většího než drobná oprava si agent nejdřív přečte kód, kterého se změna týká, a navrhne plán. Ten schválím nebo opravím dřív, než se změní jakýkoli soubor.",
-        "build": "Agent píše kód podle pravidel v AGENTS.md: konvence projektu, žádná nová závislost bez jasného důvodu a žádné nesouvisející refaktoringy. Když se odchýlí, nasměruji ho zpět.",
-        "test": "Na změně běží Biome, TypeScript, Vitest, Playwright s axe a limity Lighthouse. Pak si přečtu diff a změnu vyzkouším v běžící aplikaci.",
-        "ship": "Jeden cílený commit na úkol s jasnou zprávou a datovaná poznámka v backlogu. Pushuji a nasazuji sám a pak zkontroluji, že prošly všechny joby v CI.",
-        "run": "Agent zastaví servery a prohlížeče, které spustil, a smaže své pracovní soubory. Další relace naváže na poznámky v backlogu a historii v gitu."
-      },
-      "harness": [
+    "harness": {
+      "label": "Prostředí kolem agenta",
+      "band": "Harness",
+      "caption": "Kód píše model. Jestli je dost dobrý na nasazení, rozhoduje těchto pět částí a výsledek kontroluji já.",
+      "parts": [
         {
-          "name": "Pravidla",
-          "detail": "AGENTS.md pro workspace i projekt"
+          "id": "instructions",
+          "name": "Pokyny",
+          "purpose": "Co agent ví dřív, než začne.",
+          "items": [
+            "AGENTS.md pro workspace",
+            "AGENTS.md pro projekt",
+            "Dokumentace Next.js v node_modules"
+          ]
         },
         {
+          "id": "state",
           "name": "Stav",
-          "detail": "Poznámky v backlogu a historie v gitu"
+          "purpose": "Co se přenáší mezi relacemi.",
+          "items": ["Backlog s datovanými poznámkami", "Historie v gitu"]
         },
         {
-          "name": "Úklid",
-          "detail": "Zastavené servery, smazané pracovní soubory"
+          "id": "verification",
+          "name": "Ověření",
+          "purpose": "Co musí projít, než se na to podívám.",
+          "items": ["Biome", "TypeScript", "Vitest", "Playwright + axe", "Lighthouse CI"]
+        },
+        {
+          "id": "scope",
+          "name": "Rozsah",
+          "purpose": "Kolik se smí změnit najednou.",
+          "items": [
+            "Jeden úkol z backlogu",
+            "Jeden cílený commit",
+            "Hotovo je, když to vidím fungovat"
+          ]
+        },
+        {
+          "id": "lifecycle",
+          "name": "Průběh relace",
+          "purpose": "Jak relace začíná a končí.",
+          "items": [
+            "Nejdřív kontrola zátěže serveru",
+            "Vlastní servery zastavené",
+            "Pracovní soubory smazané",
+            "Zpráva o tom, co zbývá"
+          ]
         }
       ]
     }

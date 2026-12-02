@@ -501,30 +501,49 @@
       },
       "caption": "Everything you read is built ahead of time. The three runtime parts are optional: the site works without them."
     },
-    "loop": {
-      "label": "One change, step by step",
-      "harnessTitle": "What holds it together",
-      "next": "Next backlog item",
-      "steps": {
-        "define": "I write the backlog item myself: what the change is for, what is out of scope and how I will know it works. The agent starts from that note, not from a vague prompt.",
-        "plan": "For anything bigger than a small fix, the agent first reads the code it will touch and proposes a plan. I approve or correct it before any file changes.",
-        "build": "The agent writes the code within the rules in AGENTS.md: the project's conventions, no new dependency without a clear need and no unrelated refactors. I steer it when it drifts.",
-        "test": "Biome, TypeScript, Vitest, Playwright with axe and Lighthouse budgets run on the change. Then I read the diff and try the change in the running app.",
-        "ship": "One focused commit per item with a plain message, and a dated note in the backlog. I push and deploy myself, then check that every CI job passed.",
-        "run": "The agent stops the servers and browsers it started and removes its scratch files. The next session picks up from the backlog notes and the git history."
-      },
-      "harness": [
+    "harness": {
+      "label": "The harness around the agent",
+      "band": "Harness",
+      "caption": "The model writes the code. These five parts decide whether it is good enough to ship, and I review the result.",
+      "parts": [
         {
-          "name": "Rules",
-          "detail": "AGENTS.md for the workspace and the project"
+          "id": "instructions",
+          "name": "Instructions",
+          "purpose": "What the agent knows before it starts.",
+          "items": [
+            "AGENTS.md for the workspace",
+            "AGENTS.md for the project",
+            "Next.js docs in node_modules"
+          ]
         },
         {
+          "id": "state",
           "name": "State",
-          "detail": "Backlog notes and git history"
+          "purpose": "What carries over between sessions.",
+          "items": ["Backlog with dated notes", "Git history"]
         },
         {
-          "name": "Clean-up",
-          "detail": "Servers stopped, scratch files removed"
+          "id": "verification",
+          "name": "Verification",
+          "purpose": "What has to pass before I look at it.",
+          "items": ["Biome", "TypeScript", "Vitest", "Playwright + axe", "Lighthouse CI"]
+        },
+        {
+          "id": "scope",
+          "name": "Scope",
+          "purpose": "How much may change at once.",
+          "items": ["One backlog item", "One focused commit", "Done means seen working"]
+        },
+        {
+          "id": "lifecycle",
+          "name": "Session lifecycle",
+          "purpose": "How a session starts and ends.",
+          "items": [
+            "Server load checked first",
+            "Own servers stopped",
+            "Scratch files removed",
+            "Report of what is left"
+          ]
         }
       ]
     }

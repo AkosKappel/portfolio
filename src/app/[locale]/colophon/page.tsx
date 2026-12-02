@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AgentLoop, type AgentLoopText } from "@/components/colophon/agent-loop";
+import { AgentHarness, type AgentHarnessText } from "@/components/colophon/agent-harness";
 import { SiteDiagram, type SiteDiagramText } from "@/components/colophon/site-diagram";
 import { AnchorHeading } from "@/components/ui/anchor-heading";
 import { EmailLink } from "@/components/ui/email-link";
 import { Page, PageHeader } from "@/components/ui/page";
 import { site } from "@/content/site";
-import { pick } from "@/content/types";
 import type { Locale } from "@/i18n/routing";
 import { assistantEnabled } from "@/lib/assistant";
 import { alternates } from "@/lib/metadata";
@@ -30,7 +29,6 @@ export default async function ColophonPage({ params }: PageProps<"/[locale]/colo
   setRequestLocale(locale);
   const t = await getTranslations("colophon");
   const tCommon = await getTranslations("common");
-  const tHome = await getTranslations("home");
   const sections = t.raw("sections") as Section[];
 
   return (
@@ -65,15 +63,7 @@ export default async function ColophonPage({ params }: PageProps<"/[locale]/colo
                 <SiteDiagram text={t.raw("diagram") as SiteDiagramText} />
               ) : null}
               {section.id === "agents" ? (
-                <AgentLoop
-                  steps={site.workflow.map((step) => ({
-                    id: step.id,
-                    title: pick(step.title, locale),
-                  }))}
-                  text={t.raw("loop") as AgentLoopText}
-                  pauseLabel={tHome("workflowPause")}
-                  playLabel={tHome("workflowPlay")}
-                />
+                <AgentHarness text={t.raw("harness") as AgentHarnessText} />
               ) : null}
               {section.id === "hosting" && assistantEnabled ? <p>{t("assistantPrivacy")}</p> : null}
               {section.id === "accessibility" ? (
