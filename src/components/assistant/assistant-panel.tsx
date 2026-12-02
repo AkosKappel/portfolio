@@ -222,6 +222,7 @@ export default function AssistantPanel({
   const pathname = usePathname();
   const input = useRef<HTMLTextAreaElement>(null);
   const list = useRef<HTMLOListElement>(null);
+  const lastScrollTop = useRef(0);
   const turnstileBox = useRef<HTMLDivElement>(null);
   const request = useRef<AbortController | null>(null);
   const { url = "", turnstileSiteKey = "" } = assistantConfig;
@@ -258,11 +259,12 @@ export default function AssistantPanel({
     if (open) input.current?.focus();
   }, [open]);
 
-  // Keeps the newest text in view while an answer streams in, unless the visitor scrolled up.
+  // Keeps the newest text in view while an answer streams in, unless the visitor scrolled up. It
+  // runs again when the answer ends, to bring the sources and follow-up questions into view.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every new piece of the answer
   useEffect(() => {
     if (atBottom && messages.length > 0) list.current?.scrollTo({ top: list.current.scrollHeight });
-  }, [messages, error]);
+  }, [messages, error, busy]);
 
   function jumpToLatest() {
     setAtBottom(true);
@@ -483,9 +485,15 @@ export default function AssistantPanel({
         aria-busy={busy}
         onScroll={(event) => {
           const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
-          setAtBottom(scrollHeight - scrollTop - clientHeight < 40);
+          // Only scrolling up stops the following. A big piece of the answer can arrive between
+          // the chat's own scroll and this event, which must not count as the visitor leaving.
+          if (scrollHeight - scrollTop - clientHeight < 40) setAtBottom(true);
+          else if (scrollTop < lastScrollTop.current) setAtBottom(false);
+          lastScrollTop.current = scrollTop;
         }}
-        className={`flex flex-1 flex-col gap-3 overflow-y-auto py-4 ${column}`}
+        // Relative, so the screen reader labels (absolutely positioned) stay inside the scroll
+        // area instead of stretching the page below it.
+        className={`relative flex flex-1 flex-col gap-3 overflow-y-auto py-4 ${column}`}
       >
         {messages.length === 0 ? (
           <li className="grid gap-3">
