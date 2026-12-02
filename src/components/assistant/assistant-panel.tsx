@@ -3,19 +3,25 @@
 import {
   ArrowDown,
   Briefcase,
+  CalendarCheck,
   Check,
   CircleAlert,
   Copy,
   Download,
+  FolderGit2,
+  Layers,
   Maximize2,
   Mic,
   MicOff,
+  PanelLeft,
   RotateCcw,
   Send,
   Sparkles,
   Square,
+  SquarePen,
   ThumbsDown,
   ThumbsUp,
+  Trash2,
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -24,6 +30,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import {
   type AssistantError,
   assistantConfig,
+  type Chat,
   conversationMarkdown,
   errorForStatus,
   type Inline,
@@ -34,6 +41,7 @@ import {
   parseSources,
   type Rating,
   type Source,
+  saveChat,
   sitePath,
   splitFollowUps,
   type Turn,
@@ -42,24 +50,45 @@ import {
 import { useSpeech } from "./use-speech";
 import { useTurnstile } from "./use-turnstile";
 
-// The conversation survives reloads and language switches until the tab is closed.
-const STORAGE_KEY = "assistant-conversation";
+// Chats stay in this browser, so the visitor can come back to them on /chat. Each tab remembers
+// which chat it shows, so the floating chat and /chat continue the same conversation.
+const CHATS_KEY = "assistant-chats";
+const CURRENT_KEY = "assistant-chat";
 
-function loadConversation(): Turn[] {
+function readChats(): Chat[] {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "[]");
+    const saved = JSON.parse(localStorage.getItem(CHATS_KEY) ?? "[]");
     return Array.isArray(saved) ? saved : [];
   } catch {
     return [];
   }
 }
 
-function saveConversation(turns: Turn[]) {
+function writeChats(chats: Chat[]) {
   try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(turns));
+    localStorage.setItem(CHATS_KEY, JSON.stringify(chats));
   } catch {
     // Storage can be full or blocked; the chat still works without it.
   }
+}
+
+function rememberChat(id: string) {
+  try {
+    sessionStorage.setItem(CURRENT_KEY, id);
+  } catch {
+    // Without storage a reload starts a new chat.
+  }
+  return id;
+}
+
+function currentChatId() {
+  try {
+    const id = sessionStorage.getItem(CURRENT_KEY);
+    if (id) return id;
+  } catch {
+    // Falls through to a new chat.
+  }
+  return rememberChat(crypto.randomUUID());
 }
 
 const NOTICE_KEY = "assistant-notice-dismissed";
@@ -148,6 +177,9 @@ function Sources({ sources, onNavigate }: { sources: Source[]; onNavigate: () =>
   );
 }
 
+// In the order of the topics in the messages: work, projects, stack, availability.
+const TOPIC_ICONS = [Briefcase, FolderGit2, Layers, CalendarCheck];
+
 const iconButton =
   "grid size-7 place-items-center rounded-full text-muted hover:bg-accent-soft hover:text-ink aria-pressed:text-accent";
 
@@ -159,7 +191,7 @@ const noop = () => {};
 
 /**
  * The chat. `floating` is the panel behind the "Ask about me" button, loaded when the visitor
- * first opens it; `page` fills the /chat page. Both keep the same conversation in sessionStorage.
+ * first opens it; `page` fills the /chat page and adds the list of previous chats.
  */
 export default function AssistantPanel({
   id,
@@ -171,7 +203,13 @@ export default function AssistantPanel({
   const t = useTranslations("assistant");
   const locale = useLocale();
   const titleId = useId();
-  const [messages, setMessages] = useState<Turn[]>(loadConversation);
+  const [chatId, setChatId] = useState(currentChatId);
+  const [chats, setChats] = useState(readChats);
+  const [messages, setMessages] = useState<Turn[]>(
+    () => chats.find((chat) => chat.id === chatId)?.turns ?? [],
+  );
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const historyId = useId();
   const [showNotice, setShowNotice] = useState(() => !noticeDismissed());
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -190,9 +228,31 @@ export default function AssistantPanel({
   const getToken = useTurnstile(turnstileSiteKey, turnstileBox, locale);
   const speech = useSpeech(locale, draft, setDraft);
 
+  // Saves after each finished answer or rating. Reading the list again keeps chats that another
+  // tab saved in the meantime.
   useEffect(() => {
-    if (!busy) saveConversation(messages);
-  }, [messages, busy]);
+    if (busy || messages.length === 0) return;
+    const next = saveChat(readChats(), chatId, messages, Date.now());
+    writeChats(next);
+    setChats(next);
+  }, [messages, busy, chatId]);
+
+  /** Shows a saved chat, or starts a new one. */
+  function openChat(chat?: Chat) {
+    setChatId(rememberChat(chat?.id ?? crypto.randomUUID()));
+    setMessages(chat?.turns ?? []);
+    setError(null);
+    setAtBottom(true);
+    setHistoryOpen(false);
+    input.current?.focus();
+  }
+
+  function deleteChat(id: string) {
+    const next = readChats().filter((chat) => chat.id !== id);
+    writeChats(next);
+    setChats(next);
+    if (id === chatId) openChat();
+  }
 
   useEffect(() => {
     if (open) input.current?.focus();
@@ -201,7 +261,7 @@ export default function AssistantPanel({
   // Keeps the newest text in view while an answer streams in, unless the visitor scrolled up.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every new piece of the answer
   useEffect(() => {
-    if (atBottom) list.current?.scrollTo({ top: list.current.scrollHeight });
+    if (atBottom && messages.length > 0) list.current?.scrollTo({ top: list.current.scrollHeight });
   }, [messages, error]);
 
   function jumpToLatest() {
@@ -332,12 +392,13 @@ export default function AssistantPanel({
   }
 
   const suggestions = t.raw("suggestions") as string[];
+  const topics = t.raw("topics") as { title: string; questions: string[] }[];
   const Heading = page ? "h1" : "h2";
   // On the page the content keeps a readable width while the scroll area spans the window.
   const column = page ? "px-[max(1rem,calc((100%-48rem)/2))]" : "px-4";
   const lastIndex = messages.length - 1;
 
-  return (
+  const chat = (
     <section
       id={id}
       role={page ? undefined : "dialog"}
@@ -345,7 +406,7 @@ export default function AssistantPanel({
       hidden={!open}
       className={
         page
-          ? "flex h-[calc(100dvh-4rem)] flex-col bg-surface/60"
+          ? "flex min-w-0 flex-1 flex-col bg-surface/60"
           : "fixed right-3 bottom-20 z-50 [view-transition-name:assistant-panel] flex h-[min(36rem,calc(100dvh-7rem))] w-[min(26rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl sm:right-5 print:hidden"
       }
     >
@@ -357,6 +418,30 @@ export default function AssistantPanel({
           </Heading>
           <p className="text-sm text-muted">{t("subtitle")}</p>
         </div>
+        {page ? (
+          <button
+            type="button"
+            onClick={() => setHistoryOpen((value) => !value)}
+            aria-expanded={historyOpen}
+            aria-controls={historyId}
+            aria-label={t("showHistory")}
+            title={t("showHistory")}
+            className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-accent-soft md:hidden"
+          >
+            <PanelLeft aria-hidden size={16} />
+          </button>
+        ) : null}
+        {messages.length > 0 && !busy ? (
+          <button
+            type="button"
+            onClick={() => openChat()}
+            aria-label={t("newChat")}
+            title={t("newChat")}
+            className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-accent-soft"
+          >
+            <SquarePen aria-hidden size={16} />
+          </button>
+        ) : null}
         {messages.length > 0 && !busy ? (
           <button
             type="button"
@@ -430,20 +515,57 @@ export default function AssistantPanel({
                 </button>
               </div>
             ) : null}
-            <p className="text-sm font-medium">{t("suggestionsLabel")}</p>
-            <ul className="flex flex-wrap gap-2">
-              {suggestions.map((suggestion) => (
-                <li key={suggestion}>
-                  <button
-                    type="button"
-                    onClick={() => submit(suggestion)}
-                    className="rounded-full border border-line bg-paper px-3 py-1.5 text-left text-sm hover:border-ink/40"
-                  >
-                    {suggestion}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {page ? (
+              <>
+                <p className="text-muted">{t("scope")}</p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {topics.map((topic, topicIndex) => {
+                    const Icon = TOPIC_ICONS[topicIndex] ?? Sparkles;
+                    return (
+                      <section
+                        key={topic.title}
+                        className="rounded-xl border border-line bg-paper p-4"
+                      >
+                        <h2 className="flex items-center gap-2 font-semibold">
+                          <Icon aria-hidden size={18} className="text-accent" />
+                          {topic.title}
+                        </h2>
+                        <ul className="mt-3 grid gap-2">
+                          {topic.questions.map((question) => (
+                            <li key={question}>
+                              <button
+                                type="button"
+                                onClick={() => submit(question)}
+                                className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-left text-sm transition-colors hover:border-accent"
+                              >
+                                {question}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="text-sm font-medium">{t("suggestionsLabel")}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {suggestions.map((suggestion) => (
+                    <li key={suggestion}>
+                      <button
+                        type="button"
+                        onClick={() => submit(suggestion)}
+                        className="rounded-full border border-line bg-paper px-3 py-1.5 text-left text-sm hover:border-ink/40"
+                      >
+                        {suggestion}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </li>
         ) : null}
         {messages.map((message, index) => {
@@ -674,5 +796,67 @@ export default function AssistantPanel({
         </div>
       </form>
     </section>
+  );
+
+  if (!page) return chat;
+
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+  // The window minus the header (4rem and its 1px border), so only the conversation scrolls.
+  return (
+    <div data-chat-page className="relative flex h-[calc(100dvh-4rem-1px)]">
+      <aside
+        id={historyId}
+        aria-label={t("history")}
+        className={`${historyOpen ? "flex" : "hidden"} absolute inset-y-0 left-0 z-10 w-72 flex-col border-e border-line bg-surface shadow-xl md:static md:flex md:shadow-none`}
+      >
+        <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+          <h2 className="flex-1 font-semibold">{t("history")}</h2>
+          <button
+            type="button"
+            onClick={() => setHistoryOpen(false)}
+            aria-label={t("close")}
+            title={t("close")}
+            className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-accent-soft md:hidden"
+          >
+            <X aria-hidden size={18} />
+          </button>
+        </div>
+        {chats.length === 0 ? (
+          <p className="flex-1 p-4 text-sm text-muted">{t("historyEmpty")}</p>
+        ) : (
+          <ul className="flex-1 overflow-y-auto p-2">
+            {chats.map((saved) => (
+              <li
+                key={saved.id}
+                className={`flex items-center rounded-lg ${saved.id === chatId ? "bg-accent-soft" : "hover:bg-accent-soft/50"}`}
+              >
+                <button
+                  type="button"
+                  onClick={() => openChat(saved)}
+                  disabled={busy}
+                  aria-current={saved.id === chatId ? "true" : undefined}
+                  className="min-w-0 flex-1 px-3 py-2 text-left"
+                >
+                  <span className="block truncate text-sm">{saved.title}</span>
+                  <span className="block text-xs text-muted">{date.format(saved.updated)}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteChat(saved.id)}
+                  disabled={busy}
+                  aria-label={t("deleteChat", { title: saved.title })}
+                  title={t("deleteChat", { title: saved.title })}
+                  className="me-1 grid size-7 shrink-0 place-items-center rounded-full text-muted hover:bg-surface hover:text-ink"
+                >
+                  <Trash2 aria-hidden size={14} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="border-t border-line p-4 text-xs text-muted">{t("historyNote")}</p>
+      </aside>
+      {chat}
+    </div>
   );
 }

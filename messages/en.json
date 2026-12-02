@@ -471,7 +471,7 @@
         ]
       }
     ],
-    "assistantPrivacy": "The chat assistant sends your questions, without any cookies or identifiers, to free AI model providers (Groq, Cloudflare, Google and OpenRouter), which may keep them under their own terms. The assistant itself does not store them, and Cloudflare Turnstile checks that a person is asking. The conversation stays in this browser tab until you close it. Voice input uses your browser's speech recognition, which in Chrome sends the audio to Google.",
+    "assistantPrivacy": "The chat assistant sends your questions, without any cookies or identifiers, to free AI model providers (Groq, Cloudflare, Google and OpenRouter), which may keep them under their own terms. The assistant itself does not store them, and Cloudflare Turnstile checks that a person is asking. Your chats are saved only in this browser, so you can come back to them, and you can delete each one on the chat page. Voice input uses your browser's speech recognition, which in Chrome sends the audio to Google.",
     "diagram": {
       "label": "How the site is built and served",
       "build": "Build time",
@@ -642,6 +642,31 @@
     }
   },
   "assistant": {
+    "newChat": "New chat",
+    "history": "Previous chats",
+    "showHistory": "Show previous chats",
+    "historyEmpty": "Your chats show up here, so you can come back to them.",
+    "historyNote": "Saved only in this browser, never on a server.",
+    "deleteChat": "Delete chat: {title}",
+    "scope": "It answers from the pages of this site: my work, projects, skills, education and availability. It does not know anything the site does not say and can be wrong, so every answer links the pages it used.",
+    "topics": [
+      {
+        "title": "Work",
+        "questions": ["Where does he work now?", "What has he built at work?"]
+      },
+      {
+        "title": "Projects",
+        "questions": ["Which of his projects use AI?", "Which project should I look at first?"]
+      },
+      {
+        "title": "Tech stack",
+        "questions": ["What is his main tech stack?", "Has he worked with Kotlin or Elixir?"]
+      },
+      {
+        "title": "Availability",
+        "questions": ["Is he open to remote work?", "Which languages does he speak?"]
+      }
+    ],
     "answeredBy": "Answered by {model}",
     "download": "Download as Markdown",
     "jumpToLatest": "Jump to latest",

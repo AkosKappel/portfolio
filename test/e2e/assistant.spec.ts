@@ -384,3 +384,31 @@ test("voice input says when the microphone is blocked", async ({ page }) => {
     "Voice input is not available. Check the microphone permission.",
   );
 });
+
+test("the chat page keeps previous chats in this browser", async ({ page }) => {
+  await stubTurnstile(page);
+  await stubWorker(
+    page,
+    { status: 200, body: "He works at IGT Systems." },
+    { status: 200, body: "Slovak, Hungarian, English and German." },
+  );
+  await page.goto("/chat");
+  const conversation = page.getByRole("list", { name: "Conversation" });
+  const history = page.getByRole("complementary", { name: "Previous chats" });
+
+  await page.getByRole("button", { name: "Where does he work now?" }).click();
+  await expect(conversation.getByText("He works at IGT Systems.")).toBeVisible();
+  await page.getByRole("button", { name: "New chat" }).click();
+  await page.getByRole("button", { name: "Which languages does he speak?" }).click();
+  await expect(conversation.getByText("Slovak, Hungarian, English and German.")).toBeVisible();
+  await expect(history.getByRole("listitem")).toHaveCount(2);
+
+  await history.getByRole("button", { name: /^Where does he work now\?/ }).click();
+  await expect(conversation.getByText("He works at IGT Systems.")).toBeVisible();
+  await page.reload();
+  await expect(conversation.getByText("He works at IGT Systems.")).toBeVisible();
+
+  await history.getByRole("button", { name: "Delete chat: Where does he work now?" }).click();
+  await expect(history.getByRole("listitem")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "What has he built at work?" })).toBeVisible();
+});

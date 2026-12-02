@@ -237,3 +237,28 @@ export function conversationMarkdown(turns: Turn[], labels: MarkdownLabels): str
   });
   return `# ${labels.title}\n\n${parts.join("\n\n---\n\n")}\n`;
 }
+
+/** A saved conversation, kept only in this browser. */
+export type Chat = { id: string; title: string; updated: number; turns: Turn[] };
+
+const MAX_CHATS = 30;
+const MAX_TITLE_CHARS = 60;
+
+/** The first line of the first question, shortened for the list of previous chats. */
+export function chatTitle(turns: Turn[]): string {
+  const first = (turns.find((turn) => turn.role === "user")?.content ?? "").trim().split("\n")[0];
+  return first.length > MAX_TITLE_CHARS ? `${first.slice(0, MAX_TITLE_CHARS).trimEnd()}…` : first;
+}
+
+/**
+ * Stores the chat's turns. A new message moves it to the top of the list; a rating only updates
+ * it in place, so opening and rating an old chat does not reorder the list.
+ */
+export function saveChat(chats: Chat[], id: string, turns: Turn[], now: number): Chat[] {
+  const saved = chats.find((chat) => chat.id === id);
+  if (saved && saved.turns.length === turns.length) {
+    return chats.map((chat) => (chat.id === id ? { ...chat, turns } : chat));
+  }
+  const chat = { id, title: chatTitle(turns), updated: now, turns };
+  return [chat, ...chats.filter((other) => other.id !== id)].slice(0, MAX_CHATS);
+}

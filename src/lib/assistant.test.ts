@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   type ChatMessage,
+  chatTitle,
   conversationMarkdown,
   errorForStatus,
   modelLabel,
@@ -8,6 +9,7 @@ import {
   parseInline,
   parseSources,
   passRate,
+  saveChat,
   sitePath,
   splitFollowUps,
   trimHistory,
@@ -243,6 +245,49 @@ describe("conversationMarkdown", () => {
         "> Remote",
         "",
       ].join("\n"),
+    );
+  });
+});
+
+describe("saveChat", () => {
+  const turns = (count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      role: index % 2 ? ("assistant" as const) : ("user" as const),
+      content: `turn ${index}`,
+    }));
+
+  it("puts a chat with a new message first and titles it from the first question", () => {
+    const chats = saveChat(
+      [{ id: "old", title: "Old", updated: 1, turns: turns(2) }],
+      "new",
+      turns(1),
+      5,
+    );
+    expect(chats.map((chat) => [chat.id, chat.title, chat.updated])).toEqual([
+      ["new", "turn 0", 5],
+      ["old", "Old", 1],
+    ]);
+  });
+
+  it("updates a chat in place when only a rating changed", () => {
+    const chats = [
+      { id: "a", title: "A", updated: 2, turns: turns(2) },
+      { id: "b", title: "B", updated: 1, turns: turns(2) },
+    ];
+    const rated = turns(2).map((turn, index) =>
+      index === 1 ? { ...turn, rating: "up" as const } : turn,
+    );
+    const saved = saveChat(chats, "b", rated, 9);
+    expect(saved.map((chat) => [chat.id, chat.updated])).toEqual([
+      ["a", 2],
+      ["b", 1],
+    ]);
+    expect(saved[1].turns[1].rating).toBe("up");
+  });
+
+  it("shortens long titles to their first line", () => {
+    expect(chatTitle([{ role: "user", content: `${"a".repeat(70)}\nsecond line` }])).toBe(
+      `${"a".repeat(60)}…`,
     );
   });
 });

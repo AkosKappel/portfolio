@@ -471,7 +471,7 @@
         ]
       }
     ],
-    "assistantPrivacy": "Der Chat-Assistent sendet Ihre Fragen ohne Cookies oder Kennungen an kostenlose Anbieter von KI-Modellen (Groq, Cloudflare, Google und OpenRouter), die sie nach ihren eigenen Bedingungen speichern können. Der Assistent selbst speichert sie nicht, und Cloudflare Turnstile prüft, dass ein Mensch fragt. Die Unterhaltung bleibt in diesem Browser-Tab, bis Sie ihn schließen. Die Spracheingabe nutzt die Spracherkennung Ihres Browsers, die in Chrome den Ton an Google sendet.",
+    "assistantPrivacy": "Der Chat-Assistent sendet Ihre Fragen ohne Cookies oder Kennungen an kostenlose Anbieter von KI-Modellen (Groq, Cloudflare, Google und OpenRouter), die sie nach ihren eigenen Bedingungen speichern können. Der Assistent selbst speichert sie nicht, und Cloudflare Turnstile prüft, dass ein Mensch fragt. Ihre Chats werden nur in diesem Browser gespeichert, damit Sie zu ihnen zurückkehren können, und Sie können jeden auf der Chat-Seite löschen. Die Spracheingabe nutzt die Spracherkennung Ihres Browsers, die in Chrome den Ton an Google sendet.",
     "diagram": {
       "label": "Wie die Website gebaut und ausgeliefert wird",
       "build": "Beim Build",
@@ -646,6 +646,37 @@
     }
   },
   "assistant": {
+    "newChat": "Neuer Chat",
+    "history": "Frühere Chats",
+    "showHistory": "Frühere Chats anzeigen",
+    "historyEmpty": "Hier erscheinen Ihre Chats, damit Sie zu ihnen zurückkehren können.",
+    "historyNote": "Nur in diesem Browser gespeichert, nie auf einem Server.",
+    "deleteChat": "Chat löschen: {title}",
+    "scope": "Er antwortet aus den Seiten dieser Website: meiner Arbeit, meinen Projekten, Fähigkeiten, meiner Ausbildung und Verfügbarkeit. Er weiß nichts, was die Website nicht sagt, und kann sich irren, deshalb verlinkt jede Antwort die verwendeten Seiten.",
+    "topics": [
+      {
+        "title": "Arbeit",
+        "questions": ["Wo arbeitet er derzeit?", "Was hat er bei der Arbeit gebaut?"]
+      },
+      {
+        "title": "Projekte",
+        "questions": [
+          "Welche seiner Projekte nutzen KI?",
+          "Welches Projekt sollte ich mir zuerst ansehen?"
+        ]
+      },
+      {
+        "title": "Tech-Stack",
+        "questions": [
+          "Mit welchem Tech-Stack arbeitet er hauptsächlich?",
+          "Hat er mit Kotlin oder Elixir gearbeitet?"
+        ]
+      },
+      {
+        "title": "Verfügbarkeit",
+        "questions": ["Ist er offen für Remote-Arbeit?", "Welche Sprachen spricht er?"]
+      }
+    ],
     "answeredBy": "Beantwortet von {model}",
     "download": "Als Markdown herunterladen",
     "jumpToLatest": "Zum Neuesten springen",

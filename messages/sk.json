@@ -471,7 +471,7 @@
         ]
       }
     ],
-    "assistantPrivacy": "Chatovací asistent posiela vaše otázky bez cookies a identifikátorov bezplatným poskytovateľom AI modelov (Groq, Cloudflare, Google a OpenRouter), ktorí si ich môžu ponechať podľa vlastných podmienok. Samotný asistent ich neukladá a Cloudflare Turnstile overuje, že sa pýta človek. Konverzácia zostáva v tejto karte prehliadača, kým ju nezatvoríte. Hlasový vstup používa rozpoznávanie reči vášho prehliadača, ktoré v Chrome posiela zvuk spoločnosti Google.",
+    "assistantPrivacy": "Chatovací asistent posiela vaše otázky bez cookies a identifikátorov bezplatným poskytovateľom AI modelov (Groq, Cloudflare, Google a OpenRouter), ktorí si ich môžu ponechať podľa vlastných podmienok. Samotný asistent ich neukladá a Cloudflare Turnstile overuje, že sa pýta človek. Vaše chaty sa ukladajú len v tomto prehliadači, aby ste sa k nim mohli vrátiť, a každý z nich môžete vymazať na stránke chatu. Hlasový vstup používa rozpoznávanie reči vášho prehliadača, ktoré v Chrome posiela zvuk spoločnosti Google.",
     "diagram": {
       "label": "Ako sa stránka zostavuje a doručuje",
       "build": "Pri zostavení",
@@ -646,6 +646,34 @@
     }
   },
   "assistant": {
+    "newChat": "Nový chat",
+    "history": "Predchádzajúce chaty",
+    "showHistory": "Zobraziť predchádzajúce chaty",
+    "historyEmpty": "Tu sa zobrazia vaše chaty, aby ste sa k nim mohli vrátiť.",
+    "historyNote": "Uložené len v tomto prehliadači, nikdy na serveri.",
+    "deleteChat": "Vymazať chat: {title}",
+    "scope": "Odpovedá zo stránok tohto webu: o mojej práci, projektoch, zručnostiach, vzdelaní a dostupnosti. Nevie nič, čo web neuvádza, a môže sa mýliť, preto každá odpoveď odkazuje na stránky, z ktorých čerpala.",
+    "topics": [
+      {
+        "title": "Práca",
+        "questions": ["Kde teraz pracuje?", "Čo vytvoril v práci?"]
+      },
+      {
+        "title": "Projekty",
+        "questions": ["Ktoré jeho projekty využívajú AI?", "Ktorý projekt si mám pozrieť ako prvý?"]
+      },
+      {
+        "title": "Technológie",
+        "questions": [
+          "Aké technológie používa najčastejšie?",
+          "Pracoval s Kotlinom alebo Elixirom?"
+        ]
+      },
+      {
+        "title": "Dostupnosť",
+        "questions": ["Je otvorený práci na diaľku?", "Akými jazykmi hovorí?"]
+      }
+    ],
     "answeredBy": "Odpovedal {model}",
     "download": "Stiahnuť ako Markdown",
     "jumpToLatest": "Prejsť na najnovšie",

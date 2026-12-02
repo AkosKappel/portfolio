@@ -471,7 +471,7 @@
         ]
       }
     ],
-    "assistantPrivacy": "A csevegőasszisztens a kérdéseit sütik és azonosítók nélkül ingyenes AI-modell-szolgáltatóknak (Groq, Cloudflare, Google és OpenRouter) küldi, amelyek a saját feltételeik szerint megőrizhetik azokat. Maga az asszisztens nem tárolja őket, a Cloudflare Turnstile pedig ellenőrzi, hogy ember kérdez. A beszélgetés ebben a böngészőlapban marad, amíg be nem zárja. A hangalapú bevitel a böngésző beszédfelismerését használja, amely Chrome-ban a hangot a Google-nek küldi.",
+    "assistantPrivacy": "A csevegőasszisztens a kérdéseit sütik és azonosítók nélkül ingyenes AI-modell-szolgáltatóknak (Groq, Cloudflare, Google és OpenRouter) küldi, amelyek a saját feltételeik szerint megőrizhetik azokat. Maga az asszisztens nem tárolja őket, a Cloudflare Turnstile pedig ellenőrzi, hogy ember kérdez. A csevegései csak ebben a böngészőben tárolódnak, hogy visszatérhessen hozzájuk, és mindegyiket törölheti a csevegés oldalán. A hangalapú bevitel a böngésző beszédfelismerését használja, amely Chrome-ban a hangot a Google-nek küldi.",
     "diagram": {
       "label": "Hogyan épül és jut el hozzád az oldal",
       "build": "Fordításkor",
@@ -642,6 +642,34 @@
     }
   },
   "assistant": {
+    "newChat": "Új csevegés",
+    "history": "Korábbi csevegések",
+    "showHistory": "Korábbi csevegések megjelenítése",
+    "historyEmpty": "Itt jelennek meg a csevegései, hogy visszatérhessen hozzájuk.",
+    "historyNote": "Csak ebben a böngészőben tárolva, soha nem szerveren.",
+    "deleteChat": "Csevegés törlése: {title}",
+    "scope": "Az oldal tartalmából válaszol: a munkámról, projektjeimről, készségeimről, tanulmányaimról és elérhetőségemről. Semmit sem tud, amit az oldal nem említ, és tévedhet, ezért minden válasz belinkeli a felhasznált oldalakat.",
+    "topics": [
+      {
+        "title": "Munka",
+        "questions": ["Hol dolgozik most?", "Mit épített a munkája során?"]
+      },
+      {
+        "title": "Projektek",
+        "questions": ["Mely projektjei használnak AI-t?", "Melyik projektet nézzem meg először?"]
+      },
+      {
+        "title": "Technológiák",
+        "questions": [
+          "Milyen technológiákkal dolgozik leginkább?",
+          "Dolgozott Kotlinnal vagy Elixirrel?"
+        ]
+      },
+      {
+        "title": "Elérhetőség",
+        "questions": ["Nyitott a távmunkára?", "Milyen nyelveken beszél?"]
+      }
+    ],
     "answeredBy": "Válaszolt: {model}",
     "download": "Letöltés Markdownként",
     "jumpToLatest": "Ugrás a legújabbra",

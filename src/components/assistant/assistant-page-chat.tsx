@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 function Placeholder() {
   const t = useTranslations("assistant");
   return (
-    <section className="flex h-[calc(100dvh-4rem)] flex-col bg-surface/60">
+    <section data-chat-page className="flex h-[calc(100dvh-4rem-1px)] flex-col bg-surface/60">
       <header className="flex items-start gap-3 border-b border-line px-[max(1rem,calc((100%-48rem)/2))] py-3">
         <Sparkles aria-hidden size={24} className="mt-0.5 shrink-0 text-accent" />
         <div>
