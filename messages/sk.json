@@ -309,11 +309,12 @@
     "practices": "Postupy",
     "projectCount": "{count, plural, one {# projekt} few {# projekty} other {# projektov}}",
     "workflow": "Od nápadu po produkciu",
-    "workflowLead": "Fázy, ktorými prejde každý projekt, od prvého rozhovoru až po prevádzku v produkcii.",
+    "workflowLead": "Zručnosti vyššie sú nástroje. Takto ich používam na projekte, od prvého rozhovoru až po prevádzku v produkcii.",
     "practicesLead": "Metódy, ktoré do projektu prinášam popri jazykoch a frameworkoch vyššie: ako softvér navrhujem, vyvíjam a testujem, ako ho nasadzujem a prevádzkujem a čo by mal mať v poriadku každý produkt, napríklad prístupnosť, SEO a lokalizáciu.",
     "howIWork": "Ako pracujem",
     "howIWorkLead": "Ako tieto postupy vyzerajú v mojej každodennej práci a na čom mi záleží pri každej zmene.",
     "more": "Viac",
+    "close": "Zavrieť",
     "agentsLink": "Ako vzniká táto stránka s agentmi",
     "levels": {
       "daily": "Používam denne",
@@ -502,30 +503,16 @@
     },
     "loop": {
       "label": "Jedna zmena krok za krokom",
-      "hint": "Vyberte krok.",
+      "harnessTitle": "Čo to drží pokope",
       "next": "Ďalšia úloha z backlogu",
-      "steps": [
-        {
-          "name": "Plán",
-          "detail": "Vyberiem jednu úlohu z backlogu a zapíšem, kedy je hotová."
-        },
-        {
-          "name": "Návrh",
-          "detail": "Agent ju vytvorí podľa pravidiel v AGENTS.md."
-        },
-        {
-          "name": "Kontrola",
-          "detail": "Na zmene bežia Biome, TypeScript, Vitest, Playwright s axe a Lighthouse."
-        },
-        {
-          "name": "Review",
-          "detail": "Prečítam diff a zmenu vyskúšam v bežiacej aplikácii."
-        },
-        {
-          "name": "Nasadenie",
-          "detail": "Jeden cielený commit a datovaná poznámka v backlogu. Pushujem sám."
-        }
-      ],
+      "steps": {
+        "define": "Úlohu do backlogu píšem sám: na čo zmena slúži, čo do nej nepatrí a ako spoznám, že funguje. Agent začína z tejto poznámky, nie z vágneho zadania.",
+        "plan": "Pri všetkom väčšom než drobná oprava si agent najprv prečíta kód, ktorého sa zmena týka, a navrhne plán. Ten schválim alebo opravím skôr, než sa zmení akýkoľvek súbor.",
+        "build": "Agent píše kód podľa pravidiel v AGENTS.md: konvencie projektu, žiadna nová závislosť bez jasného dôvodu a žiadne nesúvisiace refaktoringy. Keď sa odkloní, nasmerujem ho späť.",
+        "test": "Na zmene bežia Biome, TypeScript, Vitest, Playwright s axe a limity Lighthouse. Potom si prečítam diff a zmenu vyskúšam v bežiacej aplikácii.",
+        "ship": "Jeden cielený commit na úlohu s jasnou správou a datovaná poznámka v backlogu. Pushujem a nasadzujem sám a potom skontrolujem, že prešli všetky joby v CI.",
+        "run": "Agent zastaví servery a prehliadače, ktoré spustil, a zmaže svoje pracovné súbory. Ďalšia relácia nadviaže na poznámky v backlogu a históriu v gite."
+      },
       "harness": [
         {
           "name": "Pravidlá",

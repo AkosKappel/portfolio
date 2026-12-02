@@ -309,11 +309,12 @@
     "practices": "Gyakorlatok",
     "projectCount": "{count, plural, one {# projekt} other {# projekt}}",
     "workflow": "Az ötlettől az éles üzemig",
-    "workflowLead": "A szakaszok, amelyeken minden projekt végigmegy, az első beszélgetéstől az éles üzemig.",
+    "workflowLead": "A fenti készségek eszközök. Így használom őket egy projektben, az első beszélgetéstől az éles üzemig.",
     "practicesLead": "A módszerek, amelyeket a fenti nyelvek és keretrendszerek mellett egy projektbe hozok: hogyan tervezek, fejlesztek és tesztelek szoftvert, hogyan szállítom és üzemeltetem, és mit kell minden terméknek jól csinálnia, például az akadálymentességet, a SEO-t és a lokalizációt.",
     "howIWork": "Hogyan dolgozom",
     "howIWorkLead": "Hogyan jelennek meg ezek a gyakorlatok a mindennapi munkámban, és mire figyelek minden változtatásnál.",
     "more": "Bővebben",
+    "close": "Bezárás",
     "agentsLink": "Hogyan készül ez az oldal ágensekkel",
     "levels": {
       "daily": "Naponta használom",
@@ -502,30 +503,16 @@
     },
     "loop": {
       "label": "Egy változtatás lépésről lépésre",
-      "hint": "Válassz egy lépést.",
+      "harnessTitle": "Ami összetartja",
       "next": "Következő backlog-elem",
-      "steps": [
-        {
-          "name": "Terv",
-          "detail": "Kiválasztok egy backlog-elemet, és leírom, mikor van kész."
-        },
-        {
-          "name": "Vázlat",
-          "detail": "Az ágens elkészíti az AGENTS.md szabályai szerint."
-        },
-        {
-          "name": "Ellenőrzés",
-          "detail": "A változtatáson lefut a Biome, a TypeScript, a Vitest, a Playwright axe-szal és a Lighthouse."
-        },
-        {
-          "name": "Review",
-          "detail": "Elolvasom a diffet, és kipróbálom a változtatást a futó alkalmazásban."
-        },
-        {
-          "name": "Élesítés",
-          "detail": "Egy fókuszált commit és egy dátumozott jegyzet a backlogban. A pusht én végzem."
-        }
-      ],
+      "steps": {
+        "define": "A backlog-elemet én írom meg: mire való a változtatás, mi nem tartozik bele, és miből látom, hogy működik. Az ágens ebből a jegyzetből indul, nem egy homályos promptból.",
+        "plan": "Bármi esetén, ami nagyobb egy apró javításnál, az ágens előbb elolvassa az érintett kódot, és tervet javasol. Jóváhagyom vagy kijavítom, mielőtt bármelyik fájl megváltozik.",
+        "build": "Az ágens az AGENTS.md szabályai szerint írja a kódot: a projekt konvenciói, nincs új függőség világos ok nélkül, és nincs oda nem tartozó refaktorálás. Ha elkalandozik, visszaterelem.",
+        "test": "A változtatáson lefut a Biome, a TypeScript, a Vitest, a Playwright axe-szal és a Lighthouse keretei. Utána elolvasom a diffet, és kipróbálom a változtatást a futó alkalmazásban.",
+        "ship": "Elemenként egy fókuszált commit érthető üzenettel, és egy dátumozott jegyzet a backlogban. A pusht és az élesítést én végzem, utána ellenőrzöm, hogy minden CI-job átment.",
+        "run": "Az ágens leállítja az általa indított szervereket és böngészőket, és törli a munkafájljait. A következő munkamenet a backlog-jegyzetekből és a git-előzményekből folytatja."
+      },
       "harness": [
         {
           "name": "Szabályok",

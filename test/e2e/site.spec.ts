@@ -370,6 +370,25 @@ test("mobile menu opens, closes with Escape and navigates", async ({ page, isMob
   await expect(menu).toBeHidden();
 });
 
+test("How I work cards open their details in a modal that closes on Escape and outside", async ({
+  page,
+}) => {
+  await page.goto("/skills");
+  const card = page.getByRole("button", { name: /Accessible from the start/ });
+  await card.click();
+  const dialog = page.getByRole("dialog", { name: "Accessible from the start" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("WCAG 2.2 AA");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(card).toBeFocused();
+
+  await card.click();
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(dialog).toBeHidden();
+});
+
 test("pages send security headers and load without CSP errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("console", (message) => {

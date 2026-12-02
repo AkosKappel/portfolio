@@ -309,11 +309,12 @@
     "practices": "Arbeitsweisen",
     "projectCount": "{count, plural, one {# Projekt} other {# Projekte}}",
     "workflow": "Von der Idee bis zur Produktion",
-    "workflowLead": "Die Phasen, die jedes Projekt durchläuft, vom ersten Gespräch bis zum Betrieb in der Produktion.",
+    "workflowLead": "Die Fähigkeiten oben sind Werkzeuge. So setze ich sie in einem Projekt ein, vom ersten Gespräch bis zum Betrieb in Produktion.",
     "practicesLead": "Die Methoden, die ich neben den Sprachen und Frameworks oben in ein Projekt einbringe: wie ich Software entwerfe, entwickle und teste, wie ich sie ausliefere und betreibe, und was jedes Produkt richtig machen sollte, etwa Barrierefreiheit, SEO und Lokalisierung.",
     "howIWork": "Wie ich arbeite",
     "howIWorkLead": "Wie diese Arbeitsweisen in meinem Alltag aussehen und worauf ich bei jeder Änderung achte.",
     "more": "Mehr",
+    "close": "Schließen",
     "agentsLink": "Wie diese Website mit Agenten entsteht",
     "levels": {
       "daily": "Täglich im Einsatz",
@@ -502,30 +503,16 @@
     },
     "loop": {
       "label": "Eine Änderung, Schritt für Schritt",
-      "hint": "Wählen Sie einen Schritt.",
+      "harnessTitle": "Was alles zusammenhält",
       "next": "Nächster Backlog-Eintrag",
-      "steps": [
-        {
-          "name": "Planen",
-          "detail": "Ich wähle einen Backlog-Eintrag und schreibe auf, wann er fertig ist."
-        },
-        {
-          "name": "Entwurf",
-          "detail": "Der Agent setzt ihn nach den Regeln in AGENTS.md um."
-        },
-        {
-          "name": "Prüfen",
-          "detail": "Biome, TypeScript, Vitest, Playwright mit axe und Lighthouse laufen auf der Änderung."
-        },
-        {
-          "name": "Review",
-          "detail": "Ich lese den Diff und probiere die Änderung in der laufenden App aus."
-        },
-        {
-          "name": "Ausliefern",
-          "detail": "Ein fokussierter Commit und eine datierte Notiz im Backlog. Pushen tue ich selbst."
-        }
-      ],
+      "steps": {
+        "define": "Den Backlog-Eintrag schreibe ich selbst: wofür die Änderung ist, was nicht dazugehört und woran ich erkenne, dass sie funktioniert. Der Agent startet von dieser Notiz, nicht von einem vagen Prompt.",
+        "plan": "Bei allem, was größer ist als ein kleiner Fix, liest der Agent zuerst den betroffenen Code und schlägt einen Plan vor. Ich gebe ihn frei oder korrigiere ihn, bevor sich eine Datei ändert.",
+        "build": "Der Agent schreibt den Code nach den Regeln in AGENTS.md: die Konventionen des Projekts, keine neue Abhängigkeit ohne klaren Grund und keine fremden Refactorings. Wenn er abdriftet, lenke ich ihn zurück.",
+        "test": "Biome, TypeScript, Vitest, Playwright mit axe und Lighthouse-Budgets laufen auf der Änderung. Danach lese ich den Diff und probiere die Änderung in der laufenden App aus.",
+        "ship": "Ein fokussierter Commit pro Eintrag mit klarer Nachricht und eine datierte Notiz im Backlog. Pushen und deployen tue ich selbst und prüfe dann, dass alle CI-Jobs grün sind.",
+        "run": "Der Agent stoppt die Server und Browser, die er gestartet hat, und löscht seine Arbeitsdateien. Die nächste Sitzung setzt bei den Backlog-Notizen und der Git-Historie an."
+      },
       "harness": [
         {
           "name": "Regeln",

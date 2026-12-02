@@ -1,23 +1,8 @@
-import {
-  Accessibility,
-  Bot,
-  Braces,
-  ChevronDown,
-  Container,
-  ExternalLink,
-  Gauge,
-  IterationCw,
-  Languages,
-  ListChecks,
-  type LucideIcon,
-  MousePointerClick,
-  PencilRuler,
-  Search,
-  ShieldCheck,
-} from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { workflowIcons } from "@/components/home/workflow-icons";
+import { PrincipleCards } from "@/components/skills/principle-cards";
 import { AnchorHeading } from "@/components/ui/anchor-heading";
 import { Page, PageHeader } from "@/components/ui/page";
 import { TechLogo } from "@/components/ui/tech-badge";
@@ -41,21 +26,6 @@ export async function generateMetadata({
     alternates: alternates(locale, "/skills"),
   };
 }
-
-const principleIcons: Record<string, LucideIcon> = {
-  agile: IterationCw,
-  architecture: PencilRuler,
-  apis: Braces,
-  ux: MousePointerClick,
-  a11y: Accessibility,
-  security: ShieldCheck,
-  quality: ListChecks,
-  i18n: Languages,
-  seo: Search,
-  performance: Gauge,
-  delivery: Container,
-  ai: Bot,
-};
 
 /** Projects whose stack mentions the skill, e.g. "Phoenix" also counts "Phoenix LiveView". */
 function projectCount(skill: string) {
@@ -200,39 +170,15 @@ export default async function SkillsPage({ params }: PageProps<"/[locale]/skills
           {t("howIWork")}
         </AnchorHeading>
         <p className="mt-2 text-muted">{t("howIWorkLead")}</p>
-        <ul className="mt-6 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {principles.map((principle) => {
-            const Icon = principleIcons[principle.id] ?? ListChecks;
-            const title = pick(principle.title, locale);
-            return (
-              <li
-                key={principle.id}
-                className="reveal rounded-xl border border-line bg-surface p-5"
-              >
-                <Icon aria-hidden size={22} className="text-accent" />
-                <h3 className="mt-3 text-lg font-semibold">{title}</h3>
-                <p className="mt-1 text-muted">{pick(principle.summary, locale)}</p>
-                <details className="group mt-3 text-sm">
-                  <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded text-accent hover:underline [&::-webkit-details-marker]:hidden">
-                    {t("more")}
-                    <span className="sr-only">: {title}</span>
-                    <ChevronDown
-                      aria-hidden
-                      size={14}
-                      className="transition-transform group-open:rotate-180"
-                    />
-                  </summary>
-                  <p className="mt-2 text-muted">{pick(principle.text, locale)}</p>
-                  {principle.id === "ai" ? (
-                    <Link href="/colophon#agents" className="link mt-2 inline-block">
-                      {t("agentsLink")}
-                    </Link>
-                  ) : null}
-                </details>
-              </li>
-            );
-          })}
-        </ul>
+        <PrincipleCards
+          principles={principles.map((principle) => ({
+            id: principle.id,
+            title: pick(principle.title, locale),
+            summary: pick(principle.summary, locale),
+            text: pick(principle.text, locale),
+          }))}
+          labels={{ more: t("more"), close: t("close"), agentsLink: t("agentsLink") }}
+        />
       </section>
     </Page>
   );

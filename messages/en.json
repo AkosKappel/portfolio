@@ -309,11 +309,12 @@
     "practices": "Practices",
     "projectCount": "{count, plural, one {# project} other {# projects}}",
     "workflow": "From idea to production",
-    "workflowLead": "The stages every project goes through, from the first conversation to running in production.",
+    "workflowLead": "The skills above are tools. This is how I use them on a project, from the first conversation to running in production.",
     "practicesLead": "The methods I bring to a project besides the languages and frameworks above: how I design, build and test software, how I ship and run it, and what every product should get right, such as accessibility, SEO and localization.",
     "howIWork": "How I work",
     "howIWorkLead": "What these practices look like in my daily work, and what I care about in every change.",
     "more": "More",
+    "close": "Close",
     "agentsLink": "How this site is built with agents",
     "levels": {
       "daily": "Daily use",
@@ -502,30 +503,16 @@
     },
     "loop": {
       "label": "One change, step by step",
-      "hint": "Select a step.",
+      "harnessTitle": "What holds it together",
       "next": "Next backlog item",
-      "steps": [
-        {
-          "name": "Plan",
-          "detail": "I pick one backlog item and write down when it is done."
-        },
-        {
-          "name": "Draft",
-          "detail": "The agent builds it, following the rules in AGENTS.md."
-        },
-        {
-          "name": "Check",
-          "detail": "Biome, TypeScript, Vitest, Playwright with axe and Lighthouse run on the change."
-        },
-        {
-          "name": "Review",
-          "detail": "I read the diff and try the change in the running app."
-        },
-        {
-          "name": "Ship",
-          "detail": "One focused commit and a dated note in the backlog. I push it myself."
-        }
-      ],
+      "steps": {
+        "define": "I write the backlog item myself: what the change is for, what is out of scope and how I will know it works. The agent starts from that note, not from a vague prompt.",
+        "plan": "For anything bigger than a small fix, the agent first reads the code it will touch and proposes a plan. I approve or correct it before any file changes.",
+        "build": "The agent writes the code within the rules in AGENTS.md: the project's conventions, no new dependency without a clear need and no unrelated refactors. I steer it when it drifts.",
+        "test": "Biome, TypeScript, Vitest, Playwright with axe and Lighthouse budgets run on the change. Then I read the diff and try the change in the running app.",
+        "ship": "One focused commit per item with a plain message, and a dated note in the backlog. I push and deploy myself, then check that every CI job passed.",
+        "run": "The agent stops the servers and browsers it started and removes its scratch files. The next session picks up from the backlog notes and the git history."
+      },
       "harness": [
         {
           "name": "Rules",
