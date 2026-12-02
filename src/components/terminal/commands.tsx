@@ -180,257 +180,265 @@ const formatUptime = () => {
   return `${Math.floor(seconds / 60)} min, ${seconds % 60} s`;
 };
 
+/** What a command gets: the shell, its name and its arguments. */
+type Call = {
+  shell: Shell;
+  command: string;
+  args: string[];
+  /** The arguments as one string, for commands that take a name or a phrase. */
+  arg: string;
+  /** The "usage: …" line from the help table. */
+  usage: (name: HelpKey) => string;
+};
+
+const openVim = ({ shell }: Call) => {
+  shell.setMode("vim");
+  return null;
+};
+
+/** Every command by name. `clear` is handled by the terminal itself, since it empties the output. */
+const commands: Record<string, (call: Call) => ReactNode> = {
+  help: ({ shell }) => <HelpTable t={shell.t} />,
+  whoami: ({ shell }) => <Typewriter text={shell.data.whoami.join("\n")} />,
+  neofetch: ({ shell }) => <Neofetch shell={shell} />,
+  ls: ({ shell, args }) => list(args, shell),
+  cd: ({ shell, arg }) => {
+    const { node, segments } = lookup(shell.fs, shell.cwd, arg || "~");
+    if (!node) return shell.t("noSuchFile", { command: "cd", path: arg });
+    if (node.kind === "file") return shell.t("notADirectory", { path: arg });
+    shell.setCwd(segments);
+    return null;
+  },
+  pwd: ({ shell }) => `/${shell.cwd.join("/")}`,
+  tree: ({ shell, arg }) => {
+    const { node } = lookup(shell.fs, shell.cwd, arg || ".");
+    if (!node) return shell.t("noSuchFile", { command: "tree", path: arg });
+    if (node.kind === "file") return arg;
+    return <pre>{[arg || ".", ...tree(node)].join("\n")}</pre>;
+  },
+  cat: ({ shell, arg, usage }) => {
+    const { t } = shell;
+    if (!arg) return usage("cat");
+    const { node, segments } = lookup(shell.fs, shell.cwd, arg);
+    if (!node) return t("noSuchFile", { command: "cat", path: arg });
+    if (node.kind === "dir") return t("isADirectory", { path: arg });
+    if (segments.at(-1)?.endsWith(".pdf"))
+      return t.rich("binaryFile", {
+        path: arg,
+        cmd: (chunks) => <Cmd command="cv">{chunks}</Cmd>,
+      });
+    if (segments.at(-1) === ".secrets") shell.unlock("secrets");
+    return <Typewriter text={node.content} />;
+  },
+  grep: ({ shell, arg, usage }) => {
+    if (!arg) return usage("grep");
+    const { node } = lookup(shell.fs, shell.cwd, ".");
+    const matches = node?.kind === "dir" ? grep(node, arg) : [];
+    if (!matches.length) return shell.t("noMatches", { term: arg });
+    return (
+      <ul>
+        {matches.map((match) => (
+          <li key={`${match.path}:${match.line}`}>
+            <Cmd command={`cat ${match.path}`}>{match.path}</Cmd>:{" "}
+            <Highlight text={match.line} term={arg} />
+          </li>
+        ))}
+      </ul>
+    );
+  },
+  open: ({ shell, arg, usage }) => {
+    const name = arg.toLowerCase();
+    if (!name) return usage("open");
+    const project = shell.data.projects.find((p) => p.slug === name);
+    const page = shell.data.pages.find((p) => p.name === name);
+    const href = project ? `/projects/${project.slug}` : page?.href;
+    if (!href) return shell.t("unknownTarget", { name });
+    shell.navigate(href);
+    return shell.t("opening", { name: project?.title ?? page?.label ?? name });
+  },
+  cv: ({ shell }) => {
+    const pdf = site.cv.find((cv) => cv.locale === shell.locale) ?? site.cv[0];
+    window.open(pdf.href, "_blank", "noopener");
+    return (
+      <>
+        {shell.t("cvOpening")}{" "}
+        <a
+          href={pdf.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent hover:underline"
+        >
+          {pdf.href}
+        </a>
+      </>
+    );
+  },
+  contact: ({ shell }) => <Contact data={shell.data} />,
+  copy: ({ shell, arg, usage }) => (arg === "email" ? <CopyEmail t={shell.t} /> : usage("copy")),
+  theme: ({ shell, arg }) => theme(arg.toLowerCase(), shell),
+  lang: ({ shell, arg, usage }) => {
+    const locale = routing.locales.find((code) => code === arg.toLowerCase());
+    if (locale) {
+      shell.navigate("/terminal", locale);
+      return shell.t("langSwitching", { language: shell.languageName(locale) });
+    }
+    return (
+      <Options
+        label={usage("lang")}
+        options={routing.locales.map((code) => [`lang ${code}`, shell.languageName(code)])}
+      />
+    );
+  },
+  scheme: ({ shell, arg, usage }) => {
+    const scheme = SCHEMES.find((name) => name === arg.toLowerCase());
+    if (!scheme)
+      return (
+        <Options
+          label={usage("scheme")}
+          options={SCHEMES.map((name) => [`scheme ${name}`, name])}
+        />
+      );
+    shell.updateSettings({ scheme });
+    return shell.t("schemeSet", { scheme });
+  },
+  crt: ({ shell, arg, usage }) => {
+    const crt = arg ? arg === "on" : !shell.settings.crt;
+    if (arg && arg !== "on" && arg !== "off") return usage("crt");
+    shell.updateSettings({ crt });
+    return crt ? shell.t("crtOn") : shell.t("crtOff");
+  },
+  history: ({ shell }) => (
+    <ol>
+      {shell.history.map((entry, index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: history numbers are positions
+        <li key={index}>
+          <span className="inline-block w-10 text-right text-muted">{index + 1}</span>{" "}
+          <Cmd command={entry} />
+        </li>
+      ))}
+    </ol>
+  ),
+  date: ({ shell }) =>
+    new Intl.DateTimeFormat(shell.locale, { dateStyle: "full", timeStyle: "long" }).format(
+      new Date(),
+    ),
+  echo: ({ arg }) =>
+    arg
+      .replaceAll("$USER", "guest")
+      .replaceAll("$HOME", "/home/guest")
+      .replaceAll("$SHELL", "/bin/akoskappel-sh"),
+  uptime: () => `up ${formatUptime()}, 1 user, load average: 0.42, 0.13, 0.37`,
+  ping: ({ shell, args, usage }) => {
+    const host = args[0];
+    if (!host) return usage("ping");
+    const replies = Array.from(
+      { length: 4 },
+      (_, seq) =>
+        `64 bytes from ${host}: icmp_seq=${seq} ttl=57 time=${(8 + Math.random() * 12).toFixed(1)} ms`,
+    );
+    return job(shell, 600, [
+      `PING ${host}: 56 data bytes`,
+      ...replies,
+      `--- ${host} ping statistics ---`,
+      "4 packets transmitted, 4 packets received, 0.0% packet loss",
+    ]);
+  },
+  man: ({ shell, arg, usage }) => (arg ? manual(arg.toLowerCase(), shell) : usage("man")),
+  achievements: ({ shell }) => <Achievements t={shell.t} achieved={shell.achieved} />,
+  exit: ({ shell }) => {
+    shell.navigate("/");
+    return shell.t("opening", { name: "/" });
+  },
+
+  // Easter eggs: not in help or completion, hinted at in ~/.bash_history.
+  sudo: ({ shell, arg }) => {
+    shell.unlock("sudo");
+    if (arg === "make me a sandwich") return "Okay.";
+    return "guest is not in the sudoers file. This incident will be reported.";
+  },
+  make: ({ shell, arg }) => {
+    if (arg === "me a sandwich") return "What? Make it yourself.";
+    if (arg === "coffee") return teapot(shell);
+    return arg
+      ? `make: *** No rule to make target '${arg}'.  Stop.`
+      : "make: *** No targets specified and no makefile found.  Stop.";
+  },
+  coffee: ({ shell }) => teapot(shell),
+  brew: ({ shell }) => teapot(shell),
+  rm: ({ shell, args }) => remove(args, shell),
+  cowsay: ({ shell, arg }) => {
+    shell.unlock("cowsay");
+    return <pre>{cowsay(arg || "moo")}</pre>;
+  },
+  fortune: ({ shell }) => {
+    shell.unlock("fortune");
+    return FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+  },
+  vi: openVim,
+  vim: openVim,
+  nvim: openVim,
+  nano: ({ command }) => `${command}: command not found. vim is installed, though.`,
+  emacs: ({ command }) => `${command}: command not found. vim is installed, though.`,
+  hack: ({ shell }) =>
+    job(
+      shell,
+      700,
+      [
+        "> initializing hack.exe",
+        `> resolving ${new URL(site.url).host}… 127.0.0.1 (it was localhost all along)`,
+        <Progress key="firewall" label="> bypassing firewall" />,
+        <Progress key="passwords" label="> decrypting passwords" />,
+        <Progress key="ram" label="> downloading more RAM" />,
+        <span key="granted" className="font-bold text-accent">
+          ACCESS GRANTED
+        </span>,
+        shell.t.rich("hackJoke", { cmd: (chunks) => <Cmd command="contact">{chunks}</Cmd> }),
+      ],
+      () => shell.unlock("hack"),
+    ),
+  matrix: ({ shell, command }) => {
+    if (reducedMotion()) return shell.t("reducedMotion", { command });
+    shell.unlock("matrix");
+    shell.setMode("matrix");
+    return null;
+  },
+  snake: ({ shell }) => {
+    shell.setMode("snake");
+    return null;
+  },
+};
+
 /** Runs one command line (aliases and history already expanded) and returns what it prints. */
 export function execute(line: string, shell: Shell): ReactNode {
-  const { t, data, fs, cwd } = shell;
   const words = line.trim().split(/\s+/);
   const command = words[0].toLowerCase();
   const args = words.slice(1);
-  const arg = args.join(" ");
-  const usage = (name: HelpKey) =>
-    t("usage", { usage: HELP.find(([key]) => key === name)?.[1] ?? name });
-
   if (args.includes("--help")) return manual(command, shell);
-
-  switch (command) {
-    case "help":
-      return <HelpTable t={t} />;
-    case "whoami":
-      return <Typewriter text={data.whoami.join("\n")} />;
-    case "neofetch":
-      return <Neofetch shell={shell} />;
-    case "ls":
-      return list(args, shell);
-    case "cd": {
-      const { node, segments } = lookup(fs, cwd, arg || "~");
-      if (!node) return t("noSuchFile", { command: "cd", path: arg });
-      if (node.kind === "file") return t("notADirectory", { path: arg });
-      shell.setCwd(segments);
-      return null;
-    }
-    case "pwd":
-      return `/${cwd.join("/")}`;
-    case "tree": {
-      const { node } = lookup(fs, cwd, arg || ".");
-      if (!node) return t("noSuchFile", { command: "tree", path: arg });
-      if (node.kind === "file") return arg;
-      return <pre>{[arg || ".", ...tree(node)].join("\n")}</pre>;
-    }
-    case "cat": {
-      if (!arg) return usage("cat");
-      const { node, segments } = lookup(fs, cwd, arg);
-      if (!node) return t("noSuchFile", { command: "cat", path: arg });
-      if (node.kind === "dir") return t("isADirectory", { path: arg });
-      if (segments.at(-1)?.endsWith(".pdf"))
-        return t.rich("binaryFile", {
-          path: arg,
-          cmd: (chunks) => <Cmd command="cv">{chunks}</Cmd>,
-        });
-      if (segments.at(-1) === ".secrets") shell.unlock("secrets");
-      return <Typewriter text={node.content} />;
-    }
-    case "grep": {
-      if (!arg) return usage("grep");
-      const { node } = lookup(fs, cwd, ".");
-      const matches = node?.kind === "dir" ? grep(node, arg) : [];
-      if (!matches.length) return t("noMatches", { term: arg });
-      return (
-        <ul>
-          {matches.map((match) => (
-            <li key={`${match.path}:${match.line}`}>
-              <Cmd command={`cat ${match.path}`}>{match.path}</Cmd>:{" "}
-              <Highlight text={match.line} term={arg} />
-            </li>
-          ))}
-        </ul>
-      );
-    }
-    case "open": {
-      const name = arg.toLowerCase();
-      if (!name) return usage("open");
-      const project = data.projects.find((p) => p.slug === name);
-      const page = data.pages.find((p) => p.name === name);
-      const href = project ? `/projects/${project.slug}` : page?.href;
-      if (!href) return t("unknownTarget", { name });
-      shell.navigate(href);
-      return t("opening", { name: project?.title ?? page?.label ?? name });
-    }
-    case "cv": {
-      const pdf = site.cv.find((cv) => cv.locale === shell.locale) ?? site.cv[0];
-      window.open(pdf.href, "_blank", "noopener");
-      return (
-        <>
-          {t("cvOpening")}{" "}
-          <a
-            href={pdf.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent hover:underline"
-          >
-            {pdf.href}
-          </a>
-        </>
-      );
-    }
-    case "contact":
-      return <Contact data={data} />;
-    case "copy":
-      return arg === "email" ? <CopyEmail t={t} /> : usage("copy");
-    case "theme":
-      return theme(arg.toLowerCase(), shell);
-    case "lang": {
-      const locale = routing.locales.find((code) => code === arg.toLowerCase());
-      if (locale) {
-        shell.navigate("/terminal", locale);
-        return t("langSwitching", { language: shell.languageName(locale) });
-      }
-      return (
-        <Options
-          label={usage("lang")}
-          options={routing.locales.map((code) => [`lang ${code}`, shell.languageName(code)])}
-        />
-      );
-    }
-    case "scheme": {
-      const scheme = SCHEMES.find((name) => name === arg.toLowerCase());
-      if (!scheme)
-        return (
-          <Options
-            label={usage("scheme")}
-            options={SCHEMES.map((name) => [`scheme ${name}`, name])}
-          />
-        );
-      shell.updateSettings({ scheme });
-      return t("schemeSet", { scheme });
-    }
-    case "crt": {
-      const crt = arg ? arg === "on" : !shell.settings.crt;
-      if (arg && arg !== "on" && arg !== "off") return usage("crt");
-      shell.updateSettings({ crt });
-      return crt ? t("crtOn") : t("crtOff");
-    }
-    case "history":
-      return (
-        <ol>
-          {shell.history.map((entry, index) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: history numbers are positions
-            <li key={index}>
-              <span className="inline-block w-10 text-right text-muted">{index + 1}</span>{" "}
-              <Cmd command={entry} />
-            </li>
-          ))}
-        </ol>
-      );
-    case "date":
-      return new Intl.DateTimeFormat(shell.locale, {
-        dateStyle: "full",
-        timeStyle: "long",
-      }).format(new Date());
-    case "echo":
-      return words
-        .slice(1)
-        .join(" ")
-        .replaceAll("$USER", "guest")
-        .replaceAll("$HOME", "/home/guest")
-        .replaceAll("$SHELL", "/bin/akoskappel-sh");
-    case "uptime":
-      return `up ${formatUptime()}, 1 user, load average: 0.42, 0.13, 0.37`;
-    case "ping": {
-      const host = args[0];
-      if (!host) return usage("ping");
-      const replies = Array.from(
-        { length: 4 },
-        (_, seq) =>
-          `64 bytes from ${host}: icmp_seq=${seq} ttl=57 time=${(8 + Math.random() * 12).toFixed(1)} ms`,
-      );
-      return job(shell, 600, [
-        `PING ${host}: 56 data bytes`,
-        ...replies,
-        `--- ${host} ping statistics ---`,
-        "4 packets transmitted, 4 packets received, 0.0% packet loss",
-      ]);
-    }
-    case "man":
-      return arg ? manual(arg.toLowerCase(), shell) : usage("man");
-    case "achievements":
-      return <Achievements t={t} achieved={shell.achieved} />;
-    case "exit":
-      shell.navigate("/");
-      return t("opening", { name: "/" });
-
-    // Easter eggs: not in help or completion, hinted at in ~/.bash_history.
-    case "sudo":
-      shell.unlock("sudo");
-      if (arg === "make me a sandwich") return "Okay.";
-      return "guest is not in the sudoers file. This incident will be reported.";
-    case "make":
-      if (arg === "me a sandwich") return "What? Make it yourself.";
-      if (arg === "coffee") return teapot(shell);
-      return arg
-        ? `make: *** No rule to make target '${arg}'.  Stop.`
-        : "make: *** No targets specified and no makefile found.  Stop.";
-    case "coffee":
-    case "brew":
-      return teapot(shell);
-    case "rm":
-      return remove(args, shell);
-    case "cowsay":
-      shell.unlock("cowsay");
-      return <pre>{cowsay(arg || "moo")}</pre>;
-    case "fortune":
-      shell.unlock("fortune");
-      return FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
-    case "vi":
-    case "vim":
-    case "nvim":
-      shell.setMode("vim");
-      return null;
-    case "nano":
-    case "emacs":
-      return `${command}: command not found. vim is installed, though.`;
-    case "hack":
-      return job(
-        shell,
-        700,
-        [
-          "> initializing hack.exe",
-          `> resolving ${new URL(site.url).host}… 127.0.0.1 (it was localhost all along)`,
-          <Progress key="firewall" label="> bypassing firewall" />,
-          <Progress key="passwords" label="> decrypting passwords" />,
-          <Progress key="ram" label="> downloading more RAM" />,
-          <span key="granted" className="font-bold text-accent">
-            ACCESS GRANTED
-          </span>,
-          t.rich("hackJoke", { cmd: (chunks) => <Cmd command="contact">{chunks}</Cmd> }),
-        ],
-        () => shell.unlock("hack"),
-      );
-    case "matrix":
-      if (reducedMotion()) return t("reducedMotion", { command });
-      shell.unlock("matrix");
-      shell.setMode("matrix");
-      return null;
-    case "snake":
-      shell.setMode("snake");
-      return null;
-    default: {
-      const suggestion = closest(command, COMMANDS);
-      return (
-        <>
-          {t("notFound", { command })}
-          {suggestion ? (
-            <>
-              {" "}
-              {t.rich("didYouMean", {
-                suggestion: [suggestion, ...args].join(" "),
-                cmd: (chunks) => <Cmd command={[suggestion, ...args].join(" ")}>{chunks}</Cmd>,
-              })}
-            </>
-          ) : null}
-        </>
-      );
-    }
+  const usage = (name: HelpKey) =>
+    shell.t("usage", { usage: HELP.find(([key]) => key === name)?.[1] ?? name });
+  // Object.hasOwn keeps names like "constructor" from reaching the object's prototype.
+  if (Object.hasOwn(commands, command)) {
+    return commands[command]({ shell, command, args, arg: args.join(" "), usage });
   }
+  return notFound(command, args, shell);
+}
+
+function notFound(command: string, args: string[], { t }: Shell) {
+  const suggestion = closest(command, COMMANDS);
+  return (
+    <>
+      {t("notFound", { command })}
+      {suggestion ? (
+        <>
+          {" "}
+          {t.rich("didYouMean", {
+            suggestion: [suggestion, ...args].join(" "),
+            cmd: (chunks) => <Cmd command={[suggestion, ...args].join(" ")}>{chunks}</Cmd>,
+          })}
+        </>
+      ) : null}
+    </>
+  );
 }
 
 function job(shell: Shell, delay: number, lines: ReactNode[], onFinish?: () => void) {
