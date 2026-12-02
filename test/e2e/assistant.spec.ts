@@ -395,12 +395,18 @@ test("the chat page keeps previous chats in this browser", async ({ page }) => {
   await page.goto("/chat");
   const conversation = page.getByRole("list", { name: "Conversation" });
   const history = page.getByRole("complementary", { name: "Previous chats" });
+  // On small screens the list opens from a button in the chat header.
+  const showHistory = async () => {
+    const toggle = page.getByRole("button", { name: "Show previous chats" });
+    if (await toggle.isVisible()) await toggle.click();
+  };
 
   await page.getByRole("button", { name: "Where does he work now?" }).click();
   await expect(conversation.getByText("He works at IGT Systems.")).toBeVisible();
   await page.getByRole("button", { name: "New chat" }).click();
   await page.getByRole("button", { name: "Which languages does he speak?" }).click();
   await expect(conversation.getByText("Slovak, Hungarian, English and German.")).toBeVisible();
+  await showHistory();
   await expect(history.getByRole("listitem")).toHaveCount(2);
 
   await history.getByRole("button", { name: /^Where does he work now\?/ }).click();
@@ -408,7 +414,10 @@ test("the chat page keeps previous chats in this browser", async ({ page }) => {
   await page.reload();
   await expect(conversation.getByText("He works at IGT Systems.")).toBeVisible();
 
+  await showHistory();
   await history.getByRole("button", { name: "Delete chat: Where does he work now?" }).click();
-  await expect(history.getByRole("listitem")).toHaveCount(1);
+  // Deleting the open chat starts a new one, which also closes the list on small screens.
   await expect(page.getByRole("button", { name: "What has he built at work?" })).toBeVisible();
+  await showHistory();
+  await expect(history.getByRole("listitem")).toHaveCount(1);
 });
