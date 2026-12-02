@@ -642,6 +642,8 @@
     }
   },
   "assistant": {
+    "answeredBy": "Answered by {model}",
+    "download": "Download as Markdown",
     "jumpToLatest": "Jump to latest",
     "open": "Ask about me",
     "close": "Close chat",

@@ -646,6 +646,8 @@
     }
   },
   "assistant": {
+    "answeredBy": "Odpověděl {model}",
+    "download": "Stáhnout jako Markdown",
     "jumpToLatest": "Přejít na nejnovější",
     "open": "Zeptejte se na mě",
     "close": "Zavřít chat",

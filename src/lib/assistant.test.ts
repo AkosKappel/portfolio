@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   type ChatMessage,
+  conversationMarkdown,
   errorForStatus,
   modelLabel,
   parseAnswer,
@@ -195,5 +196,53 @@ describe("eval results", () => {
     const result = { model: "m", cases: 34, answered: 30, passed: 27, errors: 4, followUps: 30 };
     expect(passRate(result)).toBe(90);
     expect(passRate({ ...result, answered: 0, passed: 0 })).toBeUndefined();
+  });
+});
+
+describe("conversationMarkdown", () => {
+  it("writes each turn with the model and full source links, without follow-ups", () => {
+    const labels = {
+      title: "Ask about Ákos",
+      you: "You",
+      assistant: "Assistant",
+      jobDescription: "Job description",
+      sources: "Sources",
+    };
+    const markdown = conversationMarkdown(
+      [
+        { role: "user", content: "Where does he work?" },
+        {
+          role: "assistant",
+          content: "At **IGT Systems**.\n>> Since when? | What does he build?",
+          model: "groq/openai/gpt-oss-120b",
+          sources: [{ path: "/experience", title: "Experience" }],
+        },
+        { role: "user", content: "React developer\nRemote", mode: "recruiter" },
+      ],
+      labels,
+    );
+    expect(markdown).toBe(
+      [
+        "# Ask about Ákos",
+        "",
+        "**You:** Where does he work?",
+        "",
+        "---",
+        "",
+        "**Assistant** · gpt-oss-120b (Groq)",
+        "",
+        "At **IGT Systems**.",
+        "",
+        "Sources: [Experience](https://akoskappel.dev/experience)",
+        "",
+        "---",
+        "",
+        "**Job description:**",
+        "",
+        "> React developer",
+        "> Remote",
+        "",
+      ].join("\n"),
+    );
   });
 });

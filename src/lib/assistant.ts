@@ -209,3 +209,31 @@ export function modelLabel(id: string): string {
 /** The share of answered questions that passed, in whole percent; undefined when none answered. */
 export const passRate = ({ passed, answered }: ModelResult) =>
   answered ? Math.round((passed / answered) * 100) : undefined;
+
+type MarkdownLabels = {
+  title: string;
+  you: string;
+  assistant: string;
+  jobDescription: string;
+  sources: string;
+};
+
+/**
+ * The conversation as a Markdown file a visitor can keep or forward: each answer with its model
+ * and sources as full links, without the follow-up suggestions.
+ */
+export function conversationMarkdown(turns: Turn[], labels: MarkdownLabels): string {
+  const parts = turns.map((turn) => {
+    if (turn.role === "user") {
+      return turn.mode === "recruiter"
+        ? `**${labels.jobDescription}:**\n\n> ${turn.content.trim().replace(/\n/g, "\n> ")}`
+        : `**${labels.you}:** ${turn.content.trim()}`;
+    }
+    const model = turn.model ? ` · ${modelLabel(turn.model)}` : "";
+    const sources = turn.sources?.length
+      ? `\n\n${labels.sources}: ${turn.sources.map(({ path, title }) => `[${title}](${SITE_ORIGIN}${path})`).join(", ")}`
+      : "";
+    return `**${labels.assistant}**${model}\n\n${splitFollowUps(turn.content).text.trim()}${sources}`;
+  });
+  return `# ${labels.title}\n\n${parts.join("\n\n---\n\n")}\n`;
+}

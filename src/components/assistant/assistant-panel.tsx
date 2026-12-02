@@ -6,6 +6,7 @@ import {
   Check,
   CircleAlert,
   Copy,
+  Download,
   Maximize2,
   Mic,
   MicOff,
@@ -23,10 +24,12 @@ import { Link, usePathname } from "@/i18n/navigation";
 import {
   type AssistantError,
   assistantConfig,
+  conversationMarkdown,
   errorForStatus,
   type Inline,
   MAX_JOB_DESCRIPTION_CHARS,
   MAX_MESSAGE_CHARS,
+  modelLabel,
   parseAnswer,
   parseSources,
   type Rating,
@@ -303,6 +306,21 @@ export default function AssistantPanel({
     }).catch(() => {});
   }
 
+  function download() {
+    const markdown = conversationMarkdown(messages, {
+      title: t("title"),
+      you: t("you"),
+      assistant: t("assistant"),
+      jobDescription: t("jobDescription"),
+      sources: t("sources"),
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
+    link.download = `akos-kappel-chat-${new Date().toISOString().slice(0, 10)}.md`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href));
+  }
+
   async function copy(index: number, text: string) {
     try {
       await navigator.clipboard.writeText(text);
@@ -339,6 +357,17 @@ export default function AssistantPanel({
           </Heading>
           <p className="text-sm text-muted">{t("subtitle")}</p>
         </div>
+        {messages.length > 0 && !busy ? (
+          <button
+            type="button"
+            onClick={download}
+            aria-label={t("download")}
+            title={t("download")}
+            className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-accent-soft"
+          >
+            <Download aria-hidden size={16} />
+          </button>
+        ) : null}
         {page ? null : (
           <>
             <Link
@@ -497,6 +526,13 @@ export default function AssistantPanel({
                       >
                         <ThumbsDown aria-hidden size={15} />
                       </button>
+                      <Link
+                        href="/assistant#models"
+                        onClick={onClose}
+                        className="ms-1 text-xs text-muted hover:text-ink hover:underline"
+                      >
+                        {t("answeredBy", { model: modelLabel(message.model) })}
+                      </Link>
                     </>
                   ) : null}
                 </div>

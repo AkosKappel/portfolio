@@ -642,6 +642,8 @@
     }
   },
   "assistant": {
+    "answeredBy": "Válaszolt: {model}",
+    "download": "Letöltés Markdownként",
     "jumpToLatest": "Ugrás a legújabbra",
     "open": "Kérdezzen rólam",
     "close": "Csevegés bezárása",
