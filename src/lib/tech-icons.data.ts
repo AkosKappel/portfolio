@@ -478,6 +478,7 @@ export const techLinks: Record<string, string> = {
   OpenRouter: "https://openrouter.ai",
   Paraglide: "https://inlang.com/m/gerre34r/library-inlang-paraglideJs",
   Playwright: "https://playwright.dev",
+  PostGIS: "https://postgis.net",
   PowerSync: "https://www.powersync.com",
   "React Aria": "https://react-spectrum.adobe.com/react-aria/",
   Recharts: "https://recharts.org",
