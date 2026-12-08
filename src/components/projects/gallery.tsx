@@ -132,6 +132,8 @@ export function Gallery({ figures, labels }: { figures: GalleryFigure[]; labels:
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-ink backdrop:bg-paper"
         onClose={() => viewportRef.current?.querySelector("video")?.pause()}
         onKeyDown={(event) => {
+          // Arrows seek a focused video and scroll a zoomed image, so they only switch figures otherwise.
+          if (zoomed || event.target instanceof HTMLVideoElement) return;
           if (event.key === "ArrowLeft") show(index - 1);
           if (event.key === "ArrowRight") show(index + 1);
         }}
