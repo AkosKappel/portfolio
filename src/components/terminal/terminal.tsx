@@ -407,12 +407,16 @@ export function Terminal({ data }: { data: TerminalData }) {
     focusPrompt();
   }, [focusPrompt]);
   const endConfetti = useCallback(() => setConfetti(false), []);
+  // A stable function keeps every clickable command in the scrollback from re-rendering per keystroke.
+  const runRef = useRef(run);
+  runRef.current = run;
+  const stableRun = useCallback((command: string) => runRef.current(command), []);
   const bootLines = useMemo(() => bootLog(data), [data]);
 
   const showPrompt = !busy && mode !== "snake" && mode !== "matrix";
 
   return (
-    <RunContext.Provider value={run}>
+    <RunContext.Provider value={stableRun}>
       {frame === "minimized" ? (
         <button
           type="button"
