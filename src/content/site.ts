@@ -1,5 +1,6 @@
 import type { FlagCode } from "@/components/ui/flags";
 import type { Locale } from "@/i18n/routing";
+import { mailbox } from "./email";
 import type { Text, WorkflowStep } from "./types";
 
 export const site = {
@@ -10,11 +11,8 @@ export const site = {
   /** The main stack, shown under the headline. */
   stack: ["TypeScript", "React", "TanStack", "Tailwind CSS", "Node.js", "PostgreSQL"],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://akoskappel.dev",
-  // Kept apart and joined in a getter, which the minifier cannot fold, so the bundled
-  // JavaScript never holds the address as one string. Pages render it through EmailLink.
-  emailParts: ["kappelakos", "gmail.com"],
   get email() {
-    return this.emailParts.join("@");
+    return mailbox.address;
   },
   repository: "https://github.com/AkosKappel/portfolio",
   location: {
@@ -271,26 +269,3 @@ export const site = {
     },
   ] satisfies { flag: FlagCode; name: Text; level: Text; cefr?: string }[],
 } as const;
-
-/**
- * Main navigation; labels come from the "nav" messages. On wide screens the header shows
- * Contact as a button next to the other links, the mobile menu lists it with them.
- */
-export const navigation = [
-  { href: "/projects", key: "projects" },
-  { href: "/experience", key: "experience" },
-  { href: "/skills", key: "skills" },
-  { href: "/education", key: "education" },
-  { href: "/activity", key: "activity" },
-  { href: "/about", key: "about" },
-  { href: "/contact", key: "contact" },
-] as const;
-
-/** Pages linked from the footer only. */
-export const secondaryNavigation = [
-  { href: "/cv", key: "cv" },
-  { href: "/colophon", key: "colophon" },
-  { href: "/chat", key: "chat" },
-  { href: "/assistant", key: "assistant" },
-  { href: "/terminal", key: "terminal" },
-] as const;

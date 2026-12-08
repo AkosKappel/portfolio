@@ -4,7 +4,7 @@ import { Check, Search, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { Modal } from "@/components/ui/modal";
-import { site } from "@/content/site";
+import { mailbox } from "@/content/email";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { type Command, filterCommands } from "@/lib/commands";
 import { getTheme, setPalette, setTheme, subscribe } from "./appearance";
@@ -83,7 +83,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     const { action, href } = command;
     if (action?.type === "copyEmail") {
       try {
-        await navigator.clipboard.writeText(site.email);
+        await navigator.clipboard.writeText(mailbox.address);
         setCopied(true);
       } catch {
         // Clipboard access can be denied; the address is also on the contact page.

@@ -2,7 +2,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { GitHubIcon, GitLabIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { EmailLink } from "@/components/ui/email-link";
 import { Logo } from "@/components/ui/logo";
-import { navigation, secondaryNavigation, site } from "@/content/site";
+import { navigation, secondaryNavigation } from "@/content/navigation";
+import { site } from "@/content/site";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 

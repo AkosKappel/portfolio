@@ -2,7 +2,7 @@
 
 import { type ReactNode, useSyncExternalStore } from "react";
 import { CopyButton } from "@/components/ui/copy-button";
-import { site } from "@/content/site";
+import { mailbox } from "@/content/email";
 
 const subscribe = () => () => {};
 
@@ -32,9 +32,9 @@ export function EmailLink({
 }) {
   const inBrowser = useInBrowser();
   if (!inBrowser && !label) return null;
-  const text = label ?? site.email;
+  const text = label ?? mailbox.address;
   return (
-    <a href={inBrowser ? `mailto:${site.email}` : "/contact"} className={className}>
+    <a href={inBrowser ? `mailto:${mailbox.address}` : "/contact"} className={className}>
       {children}
       {textClassName ? <span className={textClassName}>{text}</span> : text}
     </a>
@@ -42,5 +42,5 @@ export function EmailLink({
 }
 
 export function CopyEmailButton(props: { label: string; copiedLabel: string }) {
-  return <CopyButton value={site.email} {...props} />;
+  return <CopyButton value={mailbox.address} {...props} />;
 }

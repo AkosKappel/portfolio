@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/content/case-studies";
+import { navigation, secondaryNavigation } from "@/content/navigation";
 import { projects } from "@/content/projects";
-import { navigation, secondaryNavigation, site } from "@/content/site";
+import { site } from "@/content/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 

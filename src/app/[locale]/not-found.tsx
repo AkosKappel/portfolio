@@ -1,8 +1,8 @@
 import { NextIntlClientProvider, useMessages, useTranslations } from "next-intl";
 import { MissingPath } from "@/components/ui/missing-path";
 import { Page } from "@/components/ui/page";
+import { navigation, secondaryNavigation } from "@/content/navigation";
 import { projects } from "@/content/projects";
-import { navigation, secondaryNavigation } from "@/content/site";
 import { Link } from "@/i18n/navigation";
 
 // Built here on the server, so the client gets a list of paths and not the project content.

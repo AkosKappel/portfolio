@@ -4,8 +4,9 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { Terminal, type TerminalData } from "@/components/terminal/terminal";
 import { Page, PageHeader } from "@/components/ui/page";
 import { jobs } from "@/content/experience";
+import { navigation, secondaryNavigation } from "@/content/navigation";
 import { projects } from "@/content/projects";
-import { navigation, secondaryNavigation, site } from "@/content/site";
+import { site } from "@/content/site";
 import { skillGroups } from "@/content/skills";
 import { pick } from "@/content/types";
 import type { Locale } from "@/i18n/routing";

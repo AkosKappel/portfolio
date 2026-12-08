@@ -11,7 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { navigation } from "@/content/site";
+import { navigation } from "@/content/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 
 const icons: Record<(typeof navigation)[number]["key"], LucideIcon> = {
