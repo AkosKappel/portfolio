@@ -78,9 +78,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "common" });
-  // Client components only need these namespaces; the rest stays on the server.
-  const { nav, common, commands, languages, projects, error, contact, assistant } =
-    await getMessages();
+  // Client components on every page only need these namespaces; pages that need more add their own.
+  const { nav, common, commands, languages, error, assistant } = await getMessages();
 
   return (
     <html
@@ -98,7 +97,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       {/* Extensions such as Grammarly add attributes to <body> before React hydrates. */}
       <body className="flex min-h-dvh flex-col antialiased" suppressHydrationWarning>
         <NextIntlClientProvider
-          messages={{ nav, common, commands, languages, projects, error, contact, assistant }}
+          messages={{
+            nav,
+            common,
+            commands,
+            languages,
+            error,
+            ...(assistantEnabled && { assistant }),
+          }}
         >
           <a
             href="#main"

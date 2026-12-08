@@ -1,6 +1,7 @@
 import { Coffee, Mail, MapPin } from "lucide-react";
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { GitHubIcon, GitLabIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { ContactForm } from "@/components/ui/contact-form";
 import { CvMenu } from "@/components/ui/cv-menu";
@@ -28,6 +29,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   setRequestLocale(locale);
   const tCommon = await getTranslations("common");
   const t = await getTranslations("contact");
+  const messages = await getMessages();
   const profiles = [
     { href: site.links.linkedin, label: "LinkedIn", detail: t("linkedin"), Icon: LinkedInIcon },
     { href: site.links.github, label: "GitHub", detail: t("github"), Icon: GitHubIcon },
@@ -42,7 +44,10 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           <h2 id="message" className="mb-6 text-2xl font-semibold">
             {t("form.title")}
           </h2>
-          <ContactForm />
+          {/* Only this page needs these messages on the client. */}
+          <NextIntlClientProvider messages={{ contact: messages.contact }}>
+            <ContactForm />
+          </NextIntlClientProvider>
         </section>
         <div className="grid content-start gap-12">
           <section aria-label="Email">

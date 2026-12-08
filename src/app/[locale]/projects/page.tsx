@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { ProjectArchive } from "@/components/projects/project-archive";
 import { Page, PageHeader } from "@/components/ui/page";
 import { CardStack, logoRef } from "@/components/ui/tech-badge";
@@ -24,25 +25,29 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
   const t = await getTranslations("projects");
+  const messages = await getMessages();
 
   return (
     <Page>
       <PageHeader title={t("title")} lead={t("lead")} />
-      <ProjectArchive
-        projects={projects.map(toSummary)}
-        logos={Object.fromEntries(
-          [...new Set(projects.flatMap((project) => project.stack))].flatMap((name) => {
-            const logo = logoRef(name);
-            return logo ? [[name, logo]] : [];
-          }),
-        )}
-        stacks={Object.fromEntries(
-          projects.map((project) => [
-            project.slug,
-            <CardStack key={project.slug} items={project.stack} />,
-          ]),
-        )}
-      />
+      {/* Only this page needs these messages on the client. */}
+      <NextIntlClientProvider messages={{ projects: messages.projects }}>
+        <ProjectArchive
+          projects={projects.map(toSummary)}
+          logos={Object.fromEntries(
+            [...new Set(projects.flatMap((project) => project.stack))].flatMap((name) => {
+              const logo = logoRef(name);
+              return logo ? [[name, logo]] : [];
+            }),
+          )}
+          stacks={Object.fromEntries(
+            projects.map((project) => [
+              project.slug,
+              <CardStack key={project.slug} items={project.stack} />,
+            ]),
+          )}
+        />
+      </NextIntlClientProvider>
     </Page>
   );
 }
