@@ -25,11 +25,7 @@ export function CopyButton({
   };
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 font-medium transition-colors hover:border-ink"
-    >
+    <button type="button" onClick={copy} className="button-outline">
       {copied ? <Check aria-hidden size={18} /> : <Copy aria-hidden size={18} />}
       <span aria-live="polite">{copied ? copiedLabel : label}</span>
     </button>

@@ -32,25 +32,15 @@ export default async function CvPdfPage({ params }: PageProps<"/[locale]/cv/pdf"
     <Page>
       <PageHeader title={t("title")} lead={`${site.headline} · ${pick(site.location, locale)}`} />
       <div className="flex flex-wrap gap-3">
-        <a
-          href={cv.href}
-          download
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-opacity hover:opacity-90"
-        >
+        <a href={cv.href} download className="button-primary">
           <Download aria-hidden size={18} />
           {t("download")}
         </a>
-        <a
-          href={cv.href}
-          className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 font-medium transition-colors hover:border-ink"
-        >
+        <a href={cv.href} className="button-outline">
           <ExternalLink aria-hidden size={18} />
           {t("open")}
         </a>
-        <Link
-          href="/cv"
-          className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 font-medium transition-colors hover:border-ink"
-        >
+        <Link href="/cv" className="button-outline">
           <FileText aria-hidden size={18} />
           {t("webVersion")}
         </Link>

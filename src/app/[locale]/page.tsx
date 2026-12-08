@@ -104,10 +104,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <p className="basis-full text-muted">{t("euCitizen")}</p>
           </div>
           <div className="mt-8 flex flex-wrap items-start gap-3">
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-opacity hover:opacity-90"
-            >
+            <Link href="/projects" className="button-primary">
               <FolderOpen aria-hidden size={18} />
               {t("viewProjects")}
             </Link>

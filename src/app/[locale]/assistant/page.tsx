@@ -58,10 +58,7 @@ export default async function AssistantPage({ params }: PageProps<"/[locale]/ass
       <PageHeader title={t("title")} lead={t("lead")} />
       {assistantEnabled ? (
         <p className="-mt-2 mb-12">
-          <Link
-            href="/chat"
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-opacity hover:opacity-90"
-          >
+          <Link href="/chat" className="button-primary">
             <MessageCircle aria-hidden size={18} />
             {t("openChat")}
           </Link>

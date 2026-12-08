@@ -16,10 +16,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DemoStatus } from "@/components/projects/demo-status";
-import { Architecture, Decisions, DetailList, Fact } from "@/components/projects/detail-sections";
+import {
+  Architecture,
+  Decisions,
+  DetailList,
+  DetailSection,
+  Fact,
+} from "@/components/projects/detail-sections";
 import { Gallery } from "@/components/projects/gallery";
 import { ProjectMedia, projectYears } from "@/components/projects/project-card";
-import { AnchorHeading } from "@/components/ui/anchor-heading";
 import { ReadingProgress } from "@/components/ui/back-to-top";
 import { GitHubIcon, GitLabIcon } from "@/components/ui/brand-icons";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -106,7 +111,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-opacity hover:opacity-90"
+                className="button-primary"
               >
                 <ExternalLink aria-hidden size={18} />
                 {tCommon("liveDemo")}
@@ -117,7 +122,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 font-medium transition-colors hover:border-ink"
+                className="button-outline"
               >
                 <RepoIcon className="size-4" />
                 {tCommon("sourceCode")}
@@ -128,7 +133,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 href={project.paperUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 font-medium transition-colors hover:border-ink"
+                className="button-outline"
               >
                 <FileText aria-hidden size={18} />
                 {tCommon("thesisRecord")}
@@ -139,7 +144,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 href={project.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 font-medium transition-colors hover:border-ink"
+                className="button-outline"
               >
                 <Globe aria-hidden size={18} />
                 {tCommon("officialWebsite")}
@@ -164,21 +169,13 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[2fr_1fr]">
           <div className="grid max-w-2xl gap-12">
-            <section aria-labelledby="about">
-              <AnchorHeading
-                id="about"
-                label={tCommon("anchor")}
-                className="flex items-center gap-2 text-2xl font-semibold"
-              >
-                <Info aria-hidden className="size-5 shrink-0 text-accent" />
-                {t("about")}
-              </AnchorHeading>
+            <DetailSection id="about" title={t("about")} Icon={Info} anchor={tCommon("anchor")}>
               <div className="mt-4 space-y-4 text-lg">
                 {project.description.map((paragraph) => (
                   <p key={paragraph.en}>{pick(paragraph, locale)}</p>
                 ))}
               </div>
-            </section>
+            </DetailSection>
             <Decisions
               title={t("decisions")}
               items={project.decisions}
@@ -263,15 +260,13 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           </dl>
         </div>
         {project.gallery?.length ? (
-          <section aria-labelledby="gallery" className="mt-16">
-            <AnchorHeading
-              id="gallery"
-              label={tCommon("anchor")}
-              className="flex items-center gap-2 text-2xl font-semibold"
-            >
-              <Images aria-hidden className="size-5 shrink-0 text-accent" />
-              {t("gallery")}
-            </AnchorHeading>
+          <DetailSection
+            id="gallery"
+            title={t("gallery")}
+            Icon={Images}
+            anchor={tCommon("anchor")}
+            className="mt-16"
+          >
             <Gallery
               figures={project.gallery.map((figure) => ({
                 ...figure,
@@ -287,7 +282,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 counter: t.raw("lightbox.counter"),
               }}
             />
-          </section>
+          </DetailSection>
         ) : null}
       </article>
 

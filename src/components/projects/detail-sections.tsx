@@ -6,6 +6,37 @@ import type { Locale } from "@/i18n/routing";
 
 /** Sections shared by the project pages and the work case studies. */
 
+/** A section under a linkable heading with an icon. */
+export function DetailSection({
+  id,
+  title,
+  Icon,
+  anchor,
+  className,
+  children,
+}: {
+  id: string;
+  title: string;
+  Icon: LucideIcon;
+  anchor: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className={className}>
+      <AnchorHeading
+        id={id}
+        label={anchor}
+        className="flex items-center gap-2 text-2xl font-semibold"
+      >
+        <Icon aria-hidden className="size-5 shrink-0 text-accent" />
+        {title}
+      </AnchorHeading>
+      {children}
+    </section>
+  );
+}
+
 export function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
@@ -32,15 +63,7 @@ export function DetailList({
 }) {
   if (!items?.length) return null;
   return (
-    <section aria-labelledby={id}>
-      <AnchorHeading
-        id={id}
-        label={anchor}
-        className="flex items-center gap-2 text-2xl font-semibold"
-      >
-        <Icon aria-hidden className="size-5 shrink-0 text-accent" />
-        {title}
-      </AnchorHeading>
+    <DetailSection id={id} title={title} Icon={Icon} anchor={anchor}>
       <ul className="mt-4 space-y-2.5 text-lg">
         {items.map((item) => (
           <li key={item.en} className="flex gap-3">
@@ -49,7 +72,7 @@ export function DetailList({
           </li>
         ))}
       </ul>
-    </section>
+    </DetailSection>
   );
 }
 
@@ -66,15 +89,7 @@ export function Decisions({
 }) {
   if (!items?.length) return null;
   return (
-    <section aria-labelledby="decisions">
-      <AnchorHeading
-        id="decisions"
-        label={anchor}
-        className="flex items-center gap-2 text-2xl font-semibold"
-      >
-        <Scale aria-hidden className="size-5 shrink-0 text-accent" />
-        {title}
-      </AnchorHeading>
+    <DetailSection id="decisions" title={title} Icon={Scale} anchor={anchor}>
       <ol className="mt-5 grid gap-4">
         {items.map((decision) => (
           <li key={decision.title.en} className="rounded-xl border border-line bg-surface p-5">
@@ -83,7 +98,7 @@ export function Decisions({
           </li>
         ))}
       </ol>
-    </section>
+    </DetailSection>
   );
 }
 
@@ -101,15 +116,7 @@ export function Architecture({
 }) {
   if (!nodes?.length) return null;
   return (
-    <section aria-labelledby="architecture">
-      <AnchorHeading
-        id="architecture"
-        label={anchor}
-        className="flex items-center gap-2 text-2xl font-semibold"
-      >
-        <Network aria-hidden className="size-5 shrink-0 text-accent" />
-        {title}
-      </AnchorHeading>
+    <DetailSection id="architecture" title={title} Icon={Network} anchor={anchor}>
       <ol className="mt-5 grid gap-0">
         {nodes.map((node, index) => (
           <li key={node.name.en} className="grid grid-cols-[auto_1fr] gap-x-4">
@@ -131,6 +138,6 @@ export function Architecture({
           </li>
         ))}
       </ol>
-    </section>
+    </DetailSection>
   );
 }

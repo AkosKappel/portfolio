@@ -12,9 +12,14 @@ import {
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Architecture, Decisions, DetailList, Fact } from "@/components/projects/detail-sections";
+import {
+  Architecture,
+  Decisions,
+  DetailList,
+  DetailSection,
+  Fact,
+} from "@/components/projects/detail-sections";
 import { Gallery } from "@/components/projects/gallery";
-import { AnchorHeading } from "@/components/ui/anchor-heading";
 import { ReadingProgress } from "@/components/ui/back-to-top";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Page } from "@/components/ui/page";
@@ -111,7 +116,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/exp
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 font-medium transition-colors hover:border-ink"
+                className="button-outline"
               >
                 <ExternalLink aria-hidden size={18} />
                 {tCommon("officialWebsite")}
@@ -122,31 +127,25 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/exp
 
         <div className="grid gap-12 lg:grid-cols-[2fr_1fr]">
           <div className="grid max-w-2xl gap-12">
-            <section aria-labelledby="about">
-              <AnchorHeading
-                id="about"
-                label={tCommon("anchor")}
-                className="flex items-center gap-2 text-2xl font-semibold"
-              >
-                <Info aria-hidden className="size-5 shrink-0 text-accent" />
-                {tProjects("about")}
-              </AnchorHeading>
+            <DetailSection
+              id="about"
+              title={tProjects("about")}
+              Icon={Info}
+              anchor={tCommon("anchor")}
+            >
               <div className="mt-4 space-y-4 text-lg">
                 {study.description.map((paragraph) => (
                   <p key={paragraph.en}>{pick(paragraph, locale)}</p>
                 ))}
               </div>
-            </section>
+            </DetailSection>
             {study.modules?.length ? (
-              <section aria-labelledby="modules">
-                <AnchorHeading
-                  id="modules"
-                  label={tCommon("anchor")}
-                  className="flex items-center gap-2 text-2xl font-semibold"
-                >
-                  <Blocks aria-hidden className="size-5 shrink-0 text-accent" />
-                  {t("modules")}
-                </AnchorHeading>
+              <DetailSection
+                id="modules"
+                title={t("modules")}
+                Icon={Blocks}
+                anchor={tCommon("anchor")}
+              >
                 <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {study.modules.map((module) => (
                     <li
@@ -158,7 +157,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/exp
                     </li>
                   ))}
                 </ul>
-              </section>
+              </DetailSection>
             ) : null}
             <DetailList
               id="contributions"
@@ -175,15 +174,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/exp
               anchor={tCommon("anchor")}
             />
             {study.measurements ? (
-              <section aria-labelledby="measured">
-                <AnchorHeading
-                  id="measured"
-                  label={tCommon("anchor")}
-                  className="flex items-center gap-2 text-2xl font-semibold"
-                >
-                  <Gauge aria-hidden className="size-5 shrink-0 text-accent" />
-                  {t("measured")}
-                </AnchorHeading>
+              <DetailSection
+                id="measured"
+                title={t("measured")}
+                Icon={Gauge}
+                anchor={tCommon("anchor")}
+              >
                 <p className="mt-4 text-lg">{pick(study.measurements.lead, locale)}</p>
                 <ul className="mt-5 grid gap-4">
                   {study.measurements.rows.map((row) => (
@@ -204,7 +200,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/exp
                   ))}
                 </ul>
                 <p className="mt-5 text-muted">{pick(study.measurements.note, locale)}</p>
-              </section>
+              </DetailSection>
             ) : null}
             <Decisions
               title={tProjects("decisions")}
@@ -231,15 +227,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/exp
           </dl>
         </div>
         {study.gallery?.length ? (
-          <section aria-labelledby="gallery" className="mt-16">
-            <AnchorHeading
-              id="gallery"
-              label={tCommon("anchor")}
-              className="flex items-center gap-2 text-2xl font-semibold"
-            >
-              <Images aria-hidden className="size-5 shrink-0 text-accent" />
-              {tProjects("gallery")}
-            </AnchorHeading>
+          <DetailSection
+            id="gallery"
+            title={tProjects("gallery")}
+            Icon={Images}
+            anchor={tCommon("anchor")}
+            className="mt-16"
+          >
             <Gallery
               figures={study.gallery.map((figure) => ({
                 ...figure,
@@ -255,7 +249,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/exp
                 counter: tProjects.raw("lightbox.counter"),
               }}
             />
-          </section>
+          </DetailSection>
         ) : null}
       </article>
 

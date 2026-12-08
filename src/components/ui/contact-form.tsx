@@ -110,7 +110,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 justify-self-start rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="button-primary justify-self-start disabled:opacity-60"
           >
             <Send aria-hidden size={18} />
             {isSubmitting ? t("sending") : t("send")}

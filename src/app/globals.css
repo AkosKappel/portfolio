@@ -284,6 +284,15 @@
   }
 }
 
+/* The pill button for a page's secondary actions. */
+@utility button-outline {
+  @apply inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 font-medium transition-colors;
+
+  &:hover {
+    border-color: var(--ink);
+  }
+}
+
 /*
   A technology tag. One class instead of a list of utilities, because tags repeat on every
   card and each one is sent twice (HTML and React payload).
@@ -294,6 +303,15 @@
   &:is(a):hover {
     border-color: var(--accent);
     color: var(--accent);
+  }
+}
+
+/* The pill button for a page's main action. */
+@utility button-primary {
+  @apply inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-opacity;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
   }
 }
 
