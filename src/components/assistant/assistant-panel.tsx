@@ -126,6 +126,9 @@ export default function AssistantPanel({
     if (open) input.current?.focus();
   }, [open]);
 
+  // Leaving the page mid-answer stops the stream instead of letting it run on unseen.
+  useEffect(() => () => request.current?.abort(), []);
+
   // Keeps the newest text in view while an answer streams in, unless the visitor scrolled up. It
   // runs again when the answer ends, to bring the sources and follow-up questions into view.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every new piece of the answer
