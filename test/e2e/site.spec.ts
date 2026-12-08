@@ -355,6 +355,13 @@ test("gallery opens a lightbox with keyboard, swipe and zoom", async ({ page }) 
 
   await lightbox.getByRole("button", { name: "Zoom in" }).click();
   await expect(lightbox.getByRole("button", { name: "Zoom out" })).toBeVisible();
+  // Esc zooms out first, a click on the picture zooms in and a second click anywhere zooms out.
+  await page.keyboard.press("Escape");
+  await expect(lightbox.getByRole("button", { name: "Zoom in" })).toBeVisible();
+  await image.click();
+  await expect(lightbox.getByRole("button", { name: "Zoom out" })).toBeVisible();
+  await page.mouse.click(box.x + 10, box.y + 10);
+  await expect(lightbox.getByRole("button", { name: "Zoom in" })).toBeVisible();
 
   await page.keyboard.press("Escape");
   await expect(lightbox).toBeHidden();
