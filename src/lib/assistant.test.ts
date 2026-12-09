@@ -150,6 +150,15 @@ describe("parseInline", () => {
     ]);
   });
 
+  it("leaves link-shaped text that is not a valid URL as plain text", () => {
+    expect(parseInline("See https://a[b and [x](https://a[b)")).toEqual([
+      { type: "text", text: "See " },
+      { type: "text", text: "https://a[b" },
+      { type: "text", text: " and " },
+      { type: "text", text: "[x](https://a[b)" },
+    ]);
+  });
+
   it("leaves links that are not HTTPS as plain text", () => {
     expect(parseInline("[click](javascript:alert(1)) or http://x.example")).toEqual([
       { type: "text", text: "[click](javascript:alert(1)) or http://x.example" },

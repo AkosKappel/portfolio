@@ -152,10 +152,13 @@ export function parseInline(text: string): Inline[] {
   let last = 0;
   for (const match of text.matchAll(INLINE)) {
     if (match.index > last) parts.push({ type: "text", text: text.slice(last, match.index) });
-    const [, bold, label, href, url] = match;
+    const [whole, bold, label, href, url] = match;
+    // A model can write something link-shaped that is not a URL (`https://a[b`); it stays text.
     if (bold) parts.push({ type: "bold", text: bold });
-    else if (label && href) parts.push({ type: "link", text: label, href });
-    else if (url) parts.push({ type: "link", text: url.replace(/^https:\/\//, ""), href: url });
+    else if (label && href && URL.canParse(href)) parts.push({ type: "link", text: label, href });
+    else if (url && URL.canParse(url)) {
+      parts.push({ type: "link", text: url.replace(/^https:\/\//, ""), href: url });
+    } else parts.push({ type: "text", text: whole });
     last = match.index + match[0].length;
   }
   if (last < text.length) parts.push({ type: "text", text: text.slice(last) });
