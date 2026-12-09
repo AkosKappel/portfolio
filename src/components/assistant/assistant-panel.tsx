@@ -37,6 +37,7 @@ import {
   type Source,
   saveChat,
   splitFollowUps,
+  splitSignature,
   type Turn,
   trimHistory,
 } from "@/lib/assistant";
@@ -146,11 +147,14 @@ export default function AssistantPanel({
     setError(null);
     setBusy(true);
     setMessages([...history, { role: "assistant", content: "" }]);
-    let answer = "";
+    let received = "";
     let model: string | undefined;
     let sources: Source[] = [];
-    const showAnswer = (text: string) =>
-      setMessages([...history, { role: "assistant", content: text, model, sources }]);
+    const showAnswer = () => {
+      const { text, signature } = splitSignature(received);
+      setMessages([...history, { role: "assistant", content: text, model, sources, signature }]);
+    };
+    const answer = () => splitSignature(received).text;
     // A job description is compared on its own; a chat question brings the conversation along.
     const last = history[history.length - 1];
     const conversation =
@@ -184,20 +188,20 @@ export default function AssistantPanel({
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
-        answer += value;
-        showAnswer(answer);
+        received += value;
+        showAnswer();
       }
-      setAnnouncement(splitFollowUps(answer).text);
+      setAnnouncement(splitFollowUps(answer()).text);
     } catch {
       if (controller.signal.aborted) {
         // Stopped by the visitor: keep what arrived, or drop the empty answer.
-        if (answer) showAnswer(answer);
+        if (answer()) showAnswer();
         else setMessages(history);
         return;
       }
       // A stream that breaks after text arrived keeps the partial answer, marked as cut off.
-      const failure = answer ? "cutOff" : "failed";
-      if (!answer) setMessages(history);
+      const failure = answer() ? "cutOff" : "failed";
+      if (!answer()) setMessages(history);
       setError(failure);
       setAnnouncement(t(`errors.${failure}`));
     } finally {

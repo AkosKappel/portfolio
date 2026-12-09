@@ -9,7 +9,8 @@ export const assistantConfig = {
 
 export const assistantEnabled = Boolean(assistantConfig.url && assistantConfig.turnstileSiteKey);
 
-export type ChatMessage = { role: "user" | "assistant"; content: string };
+/** Answers carry the signature the Worker sent with them, so it accepts them back as its own. */
+export type ChatMessage = { role: "user" | "assistant"; content: string; signature?: string };
 
 /** A page of this site an answer was written from. */
 export type Source = { path: string; title: string };
@@ -44,15 +45,20 @@ export function trimHistory(turns: Turn[]): ChatMessage[] {
   // Follow-up suggestions are for the visitor, so the model gets its answers without them.
   // A pasted job description would use up the limits on its own; the comparison that follows
   // it says what matters.
-  const messages = turns.map(({ role, content, mode }) => ({
-    role,
-    content:
-      role === "assistant"
-        ? splitFollowUps(content).text
-        : mode === "recruiter"
+  const messages = turns.map(({ role, content, mode, signature }): ChatMessage => {
+    if (role === "assistant") {
+      // The Worker leaves answers without a signature (cut off, or older) out of the context.
+      const text = splitFollowUps(content).text;
+      return signature ? { role, content: text, signature } : { role, content: text };
+    }
+    return {
+      role,
+      content:
+        mode === "recruiter"
           ? "(I pasted a job description to compare with his portfolio.)"
           : content,
-  }));
+    };
+  });
   for (const message of messages.reverse()) {
     if (kept.length === MAX_MESSAGES || total + message.content.length > MAX_TOTAL_CHARS) break;
     kept.unshift(message);
@@ -60,6 +66,18 @@ export function trimHistory(turns: Turn[]): ChatMessage[] {
   }
   while (kept.length > 0 && kept[0].role !== "user") kept.shift();
   return kept;
+}
+
+/**
+ * A complete answer ends with this separator and the Worker's signature of the answer. Splitting
+ * at it while the answer streams keeps a half-arrived signature out of view.
+ */
+const SIGNATURE_SEPARATOR = "\u001e";
+
+export function splitSignature(raw: string): { text: string; signature?: string } {
+  const at = raw.indexOf(SIGNATURE_SEPARATOR);
+  if (at === -1) return { text: raw };
+  return { text: raw.slice(0, at), signature: raw.slice(at + 1) || undefined };
 }
 
 export type AssistantError = "rateLimited" | "busy" | "botCheck" | "cutOff" | "failed";

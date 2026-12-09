@@ -12,6 +12,7 @@ import {
   saveChat,
   sitePath,
   splitFollowUps,
+  splitSignature,
   trimHistory,
 } from "./assistant";
 
@@ -55,6 +56,29 @@ describe("trimHistory", () => {
     expect(
       trimHistory([user("Hi"), assistant("Hello.\n\n>> Skills? | Projects?"), user("Skills?")]),
     ).toEqual([user("Hi"), assistant("Hello."), user("Skills?")]);
+  });
+
+  it("sends each answer's signature back with it", () => {
+    const signed = { ...assistant("Hello.\n>> Skills?"), signature: "sig" };
+    expect(trimHistory([user("Hi"), signed, user("Skills?")])).toEqual([
+      user("Hi"),
+      { role: "assistant", content: "Hello.", signature: "sig" },
+      user("Skills?"),
+    ]);
+  });
+});
+
+describe("splitSignature", () => {
+  it("separates the answer from the signature that ends it", () => {
+    expect(splitSignature("At IGT.\n>> Since when?\u001eabc_-1")).toEqual({
+      text: "At IGT.\n>> Since when?",
+      signature: "abc_-1",
+    });
+  });
+
+  it("hides the separator while the signature is still arriving", () => {
+    expect(splitSignature("At IGT.\u001e")).toEqual({ text: "At IGT.", signature: undefined });
+    expect(splitSignature("At I")).toEqual({ text: "At I" });
   });
 });
 
