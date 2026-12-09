@@ -458,11 +458,11 @@ export const principles: { id: string; title: Text; summary: Text; text: Text }[
 /** Ways of working, shown next to the technologies, without logos. */
 export const practices: Text[] = [
   {
-    en: "AI-assisted development",
-    sk: "Vývoj s pomocou AI",
-    de: "KI-gestützte Entwicklung",
-    cs: "Vývoj s pomocí AI",
-    hu: "AI-támogatott fejlesztés",
+    en: "Agentic development with AI coding agents",
+    sk: "Agentický vývoj s AI agentmi",
+    de: "Agentische Entwicklung mit KI-Coding-Agenten",
+    cs: "Agentní vývoj s AI agenty",
+    hu: "Ágensalapú fejlesztés AI kódoló ágensekkel",
   },
   {
     en: "System design and architecture",
@@ -484,6 +484,13 @@ export const practices: Text[] = [
     de: "Typsichere Entwicklung",
     cs: "Typově bezpečný vývoj",
     hu: "Típusbiztos fejlesztés",
+  },
+  {
+    en: "Debugging and troubleshooting",
+    sk: "Debugovanie a riešenie problémov",
+    de: "Debugging und Fehleranalyse",
+    cs: "Debugování a řešení problémů",
+    hu: "Hibakeresés és hibaelhárítás",
   },
   {
     en: "Unit, integration and end-to-end testing",
