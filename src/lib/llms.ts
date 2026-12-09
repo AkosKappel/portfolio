@@ -109,6 +109,7 @@ export function buildLlmsFullTxt() {
 
 - Contact form (the way to reach me): ${url("/contact")}
 - GitHub: ${site.links.github}
+- GitLab: ${site.links.gitlab}
 - LinkedIn: ${site.links.linkedin}
 - Availability: ${t(site.availability)}
 - Work permit: ${en.home.euCitizen}
