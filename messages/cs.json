@@ -95,7 +95,7 @@
     "relocation": "Relokaci",
     "euCitizen": "Občan EU, v EU nepotřebuji pracovní povolení",
     "stackTitle": "S čím pracuji",
-    "stackLead": "Většina mých projektů je v TypeScriptu od začátku do konce: React a knihovny TanStack v prohlížeči se styly v Tailwind CSS, Node.js na serveru a PostgreSQL pro data. Typy sahají od databáze až po rozhraní, takže mnoho chyb se ukáže dřív, než se aplikace vůbec spustí.",
+    "stackLead": "Většina mých projektů je v TypeScriptu od začátku do konce: React a knihovny TanStack v prohlížeči se styly v Tailwind CSS, Node.js na serveru a PostgreSQL pro data. Typy sahají od databáze až po rozhraní, takže mnoho chyb se ukáže dřív, než se aplikace vůbec spustí. Na datové pipeline, strojové učení a práci s AI sahám po Pythonu.",
     "stackMore": "V práci vyvíjím také v Elixiru s Phoenixem a v Kotlinu a nový stack si osvojím, když ho projekt potřebuje. Další jazyky a nástroje, se kterými jsem pracoval:",
     "allSkills": "Všechny dovednosti",
     "viewProjects": "Zobrazit projekty",

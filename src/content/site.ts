@@ -9,7 +9,7 @@ export const site = {
   phone: "+421 918 727 886",
   headline: "Full-Stack Software Engineer",
   /** The main stack, shown under the headline. */
-  stack: ["TypeScript", "React", "TanStack", "Tailwind CSS", "Node.js", "PostgreSQL"],
+  stack: ["TypeScript", "React", "TanStack", "Tailwind CSS", "Node.js", "Python", "PostgreSQL"],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://akoskappel.dev",
   get email() {
     return mailbox.address;

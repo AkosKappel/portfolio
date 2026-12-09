@@ -8,6 +8,8 @@ const imageIcons: Record<string, string> = {
   Matplotlib: "/icons/matplotlib.svg",
   Playwright: "/icons/playwright.svg",
   PowerSync: "/icons/powersync.svg",
+  // The Simple Icons glyph in the official blue and yellow: one colour loses the second snake.
+  Python: "/icons/python.svg",
   "React Aria": "/icons/react-aria.svg",
 };
 
