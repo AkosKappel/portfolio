@@ -3,17 +3,55 @@ import { caseStudies } from "../content/case-studies";
 import { jobs } from "../content/experience";
 import { projects } from "../content/projects";
 import { site } from "../content/site";
-import { buildLlmsFullTxt, buildLlmsTxt } from "./llms";
+import {
+  buildCaseStudyMarkdown,
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildProjectMarkdown,
+} from "./llms";
 
 describe("llms.txt", () => {
-  it("links every project", () => {
+  it("links the Markdown version of every project", () => {
     const index = buildLlmsTxt();
-    for (const project of projects) expect(index).toContain(`/projects/${project.slug})`);
+    for (const project of projects) expect(index).toContain(`/projects/${project.slug}.md)`);
   });
 
-  it("links every work case study", () => {
+  it("links the Markdown version of every work case study", () => {
     const index = buildLlmsTxt();
-    for (const study of caseStudies) expect(index).toContain(`/experience/${study.id})`);
+    for (const study of caseStudies) expect(index).toContain(`/experience/${study.id}.md)`);
+  });
+});
+
+describe("Markdown pages", () => {
+  const pages = [
+    ...projects.map((project) => buildProjectMarkdown(project)),
+    ...caseStudies.map((study) => buildCaseStudyMarkdown(study.id) ?? ""),
+  ];
+
+  it("carry the case study parts that llms-full.txt leaves out", () => {
+    for (const project of projects) {
+      const markdown = buildProjectMarkdown(project);
+      expect(markdown).toContain(`# ${project.title}\n`);
+      for (const decision of project.decisions ?? []) expect(markdown).toContain(decision.text.en);
+      for (const lesson of project.lessons ?? []) expect(markdown).toContain(lesson.en);
+    }
+    for (const study of caseStudies) {
+      const markdown = buildCaseStudyMarkdown(study.id);
+      for (const decision of study.decisions) expect(markdown).toContain(decision.text.en);
+      for (const contribution of study.contributions) expect(markdown).toContain(contribution.en);
+    }
+  });
+
+  it("have no empty values or contact details", () => {
+    for (const markdown of pages) {
+      expect(markdown).not.toMatch(/undefined|\[object Object\]|^- (false|0)$/m);
+      expect(markdown).not.toContain(site.email);
+      expect(markdown).not.toContain(site.phone);
+    }
+  });
+
+  it("returns nothing for an unknown case study", () => {
+    expect(buildCaseStudyMarkdown("missing")).toBeUndefined();
   });
 });
 

@@ -1,5 +1,5 @@
 import en from "../../messages/en.json";
-import { caseStudies, hasCaseStudy } from "../content/case-studies";
+import { caseStudies, getCaseStudy, hasCaseStudy } from "../content/case-studies";
 import { degrees, secondarySchool, university } from "../content/education";
 import { jobs } from "../content/experience";
 import { navigation, secondaryNavigation } from "../content/navigation";
@@ -13,6 +13,9 @@ import { formatMonth, yearRange } from "./format";
 const t = (text: Text) => text.en;
 const url = (path: string) => new URL(path, site.url).toString();
 const projectUrl = (project: Project) => url(`/projects/${project.slug}`);
+
+/** The Markdown version of a page sits at its URL plus ".md", as llmstxt.org suggests. */
+export const markdownPath = (path: string) => `${path}.md`;
 
 function header() {
   return `# ${site.name}
@@ -38,14 +41,79 @@ ${jobs
   .flatMap((item) => {
     const study = caseStudies.find((entry) => entry.id === item.id);
     return study
-      ? [`- [${t(item.name)}](${url(`/experience/${item.id}`)}): ${t(study.summary)}`]
+      ? [`- [${t(item.name)}](${url(markdownPath(`/experience/${item.id}`))}): ${t(study.summary)}`]
       : [];
   })
   .join("\n")}
 
 ## Projects
 
-${projects.map((project) => `- [${project.title}](${projectUrl(project)}): ${t(project.summary)}`).join("\n")}
+${projects.map((project) => `- [${project.title}](${url(markdownPath(`/projects/${project.slug}`))}): ${t(project.summary)}`).join("\n")}
+`;
+}
+
+const section = (heading: string, body: string | undefined) =>
+  body ? `\n\n## ${heading}\n\n${body}` : "";
+const list = (items: Text[] | undefined) =>
+  items?.length ? items.map((item) => `- ${t(item)}`).join("\n") : undefined;
+const paragraphs = (items: Text[]) => items.map(t).join("\n\n");
+const chain = (steps: { name: Text; detail: Text }[] | undefined) =>
+  steps?.length
+    ? steps.map((step) => `- ${t(step.name)}: ${t(step.detail)}`).join("\n")
+    : undefined;
+const decisions = (items: { title: Text; text: Text }[] | undefined) =>
+  items?.length ? items.map((d) => `### ${t(d.title)}\n\n${t(d.text)}`).join("\n\n") : undefined;
+
+/** A project page in full, for language models that need more than its line in llms-full.txt. */
+export function buildProjectMarkdown(project: Project) {
+  const facts = [
+    `Page: ${projectUrl(project)}`,
+    `When: ${yearRange(project.year, project.until)}, ${project.kind} project`,
+    project.role && `Role: ${t(project.role)}`,
+    `Stack: ${project.stack.join(", ")}`,
+    project.versions?.length && `Versions: ${project.versions.join(", ")}`,
+    project.liveUrl && `Live: ${project.liveUrl}`,
+    project.repoUrl && `Code: ${project.repoUrl}`,
+    project.paperUrl && `Paper: ${project.paperUrl}`,
+    project.websiteUrl && `Website: ${project.websiteUrl}`,
+  ].filter(Boolean);
+
+  return `# ${project.title}
+
+> ${t(project.summary)}
+
+${facts.map((fact) => `- ${fact}`).join("\n")}${section("About", paragraphs(project.description))}${section("Highlights", list(project.highlights))}${section("Features", list(project.features))}${section("Technical details", list(project.technical))}${section("Architecture", chain(project.architecture))}${section("Decisions", decisions(project.decisions))}${section("Lessons", list(project.lessons))}${section("Changelog", list(project.changelog))}
+`;
+}
+
+/** A work case study in full: the job, my part in it, the decisions and what I learned. */
+export function buildCaseStudyMarkdown(id: string) {
+  const entry = getCaseStudy(id);
+  if (!entry) return undefined;
+  const { study, job, item } = entry;
+  const dates = `${formatMonth(job.start, "en")} – ${job.end ? formatMonth(job.end, "en") : "present"}`;
+  const facts = [
+    `Page: ${url(`/experience/${id}`)}`,
+    `Job: ${job.role}, ${job.company}, ${dates}`,
+    `Role: ${t(item.role)}`,
+    item.team && `Team size: ${item.team}`,
+    `Stack: ${item.stack.join(", ")}`,
+    ...study.facts.map(t),
+  ].filter(Boolean);
+  const modules = study.modules?.length
+    ? study.modules.map((m) => `- ${t(m.name)}: ${en.experience.parts[m.part]}`).join("\n")
+    : undefined;
+  const measurements = study.measurements
+    ? `${t(study.measurements.lead)}\n\n${study.measurements.rows
+        .map((row) => `- ${t(row.label)}: ${row.ms} ms, ${row.queries} queries`)
+        .join("\n")}\n\n${t(study.measurements.note)}`
+    : undefined;
+
+  return `# ${t(item.name)}
+
+> ${t(study.summary)}
+
+${facts.map((fact) => `- ${fact}`).join("\n")}${section("Context", t(item.context))}${section("About", paragraphs(study.description))}${section("What I did", list(study.contributions))}${section("Modules and my part", modules)}${section("Architecture", chain(study.architecture))}${section("Where the time went", measurements)}${section("Decisions", decisions(study.decisions))}${section("Lessons", list(study.lessons))}
 `;
 }
 
