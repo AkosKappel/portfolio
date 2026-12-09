@@ -7,7 +7,9 @@ import {
   Languages,
   Mail,
   MapPin,
+  MessageCircle,
   Plane,
+  Sparkles,
 } from "lucide-react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -29,6 +31,7 @@ import { skillGroups } from "@/content/skills";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { assistantEnabled } from "@/lib/assistant";
 import { formatMonth } from "@/lib/format";
 import { person } from "@/lib/structured-data";
 
@@ -175,6 +178,34 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
         </div>
       </section>
+
+      {assistantEnabled ? (
+        <section
+          aria-labelledby="ask-ai"
+          className="mb-14 flex flex-col gap-6 rounded-2xl border border-line bg-surface p-6 sm:p-8 md:flex-row md:items-center md:justify-between"
+        >
+          <div>
+            <h2 id="ask-ai" className="flex items-center gap-3 text-2xl font-semibold sm:text-3xl">
+              <Sparkles aria-hidden size={26} className="shrink-0 text-accent" />
+              {t("chatTitle")}
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted">{t("chatLead")}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <Link href="/chat" className="button-primary">
+              <MessageCircle aria-hidden size={18} />
+              {t("openChat")}
+            </Link>
+            <Link
+              href="/assistant"
+              className="inline-flex items-center gap-1.5 text-muted hover:text-ink"
+            >
+              {t("chatHowItWorks")}
+              <ArrowRight aria-hidden size={16} />
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="selected-work" className="border-t border-line pt-14">
         <div className="flex items-end justify-between gap-6">

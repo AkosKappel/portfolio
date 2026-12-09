@@ -111,7 +111,11 @@
     "fullExperience": "Všetky skúsenosti",
     "letsTalk": "Ozvite sa",
     "otherWays": "Ďalšie kontakty",
-    "earlier": "Predtým"
+    "earlier": "Predtým",
+    "chatTitle": "Opýtajte sa AI na mňa",
+    "chatLead": "Nemáte veľa času? Opýtajte sa AI asistenta na moju prácu, projekty a zručnosti alebo vložte pracovnú ponuku a pozrite si, ako jej zodpovedajú moje skúsenosti. Odpovedá z tohto webu a odkazuje na stránky, z ktorých čerpal.",
+    "openChat": "Otvoriť chat",
+    "chatHowItWorks": "Ako to funguje"
   },
   "projects": {
     "title": "Projekty",

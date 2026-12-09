@@ -111,7 +111,11 @@
     "fullExperience": "Teljes szakmai tapasztalat",
     "letsTalk": "Beszéljünk",
     "otherWays": "További elérhetőségek",
-    "earlier": "Korábban"
+    "earlier": "Korábban",
+    "chatTitle": "Kérdezze az AI-t rólam",
+    "chatLead": "Kevés az ideje? Kérdezze az AI asszisztenst a munkámról, projektjeimről és készségeimről, vagy illesszen be egy álláshirdetést, és nézze meg, mennyire illik hozzá a tapasztalatom. Ennek az oldalnak a tartalmából válaszol, és linkeli a felhasznált oldalakat.",
+    "openChat": "Chat megnyitása",
+    "chatHowItWorks": "Hogyan működik"
   },
   "projects": {
     "title": "Projektek",

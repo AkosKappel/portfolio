@@ -111,7 +111,11 @@
     "fullExperience": "Gesamte Berufserfahrung",
     "letsTalk": "Schreiben Sie mir",
     "otherWays": "Weitere Kontaktmöglichkeiten",
-    "earlier": "Davor"
+    "earlier": "Davor",
+    "chatTitle": "Fragen Sie die KI nach mir",
+    "chatLead": "Wenig Zeit? Fragen Sie den KI-Assistenten nach meiner Arbeit, meinen Projekten und Skills, oder fügen Sie eine Stellenanzeige ein und sehen Sie, wie gut meine Erfahrung passt. Er antwortet auf Grundlage dieser Website und verlinkt die genutzten Seiten.",
+    "openChat": "Chat öffnen",
+    "chatHowItWorks": "So funktioniert es"
   },
   "projects": {
     "title": "Projekte",
