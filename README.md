@@ -103,6 +103,13 @@ pnpm build && pnpm test:e2e
 
 GitHub Actions runs the checks above (lint, types, unit, end-to-end with axe, Lighthouse) on every push and pull request. Vercel builds and deploys `main` to production, and every other branch and pull request to its own preview URL (linked from the pull request, behind Vercel login and marked `noindex`).
 
+Changes reach the live site in two steps:
+
+1. Push to the long-lived `preview` branch. Vercel deploys it to https://preview.akoskappel.dev, with the same environment variables as production (`RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_ASSISTANT_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` are set for Preview too), and CI runs on the push.
+2. Once it looks right there, fast-forward `main` to it (`git push origin preview:main`), which deploys https://akoskappel.dev.
+
+Like every preview, `preview.akoskappel.dev` is behind Vercel login (Standard Deployment Protection), so search engines cannot reach it. The chat works there because the `portfolio-assistant` Worker lists the preview origin in `ALLOWED_ORIGINS`; the contact form sends real e-mail.
+
 ## How I use AI coding tools
 
 I build this site with AI coding agents (Claude Code) as a tool. I plan the work, the agent drafts it, and I review every change before it is committed. What keeps that reliable is the setup around the agent, not the model:
