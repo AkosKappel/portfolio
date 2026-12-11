@@ -26,11 +26,11 @@ export const oasis: Project = {
       hu: "A könyvjelzőtárban a könyvjelzők egymásba ágyazott mappákban vannak, színes címkékkel, kedvencekkel és egyszerű szöveges jegyzetekkel. A keresés elnézi az elgépeléseket, érti az olyan szűrőket, mint a tag:, folder: és domain:, és egy keresés saját okos gyűjteményként menthető. A külön terek elválasztják a munkához, tanuláshoz és személyes célra gyűjtött linkeket.",
     },
     {
-      en: "Privacy shaped the design. There is no account, backend or analytics: everything sits in IndexedDB in the browser profile. Optional extras such as weather or reading a page's description ask for permission first, and opening counts stay off until you switch them on.",
-      sk: "Dizajn formovalo súkromie. Nie je tu účet, backend ani analytika: všetko je v IndexedDB v profile prehliadača. Voliteľné doplnky, ako počasie alebo načítanie popisu stránky, si najprv vypýtajú povolenie a počítanie otvorení je vypnuté, kým ho nezapnete.",
-      de: "Der Datenschutz hat das Design geprägt. Es gibt kein Konto, kein Backend und keine Analytik: Alles liegt in IndexedDB im Browserprofil. Optionale Extras wie das Wetter oder das Auslesen einer Seitenbeschreibung fragen zuerst um Erlaubnis, und das Zählen von Aufrufen bleibt aus, bis Sie es einschalten.",
-      cs: "Design formovalo soukromí. Není tu účet, backend ani analytika: vše je v IndexedDB v profilu prohlížeče. Volitelné doplňky, jako počasí nebo načtení popisu stránky, si nejprve vyžádají povolení a počítání otevření je vypnuté, dokud ho nezapnete.",
-      hu: "A tervezést az adatvédelem határozta meg. Nincs fiók, backend vagy analitika: minden az IndexedDB-ben van a böngészőprofilban. Az opcionális extrák, például az időjárás vagy egy oldal leírásának beolvasása, előbb engedélyt kérnek, a megnyitások számlálása pedig ki van kapcsolva, amíg Ön be nem kapcsolja.",
+      en: "Privacy shaped the design. There is no account, backend or analytics: everything sits in IndexedDB in the browser profile. Optional extras such as weather or reading a page's description ask for permission first, and opening counts stay off until you switch them on. The optional AI features use the model built into Chrome, so page text never leaves the device.",
+      sk: "Dizajn formovalo súkromie. Nie je tu účet, backend ani analytika: všetko je v IndexedDB v profile prehliadača. Voliteľné doplnky, ako počasie alebo načítanie popisu stránky, si najprv vypýtajú povolenie a počítanie otvorení je vypnuté, kým ho nezapnete. Voliteľné funkcie AI používajú model zabudovaný v Chrome, takže text stránok nikdy neopustí zariadenie.",
+      de: "Der Datenschutz hat das Design geprägt. Es gibt kein Konto, kein Backend und keine Analytik: Alles liegt in IndexedDB im Browserprofil. Optionale Extras wie das Wetter oder das Auslesen einer Seitenbeschreibung fragen zuerst um Erlaubnis, und das Zählen von Aufrufen bleibt aus, bis Sie es einschalten. Die optionalen KI-Funktionen nutzen das in Chrome eingebaute Modell, sodass Seitentexte das Gerät nie verlassen.",
+      cs: "Design formovalo soukromí. Není tu účet, backend ani analytika: vše je v IndexedDB v profilu prohlížeče. Volitelné doplňky, jako počasí nebo načtení popisu stránky, si nejprve vyžádají povolení a počítání otevření je vypnuté, dokud ho nezapnete. Volitelné funkce AI používají model vestavěný v Chrome, takže text stránek nikdy neopustí zařízení.",
+      hu: "A tervezést az adatvédelem határozta meg. Nincs fiók, backend vagy analitika: minden az IndexedDB-ben van a böngészőprofilban. Az opcionális extrák, például az időjárás vagy egy oldal leírásának beolvasása, előbb engedélyt kérnek, a megnyitások számlálása pedig ki van kapcsolva, amíg Ön be nem kapcsolja. Az opcionális MI-funkciók a Chrome-ba épített modellt használják, így az oldalak szövege sosem hagyja el az eszközt.",
     },
   ],
   features: [
@@ -68,6 +68,13 @@ export const oasis: Project = {
       de: "Getrennte Bereiche mit eigenem Layout, Tag-Vorschläge aus Ihren anderen Lesezeichen derselben Website und eine Duplikatprüfung",
       cs: "Samostatné prostory s vlastním rozložením, návrhy štítků z vašich dalších záložek na stejném webu a kontrola duplicit",
       hu: "Külön terek saját elrendezéssel, címkejavaslatok az ugyanarról az oldalról mentett többi könyvjelzője alapján, és a duplikátumok áttekintése",
+    },
+    {
+      en: "Optional on-device AI in Chrome: short summaries of saved pages, tag and folder suggestions, and searches described in your own words",
+      sk: "Voliteľná AI priamo v zariadení v Chrome: krátke zhrnutia uložených stránok, návrhy štítkov a priečinkov a vyhľadávanie opísané vlastnými slovami",
+      de: "Optionale KI direkt auf dem Gerät in Chrome: kurze Zusammenfassungen gespeicherter Seiten, Vorschläge für Tags und Ordner und Suchen, die Sie in eigenen Worten beschreiben",
+      cs: "Volitelná AI přímo v zařízení v Chrome: krátká shrnutí uložených stránek, návrhy štítků a složek a vyhledávání popsané vlastními slovy",
+      hu: "Opcionális, az eszközön futó MI a Chrome-ban: rövid összefoglalók a mentett oldalakról, címke- és mappajavaslatok, és saját szavaival leírt keresések",
     },
     {
       en: "Optional widgets: daily focus, focus timer, world clocks, countdowns, notes, task lists and weather",
@@ -112,6 +119,13 @@ export const oasis: Project = {
       de: "Keine Berechtigungen, solange keine Funktion eine braucht, jede mit ihrem Grund dokumentiert; Lesezeichen-URLs werden geprüft und eingebettete Zugangsdaten abgelehnt",
       cs: "Žádná oprávnění, dokud je funkce nepotřebuje, každé zapsané s důvodem; adresy záložek se ověřují a vložené přihlašovací údaje se odmítnou",
       hu: "Nincs engedély, amíg egy funkciónak nincs rá szüksége, mindegyik az indoklásával rögzítve; a könyvjelzők URL-jei ellenőrzöttek, a beágyazott belépési adatokat elutasítja",
+    },
+    {
+      en: "Chrome's built-in Gemini Nano through the Summarizer and Prompt APIs; a JSON schema limits answers to the user's own tags and folders, and a fixed set of sample pages compares prompt changes",
+      sk: "Gemini Nano zabudovaný v Chrome cez Summarizer a Prompt API; schéma JSON obmedzí odpovede na vlastné štítky a priečinky používateľa a pevná sada vzorových stránok porovná zmeny promptu",
+      de: "Das in Chrome eingebaute Gemini Nano über die Summarizer- und Prompt-API; ein JSON-Schema beschränkt die Antworten auf die eigenen Tags und Ordner, und ein fester Satz von Beispielseiten vergleicht Änderungen am Prompt",
+      cs: "Gemini Nano vestavěný v Chrome přes Summarizer a Prompt API; schéma JSON omezí odpovědi na vlastní štítky a složky uživatele a pevná sada vzorových stránek porovná změny promptu",
+      hu: "A Chrome-ba épített Gemini Nano a Summarizer és a Prompt API-n keresztül; egy JSON-séma a felhasználó saját címkéire és mappáira korlátozza a válaszokat, egy rögzített mintaoldal-készlet pedig összeveti a prompt változtatásait",
     },
     {
       en: "Vitest tests for the repositories, filters and migrations, and Playwright tests against the built extension with axe accessibility scans",
