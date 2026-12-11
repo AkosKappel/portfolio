@@ -101,6 +101,7 @@ test("area filter and table view sort projects", async ({ page }) => {
     "Glaucoma Segmentation",
     "BudgetMaster",
     "Portfolio Assistant",
+    "Portfolio MCP",
   ]);
   await expect(page).toHaveURL(/area=ai/);
 });
