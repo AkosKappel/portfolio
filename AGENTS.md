@@ -37,6 +37,7 @@ To see the chat locally, start the dev server with `NEXT_PUBLIC_ASSISTANT_URL=ht
 ## Git
 
 - Small, focused commits with imperative messages.
+- Work on the long-lived `preview` branch, never on `main`: a push to `main` deploys https://akoskappel.dev without waiting for CI. Pushing `preview` deploys https://preview.akoskappel.dev (see the README). Promote with `git push origin preview:main` only after the owner has approved that release on the preview.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
