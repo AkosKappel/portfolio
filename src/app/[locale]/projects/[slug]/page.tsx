@@ -160,12 +160,15 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           </div>
         </header>
 
-        <ProjectMedia
-          project={project}
-          sizes="(min-width: 1152px) 1088px, 100vw"
-          loading="preload"
-          natural
-        />
+        {/* Cards keep their placeholder; a page without a screenshot goes straight to the text. */}
+        {project.image ? (
+          <ProjectMedia
+            project={project}
+            sizes="(min-width: 1152px) 1088px, 100vw"
+            loading="preload"
+            natural
+          />
+        ) : null}
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[2fr_1fr]">
           <div className="grid max-w-2xl gap-12">
