@@ -174,11 +174,11 @@ export const jobs: Job[] = [
       {
         id: "loyalty",
         name: {
-          en: "Loyalty platform",
-          sk: "Vernostná platforma",
-          de: "Treueplattform",
-          cs: "Věrnostní platforma",
-          hu: "Hűségprogram-platform",
+          en: "Loyalty platform (Diiilz)",
+          sk: "Vernostná platforma (Diiilz)",
+          de: "Treueplattform (Diiilz)",
+          cs: "Věrnostní platforma (Diiilz)",
+          hu: "Hűségprogram-platform (Diiilz)",
         },
         context: {
           en: "White-label loyalty platform with a member app and a portal for partners",
