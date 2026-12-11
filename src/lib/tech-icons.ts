@@ -26,6 +26,7 @@ const aliases: Record<string, string> = {
   "TanStack Start": "TanStack",
   "TanStack Form": "TanStack",
   "OpenAI API": "OpenAI",
+  "Pydantic AI": "Pydantic",
   "Claude API": "Claude Code",
   Codex: "OpenAI",
   Canvas: "HTML",

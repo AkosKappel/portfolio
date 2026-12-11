@@ -154,6 +154,23 @@ export default async function AssistantPage({ params }: PageProps<"/[locale]/ass
           )}
         </section>
 
+        <section aria-labelledby="mcp">
+          <h2 id="mcp" className="text-2xl font-semibold">
+            {t("mcpTitle")}
+          </h2>
+          <p className="mt-4">{t("mcpText")}</p>
+          <p className="mt-3">
+            <code className="rounded border border-line px-1.5 font-mono text-sm">
+              https://mcp.akoskappel.dev/mcp
+            </code>
+          </p>
+          <p className="mt-3">
+            <Link href="/projects/portfolio-mcp" className="link">
+              {t("mcpLink")}
+            </Link>
+          </p>
+        </section>
+
         <section aria-labelledby="privacy">
           <h2 id="privacy" className="text-2xl font-semibold">
             {t("privacyTitle")}

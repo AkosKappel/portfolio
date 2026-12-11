@@ -13,6 +13,7 @@ import { oriel } from "./oriel";
 import { petguide } from "./petguide";
 import { pokedex } from "./pokedex";
 import { portfolioAssistant } from "./portfolio-assistant";
+import { portfolioMcp } from "./portfolio-mcp";
 import { sketchbook } from "./sketchbook";
 import { skysense } from "./skysense";
 import { smarttechEShop } from "./smarttech-e-shop";
@@ -22,6 +23,7 @@ import { wacMicrofrontends } from "./wac-microfrontends";
 export const projects: Project[] = [
   skysense,
   portfolioAssistant,
+  portfolioMcp,
   feastFinder,
   modernFashionStore,
   budgetMaster,
