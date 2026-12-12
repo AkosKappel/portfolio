@@ -58,10 +58,12 @@ describe("Markdown pages", () => {
 describe("llms-full.txt", () => {
   const full = buildLlmsFullTxt();
 
-  // The portfolio assistant sends the whole file with every question, and Groq's free tier
-  // allows about 8,000 tokens a minute. 20,800 characters is roughly 5,200 tokens.
+  // The portfolio assistant answers most questions from a few picked pages, but recruiter mode
+  // sends the whole file. Past about 28,000 characters with the prompt, that skips Groq for
+  // Workers AI, whose daily quota shrinks with every token; past this cap, load single pages
+  // with tools instead (see the assistant's docs/ARCHITECTURE.md).
   it("stays within the assistant's token budget", () => {
-    expect(full.length).toBeLessThanOrEqual(20_800);
+    expect(full.length).toBeLessThanOrEqual(40_000);
   });
 
   it("covers every job and project", () => {
