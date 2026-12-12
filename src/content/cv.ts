@@ -132,11 +132,11 @@ export const cv = {
   } as Record<string, Text>,
 
   practices: {
-    en: "REST APIs, a11y, i18n, l10n, SEO, performance optimization, UI/UX, automated testing, Scrum",
-    sk: "REST API, a11y, i18n, l10n, SEO, optimalizácia výkonu, UI/UX, automatizované testovanie, Scrum",
-    de: "REST-APIs, a11y, i18n, l10n, SEO, Performance-Optimierung, UI/UX, automatisierte Tests, Scrum",
-    cs: "REST API, a11y, i18n, l10n, SEO, optimalizace výkonu, UI/UX, automatizované testování, Scrum",
-    hu: "REST API-k, a11y, i18n, l10n, SEO, teljesítményoptimalizálás, UI/UX, automatizált tesztelés, Scrum",
+    en: "REST APIs, a11y, i18n, l10n, SEO, GEO, performance optimization, UI/UX, automated testing, Scrum",
+    sk: "REST API, a11y, i18n, l10n, SEO, GEO, optimalizácia výkonu, UI/UX, automatizované testovanie, Scrum",
+    de: "REST-APIs, a11y, i18n, l10n, SEO, GEO, Performance-Optimierung, UI/UX, automatisierte Tests, Scrum",
+    cs: "REST API, a11y, i18n, l10n, SEO, GEO, optimalizace výkonu, UI/UX, automatizované testování, Scrum",
+    hu: "REST API-k, a11y, i18n, l10n, SEO, GEO, teljesítményoptimalizálás, UI/UX, automatizált tesztelés, Scrum",
   } satisfies Text,
 
   /** Keyed by `Degree.id`. */

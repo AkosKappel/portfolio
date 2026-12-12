@@ -245,18 +245,18 @@ export const jobs: Job[] = [
         },
         highlights: [
           {
-            en: "SEO and performance upgrades on the company website in React and the Core3 sites in React and Astro",
-            sk: "Vylepšenia SEO a výkonu na firemnom webe v Reacte a na weboch Core3 v Reacte a Astro",
-            de: "SEO- und Performance-Verbesserungen an der Firmenwebsite in React und den Core3-Websites in React und Astro",
-            cs: "Vylepšení SEO a výkonu na firemním webu v Reactu a na webech Core3 v Reactu a Astru",
-            hu: "SEO- és teljesítményjavítások a React alapú céges weboldalon és a React és Astro alapú Core3-oldalakon",
+            en: "SEO, GEO and performance upgrades on the company website in React and the Core3 sites in React and Astro",
+            sk: "Vylepšenia SEO, GEO a výkonu na firemnom webe v Reacte a na weboch Core3 v Reacte a Astro",
+            de: "SEO-, GEO- und Performance-Verbesserungen an der Firmenwebsite in React und den Core3-Websites in React und Astro",
+            cs: "Vylepšení SEO, GEO a výkonu na firemním webu v Reactu a na webech Core3 v Reactu a Astru",
+            hu: "SEO-, GEO- és teljesítményjavítások a React alapú céges weboldalon és a React és Astro alapú Core3-oldalakon",
           },
           {
-            en: "Prerendered pages, structured data, crawlable pagination and faster loading of the largest images",
-            sk: "Predrenderované stránky, štruktúrované dáta, stránkovanie čitateľné pre vyhľadávače a rýchlejšie načítanie najväčších obrázkov",
-            de: "Vorgerenderte Seiten, strukturierte Daten, crawlbare Paginierung und schnelleres Laden der größten Bilder",
-            cs: "Předrenderované stránky, strukturovaná data, stránkování čitelné pro vyhledávače a rychlejší načítání největších obrázků",
-            hu: "Előre renderelt oldalak, strukturált adatok, keresők által bejárható lapozás és a legnagyobb képek gyorsabb betöltése",
+            en: "Prerendered pages, structured data, llms.txt, crawlable pagination and faster loading of the largest images",
+            sk: "Predrenderované stránky, štruktúrované dáta, llms.txt, stránkovanie čitateľné pre vyhľadávače a rýchlejšie načítanie najväčších obrázkov",
+            de: "Vorgerenderte Seiten, strukturierte Daten, llms.txt, crawlbare Paginierung und schnelleres Laden der größten Bilder",
+            cs: "Předrenderované stránky, strukturovaná data, llms.txt, stránkování čitelné pro vyhledávače a rychlejší načítání největších obrázků",
+            hu: "Előre renderelt oldalak, strukturált adatok, llms.txt, keresők által bejárható lapozás és a legnagyobb képek gyorsabb betöltése",
           },
           {
             en: "Analytics that load only after cookie consent, with Google Consent Mode",
