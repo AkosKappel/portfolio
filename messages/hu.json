@@ -119,8 +119,8 @@
   },
   "projects": {
     "title": "Projektek",
-    "description": "Saját, egyetemi és csapatprojektek: webalkalmazások, diplomamunka a glaukóma felismeréséről, egy játék és programozási feladatok.",
-    "lead": "Amit egyedül, az egyetemen és csapatban készítettem: webalkalmazások, egy diplomamunka a glaukóma felismeréséről, egy játék és programozási kihívások. Többet később újraépítettem mai eszközökkel, tesztekkel és élő demókkal. Keressen technológia szerint, vagy nyisson meg egy projektet, hogy lássa, mit csinál és hogyan épül fel.",
+    "description": "Munkahelyi, saját, egyetemi és csapatprojektek: webalkalmazások, diplomamunka a glaukóma felismeréséről, egy játék és programozási feladatok.",
+    "lead": "Amit a munkahelyemen, egyedül, az egyetemen és csapatban készítettem: webalkalmazások, egy diplomamunka a glaukóma felismeréséről, egy játék és programozási kihívások. Többet később újraépítettem mai eszközökkel, tesztekkel és élő demókkal. Keressen technológia szerint, vagy nyisson meg egy projektet, hogy lássa, mit csinál és hogyan épül fel.",
     "searchLabel": "Projektek keresése",
     "searchPlaceholder": "Keresés név vagy technológia szerint",
     "area": "Terület",
@@ -131,12 +131,14 @@
       "math": "Matematika",
       "games": "Játékok",
       "infrastructure": "Infrastruktúra",
-      "challenges": "Feladatok"
+      "challenges": "Feladatok",
+      "work": "Munka"
     },
     "kinds": {
       "personal": "Saját",
       "university": "Egyetemi",
-      "team": "Csapat"
+      "team": "Csapat",
+      "work": "Munkahelyi"
     },
     "sort": "Rendezés",
     "sortOptions": {

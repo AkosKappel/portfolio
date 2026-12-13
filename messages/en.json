@@ -119,8 +119,8 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "Personal, university and team projects: web apps, a master's thesis on glaucoma detection, a game and coding challenges.",
-    "lead": "Things I built on my own, at university and in teams: web apps, a master's thesis on glaucoma detection, a game and coding challenges. Several were later rebuilt with current tools, tests and live demos. Search by technology, or open a project to see what it does and how it is built.",
+    "description": "Work, personal, university and team projects: web apps, a master's thesis on glaucoma detection, a game and coding challenges.",
+    "lead": "Things I built at work, on my own, at university and in teams: web apps, a master's thesis on glaucoma detection, a game and coding challenges. Several were later rebuilt with current tools, tests and live demos. Search by technology, or open a project to see what it does and how it is built.",
     "searchLabel": "Search projects",
     "searchPlaceholder": "Search by name or technology",
     "area": "Area",
@@ -131,12 +131,14 @@
       "math": "Math",
       "games": "Games",
       "infrastructure": "Infrastructure",
-      "challenges": "Challenges"
+      "challenges": "Challenges",
+      "work": "Work"
     },
     "kinds": {
       "personal": "Personal",
       "university": "University",
-      "team": "Team"
+      "team": "Team",
+      "work": "Work"
     },
     "sort": "Sort",
     "sortOptions": {

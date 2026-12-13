@@ -119,8 +119,8 @@
   },
   "projects": {
     "title": "Projekty",
-    "description": "Osobné, univerzitné a tímové projekty: webové aplikácie, diplomová práca o detekcii glaukómu, hra a programátorské výzvy.",
-    "lead": "Veci, ktoré som vytvoril sám, na univerzite a v tímoch: webové aplikácie, diplomová práca o detekcii glaukómu, hra a programátorské výzvy. Viaceré som neskôr prerobil s aktuálnymi nástrojmi, testami a živými demami. Hľadajte podľa technológie alebo otvorte projekt a pozrite sa, čo robí a ako je postavený.",
+    "description": "Pracovné, osobné, univerzitné a tímové projekty: webové aplikácie, diplomová práca o detekcii glaukómu, hra a programátorské výzvy.",
+    "lead": "Veci, ktoré som vytvoril v práci, sám, na univerzite a v tímoch: webové aplikácie, diplomová práca o detekcii glaukómu, hra a programátorské výzvy. Viaceré som neskôr prerobil s aktuálnymi nástrojmi, testami a živými demami. Hľadajte podľa technológie alebo otvorte projekt a pozrite sa, čo robí a ako je postavený.",
     "searchLabel": "Hľadať projekty",
     "searchPlaceholder": "Hľadať podľa názvu alebo technológie",
     "area": "Oblasť",
@@ -131,12 +131,14 @@
       "math": "Matematika",
       "games": "Hry",
       "infrastructure": "Infraštruktúra",
-      "challenges": "Výzvy"
+      "challenges": "Výzvy",
+      "work": "Práca"
     },
     "kinds": {
       "personal": "Osobný",
       "university": "Univerzitný",
-      "team": "Tímový"
+      "team": "Tímový",
+      "work": "Pracovný"
     },
     "sort": "Triediť",
     "sortOptions": {

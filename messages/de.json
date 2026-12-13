@@ -119,8 +119,8 @@
   },
   "projects": {
     "title": "Projekte",
-    "description": "Private, universitäre und Teamprojekte: Webanwendungen, eine Masterarbeit zur Glaukomerkennung, ein Spiel und Programmieraufgaben.",
-    "lead": "Dinge, die ich allein, an der Universität und im Team gebaut habe: Web-Apps, eine Masterarbeit zur Glaukomerkennung, ein Spiel und Programmier-Challenges. Einige habe ich später mit aktuellen Werkzeugen, Tests und Live-Demos neu aufgebaut. Suchen Sie nach Technologie oder öffnen Sie ein Projekt, um zu sehen, was es macht und wie es gebaut ist.",
+    "description": "Berufliche, private, universitäre und Teamprojekte: Webanwendungen, eine Masterarbeit zur Glaukomerkennung, ein Spiel und Programmieraufgaben.",
+    "lead": "Dinge, die ich im Beruf, allein, an der Universität und im Team gebaut habe: Web-Apps, eine Masterarbeit zur Glaukomerkennung, ein Spiel und Programmier-Challenges. Einige habe ich später mit aktuellen Werkzeugen, Tests und Live-Demos neu aufgebaut. Suchen Sie nach Technologie oder öffnen Sie ein Projekt, um zu sehen, was es macht und wie es gebaut ist.",
     "searchLabel": "Projekte durchsuchen",
     "searchPlaceholder": "Nach Name oder Technologie suchen",
     "area": "Bereich",
@@ -131,12 +131,14 @@
       "math": "Mathematik",
       "games": "Spiele",
       "infrastructure": "Infrastruktur",
-      "challenges": "Aufgaben"
+      "challenges": "Aufgaben",
+      "work": "Beruf"
     },
     "kinds": {
       "personal": "Privat",
       "university": "Universität",
-      "team": "Team"
+      "team": "Team",
+      "work": "Beruflich"
     },
     "sort": "Sortierung",
     "sortOptions": {

@@ -77,7 +77,7 @@ export function ProjectCard({
       <div className="mt-4 flex items-baseline justify-between gap-3">
         <Heading className="text-xl font-semibold">
           <Link
-            href={`/projects/${project.slug}`}
+            href={project.href ?? `/projects/${project.slug}`}
             className="inline-flex items-center gap-1 decoration-2 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:text-accent group-hover:underline"
           >
             {project.title}

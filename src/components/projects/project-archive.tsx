@@ -22,6 +22,7 @@ import {
   ArrowDown,
   ArrowUp,
   Brain,
+  Briefcase,
   ChevronDown,
   Gamepad2,
   Globe,
@@ -90,6 +91,7 @@ const columns = helper.columns([
 
 const areas: { value: ProjectArea | ""; Icon: LucideIcon }[] = [
   { value: "", Icon: Shapes },
+  { value: "work", Icon: Briefcase },
   { value: "web", Icon: Globe },
   { value: "ai", Icon: Brain },
   { value: "math", Icon: Sigma },
@@ -359,7 +361,10 @@ export function ProjectArchive({
               {rows.map(({ original: project }) => (
                 <tr key={project.slug} className="border-b border-line align-top">
                   <th scope="row" className="py-3 pr-4 font-semibold">
-                    <Link href={`/projects/${project.slug}`} className="hover:text-accent">
+                    <Link
+                      href={project.href ?? `/projects/${project.slug}`}
+                      className="hover:text-accent"
+                    >
                       {project.title}
                     </Link>
                   </th>

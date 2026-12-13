@@ -7,8 +7,15 @@ export function pick(text: Text, locale: Locale) {
   return text[locale];
 }
 
-export type ProjectKind = "personal" | "university" | "team";
-export type ProjectArea = "web" | "ai" | "math" | "games" | "infrastructure" | "challenges";
+export type ProjectKind = "personal" | "university" | "team" | "work";
+export type ProjectArea =
+  | "web"
+  | "ai"
+  | "math"
+  | "games"
+  | "infrastructure"
+  | "challenges"
+  | "work";
 
 export type Figure = {
   /** Image, or the poster frame when the figure is a video. */
@@ -70,7 +77,10 @@ export type Project = {
 export type ProjectSummary = Pick<
   Project,
   "slug" | "title" | "summary" | "kind" | "areas" | "year" | "until" | "stack" | "image"
->;
+> & {
+  /** Where the card links to, when it is not `/projects/{slug}` (work case studies). */
+  href?: string;
+};
 
 export function toSummary({
   slug,
@@ -119,6 +129,11 @@ export type CaseStudy = {
   decisions: { title: Text; text: Text }[];
   lessons?: Text[];
   /** Optimization steps in order, each with timings before and after it, drawn as paired bars. */
+  /** First and last year of work, for the projects page; no `until` while it continues. */
+  year: number;
+  until?: number;
+  /** Card image on the projects page. */
+  image?: Project["image"];
   measurements?: {
     lead: Text;
     steps: {

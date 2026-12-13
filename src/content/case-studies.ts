@@ -1,5 +1,6 @@
+import type { Locale } from "@/i18n/routing";
 import { jobs } from "./experience";
-import type { CaseStudy, Job, WorkItem } from "./types";
+import { type CaseStudy, type Job, type ProjectSummary, pick, type WorkItem } from "./types";
 
 /**
  * Detail pages for work projects. They describe the problem, my part and the approach in my own
@@ -8,6 +9,7 @@ import type { CaseStudy, Job, WorkItem } from "./types";
 export const caseStudies: CaseStudy[] = [
   {
     id: "core3",
+    year: 2025,
     summary: {
       en: "Business platform with nine modules, from project management to a warehouse. I started the ticketing and HR modules, work mainly on project management and build features across the platform.",
       sk: "Firemná platforma s deviatimi modulmi, od projektového riadenia po sklad. Založil som moduly ticketingu a HR, hlavne pracujem na projektovom riadení a robím funkcie naprieč celou platformou.",
@@ -388,6 +390,19 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "wydo",
+    year: 2026,
+    image: {
+      src: "/images/projects/wydo/web-and-mobile.webp",
+      width: 1120,
+      height: 624,
+      alt: {
+        en: "WYDO web app in a browser next to the mobile app on a phone",
+        sk: "Webová aplikácia WYDO v prehliadači vedľa mobilnej aplikácie v telefóne",
+        de: "WYDO-Web-App im Browser neben der mobilen App auf dem Handy",
+        cs: "Webová aplikace WYDO v prohlížeči vedle mobilní aplikace v telefonu",
+        hu: "A WYDO webalkalmazás böngészőben a telefonos alkalmazás mellett",
+      },
+    },
     summary: {
       en: "App for finding sports activities and people to play with. I work on the Android and iOS app and the web app in a team of three.",
       sk: "Aplikácia na hľadanie športových aktivít a ľudí na hru. V trojčlennom tíme sa podieľam na vývoji aplikácie pre Android a iOS aj webovej aplikácie.",
@@ -816,6 +831,20 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "cleaneeg",
+    year: 2025,
+    until: 2026,
+    image: {
+      src: "/images/projects/cleaneeg/overlay.webp",
+      width: 1280,
+      height: 800,
+      alt: {
+        en: "EEG viewer showing the raw and cleaned signal of 27 channels drawn over each other",
+        sk: "EEG prehliadač s pôvodným a vyčisteným signálom 27 kanálov cez seba",
+        de: "EEG-Viewer mit dem rohen und dem bereinigten Signal von 27 Kanälen übereinander",
+        cs: "EEG prohlížeč s původním a vyčištěným signálem 27 kanálů přes sebe",
+        hu: "EEG-megjelenítő 27 csatorna nyers és tisztított jelével egymásra rajzolva",
+      },
+    },
     summary: {
       en: "Web app for a service that removes noise from EEG recordings, with a WebGL viewer that compares raw and cleaned signals. I built the frontend from scratch.",
       sk: "Webová aplikácia služby, ktorá odstraňuje šum z EEG záznamov, s WebGL prehliadačom na porovnanie pôvodných a vyčistených signálov. Frontend som postavil od nuly.",
@@ -1158,6 +1187,25 @@ export function getCaseStudy(id: string) {
   const job = jobs.find((entry) => entry.items.some((item) => item.id === id)) as Job;
   const item = job.items.find((entry) => entry.id === id) as WorkItem;
   return { study, job, item };
+}
+
+/** Work case studies as cards for the projects page, linking to their page under /experience. */
+export function workSummaries(locale: Locale): ProjectSummary[] {
+  return caseStudies.map((study) => {
+    const { item } = getCaseStudy(study.id) as NonNullable<ReturnType<typeof getCaseStudy>>;
+    return {
+      slug: study.id,
+      href: `/experience/${study.id}`,
+      title: pick(item.name, locale),
+      summary: study.summary,
+      kind: "work",
+      areas: ["work", "web"],
+      year: study.year,
+      until: study.until,
+      stack: item.stack,
+      image: study.image,
+    };
+  });
 }
 
 export const hasCaseStudy = (id: string) => caseStudies.some((entry) => entry.id === id);
