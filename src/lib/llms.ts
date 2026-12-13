@@ -104,8 +104,16 @@ export function buildCaseStudyMarkdown(id: string) {
     ? study.modules.map((m) => `- ${t(m.name)}: ${en.experience.parts[m.part]}`).join("\n")
     : undefined;
   const measurements = study.measurements
-    ? `${t(study.measurements.lead)}\n\n${study.measurements.rows
-        .map((row) => `- ${t(row.label)}: ${row.ms} ms, ${row.queries} queries`)
+    ? `${t(study.measurements.lead)}\n\n${study.measurements.steps
+        .map(
+          (step, i) =>
+            `${i + 1}. ${t(step.title)} (${step.date}): ${t(step.text)}\n${step.rows
+              .map(
+                ({ label, ms, queries }) =>
+                  `   - ${t(label)}: ${ms[0]} ms to ${ms[1]} ms, ${queries[0]} to ${queries[1]} database calls`,
+              )
+              .join("\n")}`,
+        )
         .join("\n")}\n\n${t(study.measurements.note)}`
     : undefined;
 
@@ -113,7 +121,7 @@ export function buildCaseStudyMarkdown(id: string) {
 
 > ${t(study.summary)}
 
-${facts.map((fact) => `- ${fact}`).join("\n")}${section("Context", t(item.context))}${section("About", paragraphs(study.description))}${section("What I did", list(study.contributions))}${section("Modules and my part", modules)}${section("Architecture", chain(study.architecture))}${section("Where the time went", measurements)}${section("Decisions", decisions(study.decisions))}${section("Lessons", list(study.lessons))}
+${facts.map((fact) => `- ${fact}`).join("\n")}${section("Context", t(item.context))}${section("About", paragraphs(study.description))}${section("What I did", list(study.contributions))}${section("Modules and my part", modules)}${section("Architecture", chain(study.architecture))}${section("Optimized step by step", measurements)}${section("Decisions", decisions(study.decisions))}${section("Lessons", list(study.lessons))}
 `;
 }
 

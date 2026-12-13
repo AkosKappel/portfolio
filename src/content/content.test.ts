@@ -115,7 +115,11 @@ describe("case studies", () => {
         ...study.decisions.flatMap((decision) => [decision.title, decision.text]),
         ...(study.lessons ?? []),
         ...(study.measurements ? [study.measurements.lead, study.measurements.note] : []),
-        ...(study.measurements?.rows.map((row) => row.label) ?? []),
+        ...(study.measurements?.steps.flatMap((step) => [
+          step.title,
+          step.text,
+          ...step.rows.map((row) => row.label),
+        ]) ?? []),
         ...(study.gallery ?? []).flatMap((figure) => [figure.alt, figure.caption]),
       ];
       for (const text of texts) {

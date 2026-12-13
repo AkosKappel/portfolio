@@ -12,6 +12,7 @@ import {
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { formatDay } from "@/components/activity/format";
 import {
   Architecture,
   Decisions,
@@ -70,7 +71,19 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/exp
   };
   const previous = neighbour(-1);
   const next = neighbour(1);
-  const slowest = Math.max(...(study.measurements?.rows.map((row) => row.ms) ?? [0]));
+  const seconds = new Intl.NumberFormat(locale, {
+    style: "unit",
+    unitDisplay: "narrow",
+    unit: "second",
+    maximumFractionDigits: 1,
+  });
+  const milliseconds = new Intl.NumberFormat(locale, {
+    style: "unit",
+    unit: "millisecond",
+    unitDisplay: "narrow",
+  });
+  const duration = (ms: number) =>
+    ms < 1000 ? milliseconds.format(ms) : seconds.format(ms / 1000);
 
   return (
     <Page>
@@ -181,25 +194,70 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/exp
                 anchor={tCommon("anchor")}
               >
                 <p className="mt-4 text-lg">{pick(study.measurements.lead, locale)}</p>
-                <ul className="mt-5 grid gap-4">
-                  {study.measurements.rows.map((row) => (
-                    <li key={row.label.en}>
-                      <p className="flex flex-wrap justify-between gap-x-4">
-                        <span className="font-medium">{pick(row.label, locale)}</span>
-                        <span className="text-muted tabular-nums">
-                          {number.format(row.ms)} ms · {t("queries", { count: row.queries })}
+                <p aria-hidden className="mt-5 flex gap-5 text-sm text-muted">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-2.5 w-5 rounded-full bg-muted/40" />
+                    {t("before")}
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-2.5 w-5 rounded-full bg-accent" />
+                    {t("after")}
+                  </span>
+                </p>
+                <ol className="mt-4 ml-4 grid gap-8 border-l-2 border-line pl-6">
+                  {study.measurements.steps.map((step, stepIndex) => {
+                    const slowest = Math.max(...step.rows.flatMap((row) => row.ms));
+                    return (
+                      <li key={step.title.en} className="relative">
+                        <span
+                          aria-hidden
+                          className="absolute top-0.5 -left-[2.4rem] grid size-7 place-items-center rounded-full bg-accent text-sm font-semibold text-on-accent"
+                        >
+                          {stepIndex + 1}
                         </span>
-                      </p>
-                      <div aria-hidden className="mt-1.5 h-2.5 rounded-full bg-line">
-                        <div
-                          className="h-full rounded-full bg-accent"
-                          style={{ width: `${(row.ms / slowest) * 100}%` }}
-                        />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 text-muted">{pick(study.measurements.note, locale)}</p>
+                        <h3 className="font-semibold text-xl">
+                          <span className="sr-only">{stepIndex + 1}. </span>
+                          {pick(step.title, locale)}
+                        </h3>
+                        <p className="text-sm text-muted">
+                          {formatDay(locale, `${step.date}-01`, { month: "long", year: "numeric" })}
+                        </p>
+                        <p className="mt-3">{pick(step.text, locale)}</p>
+                        <ul className="mt-4 grid gap-4">
+                          {step.rows.map((row) => (
+                            <li key={row.label.en}>
+                              <p className="flex flex-wrap justify-between gap-x-4">
+                                <span className="font-medium">{pick(row.label, locale)}</span>
+                                <span className="text-muted tabular-nums">
+                                  {t("change", {
+                                    before: duration(row.ms[0]),
+                                    after: duration(row.ms[1]),
+                                  })}
+                                </span>
+                              </p>
+                              <div aria-hidden className="mt-1.5 grid gap-1">
+                                {row.ms.map((ms, i) => (
+                                  <div
+                                    key={i === 0 ? "before" : "after"}
+                                    className={`h-2.5 rounded-full ${i === 0 ? "bg-muted/40" : "bg-accent"}`}
+                                    style={{ width: `${(ms / slowest) * 100}%` }}
+                                  />
+                                ))}
+                              </div>
+                              <p className="mt-1 text-sm text-muted tabular-nums">
+                                {t("queriesChange", {
+                                  before: number.format(row.queries[0]),
+                                  count: row.queries[1],
+                                })}
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="mt-6 text-sm text-muted">{pick(study.measurements.note, locale)}</p>
               </DetailSection>
             ) : null}
             <Decisions

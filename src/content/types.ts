@@ -118,10 +118,17 @@ export type CaseStudy = {
   architecture?: { name: Text; detail: Text }[];
   decisions: { title: Text; text: Text }[];
   lessons?: Text[];
-  /** Timings measured before an optimization, drawn as bars. */
+  /** Optimization steps in order, each with timings before and after it, drawn as paired bars. */
   measurements?: {
     lead: Text;
-    rows: { label: Text; ms: number; queries: number }[];
+    steps: {
+      title: Text;
+      /** `YYYY-MM` the step was made. */
+      date: string;
+      text: Text;
+      /** Median milliseconds and database calls (queries and commands) before and after. */
+      rows: { label: Text; ms: [number, number]; queries: [number, number] }[];
+    }[];
     note: Text;
   };
   gallery?: Figure[];
