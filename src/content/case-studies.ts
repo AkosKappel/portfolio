@@ -462,15 +462,15 @@ export const caseStudies: CaseStudy[] = [
     id: "wydo",
     year: 2026,
     image: {
-      src: "/images/projects/wydo/web-and-mobile.webp",
-      width: 1120,
-      height: 624,
+      src: "/images/projects/wydo/promo-page.webp",
+      width: 1440,
+      height: 1080,
       alt: {
-        en: "WYDO web app in a browser next to the mobile app on a phone",
-        sk: "Webová aplikácia WYDO v prehliadači vedľa mobilnej aplikácie v telefóne",
-        de: "WYDO-Web-App im Browser neben der mobilen App auf dem Handy",
-        cs: "Webová aplikace WYDO v prohlížeči vedle mobilní aplikace v telefonu",
-        hu: "A WYDO webalkalmazás böngészőben a telefonos alkalmazás mellett",
+        en: "WYDO promo page: the headline Find your sports match above cards of nearby activities",
+        sk: "Promo stránka WYDO: nadpis Find your sports match nad kartami aktivít v okolí",
+        de: "WYDO-Promoseite: die Überschrift Find your sports match über Karten mit Aktivitäten in der Nähe",
+        cs: "Promo stránka WYDO: nadpis Find your sports match nad kartami aktivit v okolí",
+        hu: "A WYDO promóciós oldala: a Find your sports match címsor a közeli tevékenységek kártyái fölött",
       },
     },
     summary: {
