@@ -2,3 +2,7 @@
 allowBuilds:
   "@parcel/watcher": false
   "@swc/core": false
+# Lighthouse CI pulls get-uri 8.0.1, whose basic-ftp 5 has open advisories; 8.0.2 uses the patched
+# basic-ftp 6. Remove once @lhci/cli depends on it directly.
+overrides:
+  get-uri: ^8.0.2
