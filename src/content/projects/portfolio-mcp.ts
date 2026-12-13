@@ -259,6 +259,18 @@ export const portfolioMcp: Project = {
   kind: "personal",
   areas: ["ai", "infrastructure"],
   year: 2026,
+  image: {
+    src: "/images/projects/portfolio-mcp/architecture.webp",
+    width: 1600,
+    height: 1000,
+    alt: {
+      en: "Architecture of Portfolio MCP: an AI assistant or API client, the home server, the Python service and free models, with this site as the data source",
+      sk: "Architektúra Portfolio MCP: AI asistent alebo API klient, domáci server, služba v Pythone a bezplatné modely, s týmto webom ako zdrojom dát",
+      de: "Architektur von Portfolio MCP: ein KI-Assistent oder API-Client, der Heimserver, der Python-Dienst und kostenlose Modelle, mit dieser Website als Datenquelle",
+      cs: "Architektura Portfolio MCP: AI asistent nebo API klient, domácí server, služba v Pythonu a bezplatné modely, s tímto webem jako zdrojem dat",
+      hu: "A Portfolio MCP felépítése: AI-asszisztens vagy API-kliens, az otthoni szerver, a Python-szolgáltatás és ingyenes modellek, ezzel az oldallal mint adatforrással",
+    },
+  },
   stack: ["Python", "FastMCP", "Pydantic AI", "FastAPI", "OpenTelemetry", "Docker"],
   repoUrl: "https://github.com/AkosKappel/portfolio-mcp",
   liveUrl: "https://mcp.akoskappel.dev/docs",

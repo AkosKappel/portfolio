@@ -1245,6 +1245,18 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "svarba-api",
     title: "Back-Office API",
+    image: {
+      src: "/images/projects/svarba-api/architecture.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Architecture of the back-office API: React back office, Express API, procedure gateway and SQL Server, with scheduled jobs and live updates",
+        sk: "Architektúra back-office API: back-office v Reacte, Express API, brána k procedúram a SQL Server, s plánovanými úlohami a živými zmenami",
+        de: "Architektur der Back-Office-API: Back-Office in React, Express-API, Prozedur-Gateway und SQL Server, mit geplanten Jobs und Live-Updates",
+        cs: "Architektura back-office API: back-office v Reactu, Express API, brána k procedurám a SQL Server, s plánovanými úlohami a živými změnami",
+        hu: "A back-office API felépítése: React back-office, Express API, eljárás-átjáró és SQL Server, ütemezett feladatokkal és élő frissítésekkel",
+      },
+    },
     year: 2024,
     summary: {
       en: "API for the new back-office system of an international direct-sales company. I wrote most of it and its automated tests, on top of the business logic already in the company's SQL Server database.",
@@ -1518,6 +1530,18 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "softpoint-etl",
     title: "Supplier Data Pipelines",
+    image: {
+      src: "/images/projects/softpoint-etl/architecture.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Architecture of the supplier pipelines: supplier sources, Airflow download, pandas transform and data warehouse, with ordering scripts sending orders back to the suppliers",
+        sk: "Architektúra pipeline dodávateľov: zdroje dodávateľov, sťahovanie v Airflow, transformácia v pandas a dátový sklad, s objednávacími skriptmi, ktoré posielajú objednávky späť dodávateľom",
+        de: "Architektur der Lieferanten-Pipelines: Lieferantenquellen, Download in Airflow, Transformation mit pandas und Data Warehouse, dazu Bestellskripte, die Bestellungen an die Lieferanten zurückschicken",
+        cs: "Architektura pipeline dodavatelů: zdroje dodavatelů, stahování v Airflow, transformace v pandas a datový sklad, s objednávacími skripty, které posílají objednávky zpět dodavatelům",
+        hu: "A beszállítói pipeline-ok felépítése: beszállítói források, letöltés Airflow-ban, átalakítás pandasszal és adattárház, valamint rendelési szkriptek, amelyek visszaküldik a rendeléseket a beszállítóknak",
+      },
+    },
     areas: [],
     year: 2023,
     until: 2024,
