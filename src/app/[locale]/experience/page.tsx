@@ -149,21 +149,21 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ex
                         </span>
                       ) : null}
                     </p>
+                    {hasCaseStudy(item.id) ? (
+                      <Link
+                        href={`/projects/${item.id}`}
+                        className="mt-2 inline-flex items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
+                      >
+                        {t("caseStudy")}
+                        <ArrowRight aria-hidden size={16} />
+                      </Link>
+                    ) : null}
                     <ul className="mt-3 max-w-2xl list-disc space-y-1.5 pl-5 marker:text-accent">
                       {item.highlights.map((highlight) => (
                         <li key={highlight.en}>{pick(highlight, locale)}</li>
                       ))}
                     </ul>
                     <StackList items={item.stack} className="mt-4" />
-                    {hasCaseStudy(item.id) ? (
-                      <Link
-                        href={`/projects/${item.id}`}
-                        className="mt-4 inline-flex items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
-                      >
-                        {t("caseStudy")}
-                        <ArrowRight aria-hidden size={16} />
-                      </Link>
-                    ) : null}
                   </section>
                 ))}
               </div>
