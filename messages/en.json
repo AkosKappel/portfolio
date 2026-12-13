@@ -212,7 +212,7 @@
     "teamLabel": "Team size",
     "modules": "Modules and my part",
     "parts": {
-      "started": "Started it",
+      "large": "Large part",
       "main": "Main area",
       "features": "Built features",
       "small": "Small changes"

@@ -7,9 +7,9 @@ import { DetailSection } from "./detail-sections";
 
 /** Sections only work projects have, shown on their project page. */
 
-/** The modules I started or work in most stand out; the ones I barely touched fade back. */
+/** The modules I wrote most of or work in most stand out; the ones I barely touched fade back. */
 const moduleStyle: Record<ModulePart, string> = {
-  started: "border-accent bg-accent-soft",
+  large: "border-accent bg-accent-soft",
   main: "border-accent bg-accent-soft",
   features: "border-line bg-surface",
   small: "border-dashed border-line",

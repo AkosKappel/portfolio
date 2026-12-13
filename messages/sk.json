@@ -212,7 +212,7 @@
     "teamLabel": "Veľkosť tímu",
     "modules": "Moduly a moja časť",
     "parts": {
-      "started": "Založil som",
+      "large": "Veľká časť",
       "main": "Hlavná oblasť",
       "features": "Funkcie",
       "small": "Drobné zmeny"

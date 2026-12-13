@@ -107,7 +107,7 @@ export type WorkItem = {
   stack: string[];
 };
 
-export type ModulePart = "started" | "main" | "features" | "small";
+export type ModulePart = "main" | "large" | "features" | "small";
 
 /** A work project, shown at /projects/{id} like the others. Name, role, team and stack come from its WorkItem. */
 export type CaseStudy = {

@@ -43,11 +43,11 @@ export const jobs: Job[] = [
           hu: "Céges platform projektekhez, jelenléti nyilvántartáshoz, HR-hez, CRM-hez és hibajegykezeléshez",
         },
         role: {
-          en: "Started the ticketing and HR modules, own project management and fixed the slow pages users had complained about",
-          sk: "Založil moduly ticketingu a HR, zodpovedá za projektové riadenie a opravil pomalé stránky, na ktoré sa sťažovali používatelia",
-          de: "Module Ticketing und HR begonnen, verantwortlich für das Projektmanagement, die von Nutzern beanstandeten langsamen Seiten beschleunigt",
-          cs: "Založil moduly ticketingu a HR, zodpovídá za projektové řízení a opravil pomalé stránky, na které si stěžovali uživatelé",
-          hu: "Én indítottam a ticketing és a HR modult, a projektmenedzsment felelőse vagyok, és felgyorsítottam a lassú oldalakat, amelyekre a felhasználók panaszkodtak",
+          en: "Own project management, wrote large parts of the ticketing and HR modules and fixed the slow pages users had complained about",
+          sk: "Zodpovedá za projektové riadenie, napísal veľkú časť modulov ticketingu a HR a opravil pomalé stránky, na ktoré sa sťažovali používatelia",
+          de: "Verantwortlich für das Projektmanagement, große Teile der Module Ticketing und HR geschrieben, die von Nutzern beanstandeten langsamen Seiten beschleunigt",
+          cs: "Zodpovídá za projektové řízení, napsal velkou část modulů ticketingu a HR a opravil pomalé stránky, na které si stěžovali uživatelé",
+          hu: "A projektmenedzsment felelőse vagyok, a ticketing és a HR modul nagy részét én írtam, és felgyorsítottam a lassú oldalakat, amelyekre a felhasználók panaszkodtak",
         },
         team: 8,
         highlights: [
@@ -59,11 +59,11 @@ export const jobs: Job[] = [
             hu: "A projektmenedzsment-modul felelőse: kanban táblák drag and droppal, feladatjogosultságok a létrehozóknak, felelősöknek és projektvezetőknek, valamint Scrum és Waterfall munkafolyamatok",
           },
           {
-            en: "Started the ticketing module (service desk, ticket types and statuses, live comments) and the HR module (payroll and time sheet approvals), and built features in attendance, finance and CRM",
-            sk: "Založil modul ticketingu (zákaznícka podpora, typy a stavy tiketov, komentáre naživo) a modul HR (schvaľovanie miezd a výkazov) a robil funkcie v dochádzke, financiách a CRM",
-            de: "Das Ticketing-Modul (Service Desk, Ticket-Typen und Status, Live-Kommentare) und das HR-Modul (Freigaben für Lohnabrechnungen und Stundenzettel) begonnen sowie Funktionen in Anwesenheit, Finanzen und CRM gebaut",
-            cs: "Založil modul ticketingu (zákaznická podpora, typy a stavy tiketů, komentáře živě) a modul HR (schvalování mezd a výkazů) a dělal funkce v docházce, financích a CRM",
-            hu: "Én indítottam a ticketing modult (ügyfélszolgálat, jegytípusok és státuszok, élő kommentek) és a HR modult (bér- és munkaidő-jóváhagyások), és funkciókat készítettem a jelenlét, a pénzügyek és a CRM moduljaiban",
+            en: "Wrote most of the ticketing module (service desk, ticket types and statuses, live comments) and much of the HR module (payroll and time sheet approvals), and built features in attendance, finance and CRM",
+            sk: "Napísal väčšinu modulu ticketingu (zákaznícka podpora, typy a stavy tiketov, komentáre naživo) a veľkú časť modulu HR (schvaľovanie miezd a výkazov) a robil funkcie v dochádzke, financiách a CRM",
+            de: "Den größten Teil des Ticketing-Moduls (Service Desk, Ticket-Typen und Status, Live-Kommentare) und große Teile des HR-Moduls (Freigaben für Lohnabrechnungen und Stundenzettel) geschrieben sowie Funktionen in Anwesenheit, Finanzen und CRM gebaut",
+            cs: "Napsal většinu modulu ticketingu (zákaznická podpora, typy a stavy tiketů, komentáře živě) a velkou část modulu HR (schvalování mezd a výkazů) a dělal funkce v docházce, financích a CRM",
+            hu: "Én írtam a ticketing modul nagy részét (ügyfélszolgálat, jegytípusok és státuszok, élő kommentek) és a HR modul jelentős részét (bér- és munkaidő-jóváhagyások), és funkciókat készítettem a jelenlét, a pénzügyek és a CRM moduljaiban",
           },
           {
             en: "Optimized the slowest pages after user complaints. Flame graphs showed that opening a project took over 2 seconds and 300+ database queries, mostly asset labels loaded one by one. Fixed the N+1 queries in PostgreSQL and MongoDB and added caching with proper invalidation",

@@ -212,7 +212,7 @@
     "teamLabel": "Csapatméret",
     "modules": "Modulok és a részem",
     "parts": {
-      "started": "Én indítottam",
+      "large": "Nagy rész",
       "main": "Fő terület",
       "features": "Funkciók",
       "small": "Kisebb változtatások"

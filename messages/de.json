@@ -212,7 +212,7 @@
     "teamLabel": "Teamgröße",
     "modules": "Module und mein Anteil",
     "parts": {
-      "started": "Begonnen",
+      "large": "Großer Anteil",
       "main": "Hauptbereich",
       "features": "Funktionen gebaut",
       "small": "Kleine Änderungen"
