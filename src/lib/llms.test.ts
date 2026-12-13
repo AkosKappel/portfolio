@@ -18,7 +18,7 @@ describe("llms.txt", () => {
 
   it("links the Markdown version of every work case study", () => {
     const index = buildLlmsTxt();
-    for (const study of caseStudies) expect(index).toContain(`/experience/${study.id}.md)`);
+    for (const study of caseStudies) expect(index).toContain(`/projects/${study.id}.md)`);
   });
 });
 

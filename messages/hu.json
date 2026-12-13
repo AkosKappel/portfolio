@@ -200,7 +200,6 @@
     "stackAll": "Mind",
     "stackMore": "+{count} további",
     "team": "Csapatméret: {count} fő",
-    "back": "Összes tapasztalat",
     "caseStudy": "Az esettanulmány elolvasása",
     "contributions": "Mit csináltam",
     "measured": "Lépésről lépésre gyorsítva",
@@ -217,10 +216,7 @@
       "main": "Fő terület",
       "features": "Funkciók",
       "small": "Kisebb változtatások"
-    },
-    "previous": "Előző esettanulmány",
-    "next": "Következő esettanulmány",
-    "more": "További esettanulmányok"
+    }
   },
   "activity": {
     "title": "Aktivitás",

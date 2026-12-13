@@ -1,4 +1,4 @@
-import { getProject, projects } from "@/content/projects";
+import { allProjects, getProject } from "@/content/projects";
 import { pick } from "@/content/types";
 import { type Locale, routing } from "@/i18n/routing";
 import { ogSize, pageOgImage } from "@/lib/og-image";
@@ -9,7 +9,7 @@ export const contentType = "image/png";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    projects.map((project) => ({ locale, slug: project.slug })),
+    allProjects.map((project) => ({ locale, slug: project.slug })),
   );
 }
 

@@ -1,3 +1,4 @@
+import { workProjects } from "../case-studies";
 import type { Project } from "../types";
 import { adventOfCode } from "./advent-of-code";
 import { adventOfSql } from "./advent-of-sql";
@@ -42,8 +43,11 @@ export const projects: Project[] = [
   conicSectionsGenerator,
 ];
 
+/** Personal projects first, then work projects; the projects page and project pages use this. */
+export const allProjects: Project[] = [...projects, ...workProjects];
+
 export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
+  return allProjects.find((project) => project.slug === slug);
 }
 
 export const featuredProjects = projects.filter((project) => project.featured);

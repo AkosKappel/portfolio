@@ -21,7 +21,7 @@ Personal website of Ákos Kappel, full-stack software engineer: projects and wor
 
 - Every page statically generated in English, Slovak, German, Czech and Hungarian, with `hreflang`, a localized sitemap, structured data and a generated link preview per page
 - Case studies with key decisions and lessons learned, architecture diagrams, galleries in an accessible lightbox and what changed in each rebuild
-- Work case studies at `/experience/<id>` for selected jobs: quick facts, a module map or architecture chain, measured timings and key decisions, written without internal names or client data
+- Work case studies at `/projects/<id>` for selected jobs, listed on the projects page under a Work filter: quick facts, a module map or architecture chain, measured timings and key decisions, written without internal names or client data
 - Projects archive with fuzzy search, filters, sorting, grid and table views, all kept in the URL
 - Command palette (Ctrl+K or ⌘K, or the search button) to jump to any page, project or section, switch theme or language and copy the e-mail; it loads on first use
 - A `/terminal` page that browses the same content from a command line (`help`, `whoami`, `ls projects`, `open <name>`), with Tab completion and history
@@ -141,7 +141,7 @@ Spam protection: a hidden honeypot field and at most five messages per IP addres
 
 ## Chat assistant
 
-A floating "Ask about me" button opens a chat that answers questions from `/llms-full.txt` and, for a project or work case study, from the full Markdown version of its page (`/projects/<slug>.md`, `/experience/<id>.md`, linked from `/llms.txt`). The answers come from a Cloudflare Worker in the separate [`portfolio-assistant` repository](https://github.com/AkosKappel/portfolio-assistant), which also documents the models, limits and privacy rules. The panel and Cloudflare Turnstile load only when a visitor first opens the chat. Answers end with follow-up questions as buttons, link the site's own pages (opened in the same tab and language), and can be copied, rated (thumbs up or down, sent to the Worker with the model name only) or stopped while they stream. The conversation stays in `sessionStorage` until the tab is closed. Where the browser supports speech recognition, a microphone button fills the question by voice. `/assistant` (linked from the footer and the chat) explains how the chat works and shows the latest weekly eval results, fetched from the Worker's `GET /evals` once a day; without the Worker it says the results are unavailable.
+A floating "Ask about me" button opens a chat that answers questions from `/llms-full.txt` and, for a project or work case study, from the full Markdown version of its page (`/projects/<slug>.md`, linked from `/llms.txt`). The answers come from a Cloudflare Worker in the separate [`portfolio-assistant` repository](https://github.com/AkosKappel/portfolio-assistant), which also documents the models, limits and privacy rules. The panel and Cloudflare Turnstile load only when a visitor first opens the chat. Answers end with follow-up questions as buttons, link the site's own pages (opened in the same tab and language), and can be copied, rated (thumbs up or down, sent to the Worker with the model name only) or stopped while they stream. The conversation stays in `sessionStorage` until the tab is closed. Where the browser supports speech recognition, a microphone button fills the question by voice. `/assistant` (linked from the footer and the chat) explains how the chat works and shows the latest weekly eval results, fetched from the Worker's `GET /evals` once a day; without the Worker it says the results are unavailable.
 
 The chat stays hidden until both variables are set (in Vercel or `.env.local`); the Content Security Policy then also allows the Worker and Turnstile:
 
@@ -212,7 +212,7 @@ Projects without a screenshot get a generated placeholder.
 
 ### Adding a work case study
 
-Add an entry to `src/content/case-studies.ts` whose `id` matches a work item in `src/content/experience.ts`. Name, role, team and stack come from that item; the entry adds the `summary`, `facts`, `description`, `contributions` and `decisions`, and optionally `modules`, `architecture`, `measurements`, `lessons` and a `gallery`. The page, its link on `/experience` and the home page, the sitemap entry, the `llms.txt` line and the Markdown version at `/experience/<id>.md` follow from the entry. Show only what the employer and client allow: no internal names, code or real user data.
+Add an entry to `src/content/case-studies.ts` whose `id` matches a work item in `src/content/experience.ts`. Name, role, team and stack come from that item; the entry adds the `summary`, `facts`, `description`, `contributions` and `decisions`, and optionally `modules`, `architecture`, `measurements`, `lessons` and a `gallery`. Add `year` (and `until` once it ends) and an `image` for the card. The project page at `/projects/<id>`, its card under the Work filter, its link on `/experience` and the home page, the sitemap entry, the `llms.txt` line and the Markdown version at `/projects/<id>.md` follow from the entry. Show only what the employer and client allow: no internal names, code or real user data.
 
 ## CV
 

@@ -4,7 +4,7 @@ import { TechLogo } from "@/components/ui/tech-badge";
 import { pick, type Text } from "@/content/types";
 import type { Locale } from "@/i18n/routing";
 
-/** Sections shared by the project pages and the work case studies. */
+/** Sections of the project pages, personal and work alike. */
 
 /** A section under a linkable heading with an icon. */
 export function DetailSection({

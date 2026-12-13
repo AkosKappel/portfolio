@@ -200,7 +200,6 @@
     "stackAll": "Alle",
     "stackMore": "+{count} weitere",
     "team": "Teamgröße: {count}",
-    "back": "Alle Erfahrungen",
     "caseStudy": "Fallstudie lesen",
     "contributions": "Was ich gemacht habe",
     "measured": "Schritt für Schritt optimiert",
@@ -217,10 +216,7 @@
       "main": "Hauptbereich",
       "features": "Funktionen gebaut",
       "small": "Kleine Änderungen"
-    },
-    "previous": "Vorherige Fallstudie",
-    "next": "Nächste Fallstudie",
-    "more": "Weitere Fallstudien"
+    }
   },
   "activity": {
     "title": "Aktivität",

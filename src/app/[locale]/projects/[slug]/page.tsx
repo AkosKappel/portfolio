@@ -7,6 +7,7 @@ import {
   Images,
   Info,
   Lightbulb,
+  ListChecks,
   MousePointerClick,
   RefreshCw,
   Sparkles,
@@ -25,12 +26,14 @@ import {
 } from "@/components/projects/detail-sections";
 import { Gallery } from "@/components/projects/gallery";
 import { ProjectMedia, projectYears } from "@/components/projects/project-card";
+import { Measurements, Modules } from "@/components/projects/work-sections";
 import { ReadingProgress } from "@/components/ui/back-to-top";
 import { GitHubIcon, GitLabIcon } from "@/components/ui/brand-icons";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Page } from "@/components/ui/page";
 import { StackList, TechLink, TechLogo } from "@/components/ui/tech-badge";
-import { getProject, projects } from "@/content/projects";
+import { getCaseStudy } from "@/content/case-studies";
+import { allProjects, getProject } from "@/content/projects";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
@@ -41,7 +44,7 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    projects.map((project) => ({ locale, slug: project.slug })),
+    allProjects.map((project) => ({ locale, slug: project.slug })),
   );
 }
 
@@ -66,10 +69,13 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
   const tCommon = await getTranslations("common");
   const tNav = await getTranslations("nav");
   const t = await getTranslations("projects");
+  const tWork = await getTranslations("experience");
+  // Work projects also have a case study: the job, my part in it and its own sections.
+  const work = getCaseStudy(project.slug);
 
-  const index = projects.indexOf(project);
-  const previous = projects[index - 1];
-  const next = projects[index + 1];
+  const index = allProjects.indexOf(project);
+  const previous = allProjects[index - 1];
+  const next = allProjects[index + 1];
   const RepoIcon = project.repoUrl?.includes("gitlab.com") ? GitLabIcon : GitHubIcon;
 
   return (
@@ -104,6 +110,18 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             <p className="mt-5 max-w-2xl text-lg text-muted sm:text-xl">
               {pick(project.summary, locale)}
             </p>
+            {work ? (
+              <ul className="mt-5 flex flex-wrap gap-2 text-sm">
+                {work.study.facts.map((fact) => (
+                  <li
+                    key={fact.en}
+                    className="rounded-full bg-accent-soft px-3 py-1 font-medium text-ink"
+                  >
+                    {pick(fact, locale)}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end print:hidden">
             {project.liveUrl ? (
@@ -179,6 +197,15 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 ))}
               </div>
             </DetailSection>
+            <Modules modules={work?.study.modules} locale={locale} anchor={tCommon("anchor")} />
+            <DetailList
+              id="contributions"
+              title={tWork("contributions")}
+              items={work?.study.contributions}
+              locale={locale}
+              Icon={ListChecks}
+              anchor={tCommon("anchor")}
+            />
             <Decisions
               title={t("decisions")}
               items={project.decisions}
@@ -215,6 +242,11 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               locale={locale}
               anchor={tCommon("anchor")}
             />
+            <Measurements
+              measurements={work?.study.measurements}
+              locale={locale}
+              anchor={tCommon("anchor")}
+            />
             <DetailList
               id="lessons"
               title={t("lessons")}
@@ -235,7 +267,11 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           <dl className="grid content-start gap-5 border-t border-line pt-5 lg:sticky lg:top-24 lg:self-start lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             <Fact label={t("when")}>{projectYears(project)}</Fact>
             <Fact label={t("type")}>{t(`kinds.${project.kind}`)}</Fact>
-            {project.role ? <Fact label={t("role")}>{pick(project.role, locale)}</Fact> : null}
+            {work ? <Fact label={tWork("company")}>{work.job.company}</Fact> : null}
+            {project.role ? (
+              <Fact label={work ? tWork("role") : t("role")}>{pick(project.role, locale)}</Fact>
+            ) : null}
+            {work?.item.team ? <Fact label={tWork("teamLabel")}>{work.item.team}</Fact> : null}
             {project.versions?.length ? (
               <Fact label={t("versions")}>
                 <ul className="mt-1 space-y-1">

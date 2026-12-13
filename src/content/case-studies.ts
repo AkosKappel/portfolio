@@ -1,6 +1,5 @@
-import type { Locale } from "@/i18n/routing";
 import { jobs } from "./experience";
-import { type CaseStudy, type Job, type ProjectSummary, pick, type WorkItem } from "./types";
+import type { CaseStudy, Job, Project, WorkItem } from "./types";
 
 /**
  * Detail pages for work projects. They describe the problem, my part and the approach in my own
@@ -1189,23 +1188,30 @@ export function getCaseStudy(id: string) {
   return { study, job, item };
 }
 
-/** Work case studies as cards for the projects page, linking to their page under /experience. */
-export function workSummaries(locale: Locale): ProjectSummary[] {
-  return caseStudies.map((study) => {
-    const { item } = getCaseStudy(study.id) as NonNullable<ReturnType<typeof getCaseStudy>>;
-    return {
-      slug: study.id,
-      href: `/experience/${study.id}`,
-      title: pick(item.name, locale),
-      summary: study.summary,
-      kind: "work",
-      areas: ["work", "web"],
-      year: study.year,
-      until: study.until,
-      stack: item.stack,
-      image: study.image,
-    };
-  });
-}
+/**
+ * Each case study as a project, so it lists, links and renders like the others at /projects/{id}.
+ * The project page adds the parts only a case study has (facts, modules, contributions, measurements).
+ */
+export const workProjects: Project[] = caseStudies.map((study) => {
+  const { item } = getCaseStudy(study.id) as NonNullable<ReturnType<typeof getCaseStudy>>;
+  return {
+    slug: study.id,
+    title: item.name.en,
+    summary: study.summary,
+    description: study.description,
+    decisions: study.decisions,
+    lessons: study.lessons,
+    architecture: study.architecture,
+    gallery: study.gallery,
+    image: study.image,
+    kind: "work",
+    areas: ["work", "web"],
+    year: study.year,
+    until: study.until,
+    role: item.role,
+    stack: item.stack,
+    websiteUrl: item.url,
+  };
+});
 
 export const hasCaseStudy = (id: string) => caseStudies.some((entry) => entry.id === id);

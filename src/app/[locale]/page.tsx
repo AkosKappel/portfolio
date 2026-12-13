@@ -294,7 +294,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <li key={item.id} className="reveal">
               <h3 className="text-xl font-semibold">
                 <Link
-                  href={hasCaseStudy(item.id) ? `/experience/${item.id}` : `/experience#${item.id}`}
+                  href={hasCaseStudy(item.id) ? `/projects/${item.id}` : `/experience#${item.id}`}
                   className="underline-offset-4 hover:text-accent hover:underline"
                 >
                   {pick(item.name, locale)}

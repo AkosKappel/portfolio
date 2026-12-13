@@ -200,7 +200,6 @@
     "stackAll": "All",
     "stackMore": "+{count} more",
     "team": "Team size: {count}",
-    "back": "All experience",
     "caseStudy": "Read the case study",
     "contributions": "What I did",
     "measured": "Optimized step by step",
@@ -217,10 +216,7 @@
       "main": "Main area",
       "features": "Built features",
       "small": "Small changes"
-    },
-    "previous": "Previous case study",
-    "next": "Next case study",
-    "more": "More case studies"
+    }
   },
   "activity": {
     "title": "Activity",

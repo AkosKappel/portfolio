@@ -157,7 +157,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ex
                     <StackList items={item.stack} className="mt-4" />
                     {hasCaseStudy(item.id) ? (
                       <Link
-                        href={`/experience/${item.id}`}
+                        href={`/projects/${item.id}`}
                         className="mt-4 inline-flex items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
                       >
                         {t("caseStudy")}

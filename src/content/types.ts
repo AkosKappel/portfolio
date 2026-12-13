@@ -77,10 +77,7 @@ export type Project = {
 export type ProjectSummary = Pick<
   Project,
   "slug" | "title" | "summary" | "kind" | "areas" | "year" | "until" | "stack" | "image"
-> & {
-  /** Where the card links to, when it is not `/projects/{slug}` (work case studies). */
-  href?: string;
-};
+>;
 
 export function toSummary({
   slug,
@@ -112,7 +109,7 @@ export type WorkItem = {
 
 export type ModulePart = "started" | "main" | "features" | "small";
 
-/** A detail page for a work project, at /experience/{id}. Name, role, team and stack come from its WorkItem. */
+/** A work project, shown at /projects/{id} like the others. Name, role, team and stack come from its WorkItem. */
 export type CaseStudy = {
   /** The id of the WorkItem it describes. */
   id: string;

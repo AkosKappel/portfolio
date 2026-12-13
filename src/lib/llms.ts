@@ -41,7 +41,7 @@ ${jobs
   .flatMap((item) => {
     const study = caseStudies.find((entry) => entry.id === item.id);
     return study
-      ? [`- [${t(item.name)}](${url(markdownPath(`/experience/${item.id}`))}): ${t(study.summary)}`]
+      ? [`- [${t(item.name)}](${url(markdownPath(`/projects/${item.id}`))}): ${t(study.summary)}`]
       : [];
   })
   .join("\n")}
@@ -93,7 +93,7 @@ export function buildCaseStudyMarkdown(id: string) {
   const { study, job, item } = entry;
   const dates = `${formatMonth(job.start, "en")} – ${job.end ? formatMonth(job.end, "en") : "present"}`;
   const facts = [
-    `Page: ${url(`/experience/${id}`)}`,
+    `Page: ${url(`/projects/${id}`)}`,
     `Job: ${job.role}, ${job.company}, ${dates}`,
     `Role: ${t(item.role)}`,
     item.team && `Team size: ${item.team}`,
@@ -138,7 +138,7 @@ export function buildLlmsFullTxt() {
     const note = job.companyNote ? ` (${t(job.companyNote)})` : "";
     const items = job.items.map(
       (item) =>
-        `#### ${t(item.name)}\n\n${t(item.context)}\n\nRole: ${t(item.role)}${item.team ? `. Team size: ${item.team}` : ""}.\n\n${item.highlights.map((h) => `- ${t(h)}`).join("\n")}\n\nStack: ${item.stack.join(", ")}${hasCaseStudy(item.id) ? `\n\nCase study: ${url(`/experience/${item.id}`)}` : ""}`,
+        `#### ${t(item.name)}\n\n${t(item.context)}\n\nRole: ${t(item.role)}${item.team ? `. Team size: ${item.team}` : ""}.\n\n${item.highlights.map((h) => `- ${t(h)}`).join("\n")}\n\nStack: ${item.stack.join(", ")}${hasCaseStudy(item.id) ? `\n\nCase study: ${url(`/projects/${item.id}`)}` : ""}`,
     );
     return `### ${job.role}, ${job.company}${note}\n\n${dates}, ${t(job.location)}\n\n${t(job.summary)}\n\n${items.join("\n\n")}`;
   });

@@ -24,7 +24,30 @@ const contentSecurityPolicy = [
   "object-src 'none'",
 ].join("; ");
 
+// Work case studies lived at /experience/<id> before they moved to /projects/<id>. New work
+// projects start under /projects, so this list only ever covers the old links.
+const movedCaseStudies = "core3|wydo|cleaneeg";
+
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: `/experience/:id(${movedCaseStudies})`,
+        destination: "/projects/:id",
+        permanent: true,
+      },
+      {
+        source: `/:locale(sk|de|cs|hu)/experience/:id(${movedCaseStudies})`,
+        destination: "/:locale/projects/:id",
+        permanent: true,
+      },
+      {
+        source: `/experience/:id(${movedCaseStudies}).md`,
+        destination: "/projects/:id.md",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

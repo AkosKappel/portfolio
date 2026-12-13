@@ -361,10 +361,7 @@ export function ProjectArchive({
               {rows.map(({ original: project }) => (
                 <tr key={project.slug} className="border-b border-line align-top">
                   <th scope="row" className="py-3 pr-4 font-semibold">
-                    <Link
-                      href={project.href ?? `/projects/${project.slug}`}
-                      className="hover:text-accent"
-                    >
+                    <Link href={`/projects/${project.slug}`} className="hover:text-accent">
                       {project.title}
                     </Link>
                   </th>

@@ -200,7 +200,6 @@
     "stackAll": "Všechny",
     "stackMore": "+{count} dalších",
     "team": "Velikost týmu: {count}",
-    "back": "Všechny zkušenosti",
     "caseStudy": "Přečíst případovou studii",
     "contributions": "Co jsem dělal",
     "measured": "Optimalizace krok za krokem",
@@ -217,10 +216,7 @@
       "main": "Hlavní oblast",
       "features": "Funkce",
       "small": "Drobné změny"
-    },
-    "previous": "Předchozí studie",
-    "next": "Další studie",
-    "more": "Další případové studie"
+    }
   },
   "activity": {
     "title": "Aktivita",

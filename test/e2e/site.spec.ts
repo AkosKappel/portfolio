@@ -6,7 +6,7 @@ const pages = [
   { path: "/projects", heading: "Projects" },
   { path: "/projects/glaucoma-segmentation", heading: "Glaucoma Segmentation" },
   { path: "/experience", heading: "Experience" },
-  { path: "/experience/core3", heading: "Core3" },
+  { path: "/projects/core3", heading: "Core3" },
   { path: "/activity", heading: "Activity" },
   { path: "/skills", heading: "Skills" },
   { path: "/education", heading: "Education" },
@@ -82,6 +82,7 @@ test("project search tolerates typos and keeps state in the URL", async ({ page 
   await page.getByLabel("Search projects").fill("phoenx");
   await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toHaveText([
     "Modern Fashion Store",
+    "Core3",
   ]);
   await expect(page).toHaveURL(/q=phoenx/);
 
