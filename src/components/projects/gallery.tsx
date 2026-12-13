@@ -28,6 +28,17 @@ const MAX_ZOOM = 4;
 
 const isPortrait = (figure: GalleryFigure) => figure.height > figure.width;
 
+/*
+  Small screenshots (phone mockups) are already light WebP files the optimizer cannot improve.
+  Serving the file itself gives the thumbnail and the lightbox the same URL, so the lightbox
+  opens from the browser cache instead of waiting for a new optimized size.
+*/
+const isSmall = (figure: GalleryFigure) => figure.width <= 640;
+
+/** The width the lightbox shows the picture at: the screen width, or less for tall pictures. */
+const fitSizes = (figure: GalleryFigure) =>
+  `min(100vw, calc((100dvh - 12rem) * ${(figure.width / figure.height).toFixed(3)}))`;
+
 const iconButton =
   "grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-surface text-ink shadow-md transition-colors hover:border-accent hover:text-accent";
 
@@ -148,6 +159,7 @@ export function Gallery({ figures, labels }: { figures: GalleryFigure[]; labels:
                 width={item.width}
                 height={item.height}
                 alt={item.alt}
+                unoptimized={isSmall(item)}
                 sizes={
                   isPortrait(item)
                     ? "(min-width: 1152px) 252px, (min-width: 1024px) 25vw, 50vw"
@@ -293,7 +305,8 @@ export function Gallery({ figures, labels }: { figures: GalleryFigure[]; labels:
                   width={figure.width}
                   height={figure.height}
                   alt={figure.alt}
-                  sizes={zoomed ? `${zoomWidth}px` : "100vw"}
+                  unoptimized={isSmall(figure)}
+                  sizes={zoomed ? `${zoomWidth}px` : fitSizes(figure)}
                   draggable={false}
                   style={zoomed ? { width: zoomWidth } : undefined}
                   className={
