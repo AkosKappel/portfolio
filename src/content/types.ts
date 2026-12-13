@@ -125,12 +125,16 @@ export type CaseStudy = {
   architecture?: { name: Text; detail: Text }[];
   decisions: { title: Text; text: Text }[];
   lessons?: Text[];
-  /** Optimization steps in order, each with timings before and after it, drawn as paired bars. */
+  /** Project title when the work item's name is too generic on its own, such as "REST API". */
+  title?: string;
+  /** Filters on the projects page besides "work"; "web" when left out. */
+  areas?: ProjectArea[];
   /** First and last year of work, for the projects page; no `until` while it continues. */
   year: number;
   until?: number;
   /** Card image on the projects page. */
   image?: Project["image"];
+  /** Optimization steps in order, each with timings before and after it, drawn as paired bars. */
   measurements?: {
     lead: Text;
     steps: {

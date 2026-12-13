@@ -212,7 +212,7 @@ Projects without a screenshot get a generated placeholder.
 
 ### Adding a work case study
 
-Add an entry to `src/content/case-studies.ts` whose `id` matches a work item in `src/content/experience.ts`. Name, role, team and stack come from that item; the entry adds the `summary`, `facts`, `description`, `contributions` and `decisions`, and optionally `modules`, `architecture`, `measurements`, `lessons` and a `gallery`. Add `year` (and `until` once it ends) and an `image` for the card. The project page at `/projects/<id>`, its card under the Work filter, its link on `/experience` and the home page, the sitemap entry, the `llms.txt` line and the Markdown version at `/projects/<id>.md` follow from the entry. Show only what the employer and client allow: no internal names, code or real user data.
+Add an entry to `src/content/case-studies.ts` whose `id` matches a work item in `src/content/experience.ts`. Name, role, team and stack come from that item; the entry adds the `summary`, `facts`, `description`, `contributions` and `decisions`, and optionally `modules`, `architecture`, `measurements`, `lessons` and a `gallery`. Add `year` (and `until` once it ends) and an `image` for the card; without one the card shows a placeholder. Set `title` when the item's name is too generic for a project title, and `areas` when the work is not web. The project page at `/projects/<id>`, its card under the Work filter, its link on `/experience` and the home page, the sitemap entry, the `llms.txt` line and the Markdown version at `/projects/<id>.md` follow from the entry. Show only what the employer and client allow: no internal names, code or real user data.
 
 ## CV
 

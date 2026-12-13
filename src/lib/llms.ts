@@ -41,7 +41,9 @@ ${jobs
   .flatMap((item) => {
     const study = caseStudies.find((entry) => entry.id === item.id);
     return study
-      ? [`- [${t(item.name)}](${url(markdownPath(`/projects/${item.id}`))}): ${t(study.summary)}`]
+      ? [
+          `- [${study.title ?? t(item.name)}](${url(markdownPath(`/projects/${item.id}`))}): ${t(study.summary)}`,
+        ]
       : [];
   })
   .join("\n")}
@@ -117,7 +119,7 @@ export function buildCaseStudyMarkdown(id: string) {
         .join("\n")}\n\n${t(study.measurements.note)}`
     : undefined;
 
-  return `# ${t(item.name)}
+  return `# ${study.title ?? t(item.name)}
 
 > ${t(study.summary)}
 
