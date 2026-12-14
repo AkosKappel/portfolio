@@ -133,7 +133,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
             </div>
             <div>
               <h1 className="text-2xl font-semibold leading-tight sm:text-3xl lg:text-2xl">
-                <span className="block text-base font-medium text-muted">{site.title}</span>
+                <span className="block text-base font-medium text-muted">{site.title} </span>
                 {site.name}
               </h1>
               <p className="mt-0.5 font-display text-accent">{site.headline}</p>
