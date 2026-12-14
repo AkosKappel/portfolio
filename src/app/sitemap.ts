@@ -1,7 +1,6 @@
-import { existsSync } from "node:fs";
 import type { MetadataRoute } from "next";
 import { navigation, secondaryNavigation } from "@/content/navigation";
-import { allProjects } from "@/content/projects";
+import { allProjects, projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -20,10 +19,11 @@ const sources: Record<string, string[]> = {
   "/cv/pdf": ["public/CV_*.pdf"],
 };
 
-// Personal projects have a file each; work projects share the case studies file.
+// Personal projects have a file named after the slug; work projects share the case studies file.
 function projectSource(slug: string) {
-  const file = `src/content/projects/${slug}.ts`;
-  return existsSync(file) ? file : "src/content/case-studies.ts";
+  return projects.some((project) => project.slug === slug)
+    ? `src/content/projects/${slug}.ts`
+    : "src/content/case-studies.ts";
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

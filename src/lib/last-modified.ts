@@ -1,5 +1,4 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
 
 function git(args: string[]) {
   try {
@@ -12,19 +11,14 @@ function git(args: string[]) {
   }
 }
 
-// Vercel builds from a shallow clone of the last few commits. There the oldest commit seems
-// to add every file, so a date from that boundary commit says nothing and is left out.
-const shallowCommits = (() => {
-  try {
-    return new Set(readFileSync(git(["rev-parse", "--git-path", "shallow"]), "utf8").split("\n"));
-  } catch {
-    return new Set<string>();
-  }
-})();
+// Vercel builds from a shallow clone of the last few commits. There the oldest commit has no
+// parent and seems to add every file, so a date from it says nothing and is left out. In a full
+// clone this only skips the first commit of the repository.
+const rootCommits = new Set(git(["rev-list", "--max-parents=0", "HEAD"]).split("\n"));
 
 /** When any of the paths (git pathspecs) last changed in a commit, if the history says so. */
 export function lastModified(...paths: string[]) {
   const [hash, date] = git(["log", "-1", "--format=%H %cI", "--", ...paths]).split(" ");
-  if (!date || shallowCommits.has(hash)) return undefined;
+  if (!date || rootCommits.has(hash)) return undefined;
   return new Date(date);
 }
