@@ -32,6 +32,7 @@
     "selfHostedNote": "Běží na mém domácím serveru, takže může být občas nedostupné (například při výpadku proudu nebo internetu).",
     "thesisRecord": "Přečíst celou práci",
     "officialWebsite": "Oficiální web",
+    "statusPage": "Stav aplikací",
     "techWebsite": "{name}: oficiální web (otevře se na nové kartě)",
     "copyEmail": "Zkopírovat e-mailovou adresu",
     "copied": "Zkopírováno",

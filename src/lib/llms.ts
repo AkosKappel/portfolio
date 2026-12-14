@@ -78,6 +78,7 @@ export function buildProjectMarkdown(project: Project) {
     project.repoUrl && `Code: ${project.repoUrl}`,
     project.paperUrl && `Paper: ${project.paperUrl}`,
     project.websiteUrl && `Website: ${project.websiteUrl}`,
+    project.statusUrl && `Status page: ${project.statusUrl}`,
   ].filter(Boolean);
 
   return `# ${project.title}

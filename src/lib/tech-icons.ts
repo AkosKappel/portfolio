@@ -22,6 +22,7 @@ const aliases: Record<string, string> = {
   "Go API": "Go",
   Mathematica: "Wolfram Mathematica",
   "Tailscale Funnel": "Tailscale",
+  "Docker Compose": "Docker",
   "TanStack DB": "TanStack",
   "TanStack Start": "TanStack",
   "TanStack Form": "TanStack",

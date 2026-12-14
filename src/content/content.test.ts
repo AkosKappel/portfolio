@@ -47,7 +47,13 @@ describe("projects", () => {
 
   it("use absolute https links", () => {
     for (const project of projects) {
-      for (const url of [project.repoUrl, project.liveUrl, project.paperUrl, project.websiteUrl]) {
+      for (const url of [
+        project.repoUrl,
+        project.liveUrl,
+        project.paperUrl,
+        project.websiteUrl,
+        project.statusUrl,
+      ]) {
         if (url) expect(new URL(url).protocol, project.slug).toBe("https:");
       }
     }

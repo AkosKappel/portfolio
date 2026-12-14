@@ -7,6 +7,7 @@ import { conicSectionsGenerator } from "./conic-sections-generator";
 import { fakeshop } from "./fakeshop";
 import { feastFinder } from "./feast-finder";
 import { glaucomaSegmentation } from "./glaucoma-segmentation";
+import { homeServer } from "./home-server";
 import { iridescent } from "./iridescent";
 import { modernFashionStore } from "./modern-fashion-store";
 import { oasis } from "./oasis";
@@ -29,6 +30,7 @@ export const projects: Project[] = [
   modernFashionStore,
   budgetMaster,
   oriel,
+  homeServer,
   fakeshop,
   wacMicrofrontends,
   pokedex,

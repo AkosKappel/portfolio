@@ -65,6 +65,8 @@ export type Project = {
   paperUrl?: string;
   /** Home page of the event or service the project is built for. */
   websiteUrl?: string;
+  /** Public uptime page of what the project runs. */
+  statusUrl?: string;
   image?: { src: string; width: number; height: number; alt: Text };
   /** Request path from the visitor to the data, drawn as a chain of boxes. */
   architecture?: { name: Text; detail: Text }[];

@@ -468,13 +468,19 @@ export const techIcons: Record<string, TechIcon> = {
 /** Official sites of technologies without a Simple Icons logo, or that share another entry's logo. */
 export const techLinks: Record<string, string> = {
   Albumentations: "https://albumentations.ai",
+  Bash: "https://www.gnu.org/software/bash/",
   "C#": "https://learn.microsoft.com/en-us/dotnet/csharp/",
   Canvas: "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
   "Claude API": "https://www.anthropic.com/api",
+  "Cloudflare Tunnel":
+    "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/",
   "Cloudflare Workers": "https://workers.cloudflare.com",
   Codex: "https://openai.com/codex/",
+  CrowdSec: "https://www.crowdsec.net",
   "Dexie.js": "https://dexie.org",
+  "Docker Compose": "https://docs.docker.com/compose/",
   FastMCP: "https://gofastmcp.com",
+  GoAccess: "https://goaccess.io",
   "Google AI Studio": "https://aistudio.google.com",
   Groq: "https://groq.com",
   Java: "https://dev.java",
@@ -496,6 +502,7 @@ export const techLinks: Record<string, string> = {
   "TanStack Form": "https://tanstack.com/form",
   "TanStack Start": "https://tanstack.com/start",
   Turnstile: "https://www.cloudflare.com/application-services/products/turnstile/",
+  UptimeRobot: "https://uptimerobot.com",
   "Vue Router": "https://router.vuejs.org",
   "Workers AI": "https://developers.cloudflare.com/workers-ai/",
   Wrangler: "https://developers.cloudflare.com/workers/wrangler/",

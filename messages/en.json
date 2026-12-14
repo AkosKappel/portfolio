@@ -32,6 +32,7 @@
     "selfHostedNote": "Runs on my home server, so it may be offline now and then (for example during a power or internet outage).",
     "thesisRecord": "Read the full thesis",
     "officialWebsite": "Official website",
+    "statusPage": "Status page",
     "techWebsite": "{name} website (opens in a new tab)",
     "copyEmail": "Copy email address",
     "copied": "Copied",

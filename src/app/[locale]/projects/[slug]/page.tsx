@@ -1,4 +1,5 @@
 import {
+  Activity,
   ArrowLeft,
   ArrowRight,
   ExternalLink,
@@ -166,6 +167,17 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               >
                 <Globe aria-hidden size={18} />
                 {tCommon("officialWebsite")}
+              </a>
+            ) : null}
+            {project.statusUrl ? (
+              <a
+                href={project.statusUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button-outline"
+              >
+                <Activity aria-hidden size={18} />
+                {tCommon("statusPage")}
               </a>
             ) : null}
             {project.liveUrl ? <DemoStatus slug={project.slug} /> : null}

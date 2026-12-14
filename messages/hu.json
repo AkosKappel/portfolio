@@ -32,6 +32,7 @@
     "selfHostedNote": "Az otthoni szerveremen fut, ezért időnként elérhetetlen lehet (például áram- vagy internetkimaradás idején).",
     "thesisRecord": "A teljes szakdolgozat elolvasása",
     "officialWebsite": "Hivatalos weboldal",
+    "statusPage": "Állapotoldal",
     "techWebsite": "{name}: hivatalos weboldal (új lapon nyílik meg)",
     "copyEmail": "E-mail-cím másolása",
     "copied": "Másolva",
