@@ -3,7 +3,7 @@ title: Why we kept Kotlin Multiplatform for mobile but rewrote the web app in Re
 summary: Compose Multiplatform shared one codebase across Android, iOS and the web, and the web version is the one we moved to React. What did not work in the browser, and what replaced it.
 date: 2026-12-14
 tags: Kotlin Multiplatform, Compose Multiplatform, React, TanStack
-draft: true
+draft: false
 ---
 
 WYDO helps people find sports activities nearby, join groups and meet others to play with. It runs on Android, iOS and the web, in four languages, on a Kotlin and Spring Boot backend. We are three developers. Since February 2026 I have worked on the mobile app in Kotlin Multiplatform, and later also on the web app.

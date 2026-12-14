@@ -3,7 +3,7 @@ title: Grading my portfolio chatbot with fixed rules instead of an AI judge
 summary: How a weekly eval suite of plain regular expressions checks a chat that runs on free model tiers, including attacks, languages and rate limits.
 date: 2026-12-14
 tags: AI, evals, LLM, testing
-draft: true
+draft: false
 ---
 
 The "Ask about me" chat on this site answers questions about my work from the site's own content. It runs on free model tiers only, with several providers in a fallback chain, and no account has a payment method, so nothing can ever be billed. That choice has a price: free models differ in quality and change without notice. I needed a way to tell, every week, which of them still answers well.

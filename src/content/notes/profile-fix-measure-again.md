@@ -3,7 +3,7 @@ title: Profile, fix, measure again: speeding up slow pages in a Phoenix LiveView
 summary: How flame graphs, batched queries and a benchmark rerun on old commits made the slowest screens of a business platform several times faster, and showed what got slower.
 date: 2026-12-14
 tags: Elixir, Phoenix, performance, PostgreSQL, MongoDB
-draft: true
+draft: false
 ---
 
 Core3 is a business platform for projects, attendance, HR, CRM and ticketing, built in Elixir with Phoenix LiveView on PostgreSQL and MongoDB. I am responsible for its project management module. Users complained that some pages were slow, and "slow" was all they could tell me.

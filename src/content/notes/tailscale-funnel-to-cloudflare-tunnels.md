@@ -3,7 +3,7 @@ title: Moving my self-hosted apps from Tailscale Funnel to Cloudflare Tunnels
 summary: Why one Tailscale sidecar per app worked until I wanted my own domain, how one Cloudflare Tunnel per app replaced it, and what the move cost my users.
 date: 2026-12-14
 tags: self-hosting, Docker, Cloudflare, Tailscale
-draft: true
+draft: false
 ---
 
 Several of my projects need a backend and a database, so they run on a notebook at home: Ubuntu in WSL 2 with Docker, one Docker Compose project per app. The connection sits behind my provider's NAT, so opening ports on the router was never an option, and I would not want the notebook exposed anyway. Every app has to be reached through a connection the notebook opens itself.
