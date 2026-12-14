@@ -13,7 +13,8 @@
     "colophon": "Az oldalról",
     "chat": "AI-csevegő",
     "assistant": "Így működik a csevegő",
-    "terminal": "Terminál"
+    "terminal": "Terminál",
+    "notes": "Jegyzetek"
   },
   "common": {
     "skipToContent": "Ugrás a tartalomra",
@@ -759,5 +760,15 @@
     "title": "AI-csevegő",
     "description": "Kérdezd az AI asszisztenst a munkámról, projektjeimről és készségeimről teljes képernyős csevegőben. Az oldal tartalmából válaszol.",
     "off": "A csevegő az oldal ezen verziójában nem érhető el. A kapcsolati oldalon továbbra is elérsz."
+  },
+  "notes": {
+    "title": "Jegyzetek",
+    "description": "Rövid technikai jegyzetek a saját projektjeimből és a munkámból: mit építettem, mit mértem, és mit csinálnék másképp.",
+    "englishOnly": "A jegyzetek angol nyelvűek.",
+    "empty": "Még nincs közzétett jegyzet.",
+    "rss": "RSS-hírcsatorna",
+    "allNotes": "Összes jegyzet",
+    "published": "Közzétéve",
+    "draft": "Piszkozat, csak az előnézetekben látható"
   }
 }

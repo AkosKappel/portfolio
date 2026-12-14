@@ -13,7 +13,8 @@
     "colophon": "About this site",
     "chat": "AI chat",
     "assistant": "How the chat works",
-    "terminal": "Terminal"
+    "terminal": "Terminal",
+    "notes": "Notes"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -756,5 +757,15 @@
     "title": "AI chat",
     "description": "Ask the AI assistant about my work, projects and skills in a full-screen chat. It answers from this site.",
     "off": "The chat is not available on this version of the site. You can still reach me through the contact page."
+  },
+  "notes": {
+    "title": "Notes",
+    "description": "Short technical notes from my own projects and work: what I built, what I measured and what I would do differently.",
+    "englishOnly": "The notes are written in English.",
+    "empty": "No notes are published yet.",
+    "rss": "RSS feed",
+    "allNotes": "All notes",
+    "published": "Published",
+    "draft": "Draft, visible only on previews"
   }
 }

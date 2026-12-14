@@ -13,7 +13,8 @@
     "colophon": "O tejto stránke",
     "chat": "AI chat",
     "assistant": "Ako funguje chat",
-    "terminal": "Terminál"
+    "terminal": "Terminál",
+    "notes": "Poznámky"
   },
   "common": {
     "skipToContent": "Preskočiť na obsah",
@@ -763,5 +764,15 @@
     "title": "AI chat",
     "description": "Opýtajte sa AI asistenta na moju prácu, projekty a zručnosti v chate na celú obrazovku. Odpovedá z obsahu tejto stránky.",
     "off": "Chat nie je v tejto verzii stránky dostupný. Kontaktovať ma môžete cez stránku Kontakt."
+  },
+  "notes": {
+    "title": "Poznámky",
+    "description": "Krátke technické poznámky z mojich projektov a práce: čo som postavil, čo som zmeral a čo by som urobil inak.",
+    "englishOnly": "Poznámky sú napísané v angličtine.",
+    "empty": "Zatiaľ tu nie sú žiadne poznámky.",
+    "rss": "RSS kanál",
+    "allNotes": "Všetky poznámky",
+    "published": "Publikované",
+    "draft": "Koncept, viditeľný len v náhľadoch"
   }
 }

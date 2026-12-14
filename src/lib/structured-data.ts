@@ -71,6 +71,26 @@ export function projectData(project: Project, locale: Locale, url: string) {
   };
 }
 
+/** A note as a technical article by the same person. */
+export function noteData(
+  note: { title: string; summary: string; date: string; tags: string[] },
+  url: string,
+  modified?: Date,
+) {
+  return {
+    "@type": "TechArticle",
+    headline: note.title,
+    description: note.summary,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en",
+    datePublished: note.date,
+    ...(modified ? { dateModified: modified.toISOString().slice(0, 10) } : {}),
+    keywords: note.tags.join(", "),
+    author: { "@type": "Person", "@id": personId, name: site.name, url: site.url },
+  };
+}
+
 export function breadcrumbs(items: { name: string; url: string }[]) {
   return {
     "@type": "BreadcrumbList",

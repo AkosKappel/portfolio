@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { lastModified } from "@/lib/last-modified";
+import { notePath, notes } from "@/lib/notes";
 
 /** The content each page shows; pages not listed here get no `lastmod`. */
 const sources: Record<string, string[]> = {
@@ -17,6 +18,7 @@ const sources: Record<string, string[]> = {
   "/about": ["src/content/site.ts"],
   "/cv": ["src/content/cv.ts"],
   "/cv/pdf": ["public/CV_*.pdf"],
+  "/notes": ["src/content/notes"],
 };
 
 // Personal projects have a file named after the slug; work projects share the case studies file.
@@ -39,11 +41,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const url = (locale: (typeof routing.locales)[number], href: string) =>
     new URL(getPathname({ locale, href }), site.url).toString();
 
-  return [...pages, ...projects].map(({ href, files }) => ({
+  const translated = [...pages, ...projects].map(({ href, files }) => ({
     url: url(routing.defaultLocale, href),
     lastModified: files.length ? lastModified(...files) : undefined,
     alternates: {
       languages: Object.fromEntries(routing.locales.map((locale) => [locale, url(locale, href)])),
     },
   }));
+  // Notes are in English only; their other language versions point here as canonical.
+  const noteEntries = notes.map((note) => ({
+    url: url(routing.defaultLocale, `/notes/${note.slug}`),
+    lastModified: lastModified(notePath(note.slug)) ?? new Date(`${note.date}T00:00:00Z`),
+  }));
+  return [...translated, ...noteEntries];
 }

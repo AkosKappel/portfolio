@@ -29,6 +29,7 @@ Personal website of Ákos Kappel, full-stack software engineer: projects and wor
 - Light and dark mode with five themes each, without a flash, view transitions between pages and from a project card into its case study, scroll-driven reveals in CSS
 - A WebGL2 particle background that reacts to the pointer, and a colophon page on how the site is built, with an accessibility statement
 - An activity page with one contribution calendar across personal and work GitHub and GitLab activity, with filters, streaks, breakdowns by type and source, commit times and languages per year, refreshed weekly by a workflow
+- Technical notes at `/notes` from Markdown files, with an RSS feed, a Markdown version of each note and article structured data
 - Contact form with a shared Zod schema, honeypot and rate limit, sent from a Server Action
 - CV as an HTML page with print styles and as a shareable PDF viewer
 - WCAG 2.2 AA: axe checks every page in both themes on desktop and mobile; Lighthouse CI keeps performance, accessibility, best practices and SEO budgets
@@ -213,6 +214,10 @@ Projects without a screenshot get a generated placeholder.
 ### Adding a work case study
 
 Add an entry to `src/content/case-studies.ts` whose `id` matches a work item in `src/content/experience.ts`. Name, role, team and stack come from that item; the entry adds the `summary`, `facts`, `description`, `contributions` and `decisions`, and optionally `modules`, `architecture`, `measurements`, `lessons` and a `gallery`. Add `year` (and `until` once it ends) and an `image` for the card; without one the card shows a placeholder. Set `title` when the item's name is too generic for a project title, and `areas` when the work is not web. The project page at `/projects/<id>`, its card under the Work filter, its link on `/experience` and the home page, the sitemap entry, the `llms.txt` line and the Markdown version at `/projects/<id>.md` follow from the entry. Show only what the employer and client allow: no internal names, code or real user data.
+
+### Adding a note
+
+Create `src/content/notes/<slug>.md` with a front matter block (`title`, a one-sentence `summary`, `date` as `YYYY-MM-DD`, comma-separated `tags` and `draft: true`) and the body in Markdown, starting at `##`. Raw HTML in a note is shown as text. Drafts appear in development and on preview deployments with a "Draft" mark; set `draft: false` to publish one on https://akoskappel.dev. The list, the page, the feed at `/notes/rss.xml`, the sitemap entry, the `llms.txt` line and the Markdown version at `/notes/<slug>.md` follow from the file. Notes are written in English only: the page exists in every language with translated interface text, and its canonical URL is the English one.
 
 ## CV
 

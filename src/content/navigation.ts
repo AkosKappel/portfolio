@@ -17,6 +17,7 @@ export const navigation = [
 /** Pages linked from the footer only. */
 export const secondaryNavigation = [
   { href: "/cv", key: "cv" },
+  { href: "/notes", key: "notes" },
   { href: "/colophon", key: "colophon" },
   { href: "/chat", key: "chat" },
   { href: "/assistant", key: "assistant" },

@@ -8,6 +8,7 @@ import { site } from "../content/site";
 import { practices, principles, skillGroups, skillLevel, skillLevels } from "../content/skills";
 import type { Project, Text } from "../content/types";
 import { formatMonth, yearRange } from "./format";
+import { notes } from "./notes";
 
 // English only: language models read it fine and answer in the visitor's language.
 const t = (text: Text) => text.en;
@@ -48,7 +49,15 @@ ${jobs
   })
   .join("\n")}
 
-## Projects
+${
+  notes.length
+    ? `## Notes
+
+${notes.map((note) => `- [${note.title}](${url(markdownPath(`/notes/${note.slug}`))}): ${note.summary}`).join("\n")}
+
+`
+    : ""
+}## Projects
 
 ${projects.map((project) => `- [${project.title}](${url(markdownPath(`/projects/${project.slug}`))}): ${t(project.summary)}`).join("\n")}
 `;

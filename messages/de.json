@@ -13,7 +13,8 @@
     "colophon": "Über diese Seite",
     "chat": "KI-Chat",
     "assistant": "So funktioniert der Chat",
-    "terminal": "Terminal"
+    "terminal": "Terminal",
+    "notes": "Notizen"
   },
   "common": {
     "skipToContent": "Zum Inhalt springen",
@@ -766,5 +767,15 @@
     "title": "KI-Chat",
     "description": "Fragen Sie den KI-Assistenten im Vollbild-Chat nach meiner Arbeit, meinen Projekten und Fähigkeiten. Er antwortet anhand dieser Website.",
     "off": "Der Chat ist in dieser Version der Website nicht verfügbar. Sie erreichen mich weiterhin über die Kontaktseite."
+  },
+  "notes": {
+    "title": "Notizen",
+    "description": "Kurze technische Notizen aus meinen Projekten und meiner Arbeit: was ich gebaut und gemessen habe und was ich heute anders machen würde.",
+    "englishOnly": "Die Notizen sind auf Englisch geschrieben.",
+    "empty": "Noch keine Notizen veröffentlicht.",
+    "rss": "RSS-Feed",
+    "allNotes": "Alle Notizen",
+    "published": "Veröffentlicht",
+    "draft": "Entwurf, nur in Vorschauen sichtbar"
   }
 }

@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!latex", "!public", "!src/content/activity.json"]
+    "includes": ["**", "!latex", "!public", "!src/content/activity.json", "!src/content/notes"]
   },
   "formatter": {
     "enabled": true,

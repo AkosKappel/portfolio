@@ -8,6 +8,11 @@ const pages = [
   { path: "/experience", heading: "Experience" },
   { path: "/projects/core3", heading: "Core3" },
   { path: "/projects/home-server", heading: "Home Server" },
+  { path: "/notes", heading: "Notes" },
+  {
+    path: "/notes/tailscale-funnel-to-cloudflare-tunnels",
+    heading: "Moving my self-hosted apps from Tailscale Funnel to Cloudflare Tunnels",
+  },
   { path: "/activity", heading: "Activity" },
   { path: "/skills", heading: "Skills" },
   { path: "/education", heading: "Education" },
