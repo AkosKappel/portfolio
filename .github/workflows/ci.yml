@@ -25,6 +25,8 @@ jobs:
       id-token: write # Codecov upload through OIDC, no token secret
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the sitemap dates come from git history (src/lib/last-modified.ts)
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:

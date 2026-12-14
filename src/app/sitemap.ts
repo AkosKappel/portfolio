@@ -1,22 +1,47 @@
+import { existsSync } from "node:fs";
 import type { MetadataRoute } from "next";
 import { navigation, secondaryNavigation } from "@/content/navigation";
 import { allProjects } from "@/content/projects";
 import { site } from "@/content/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { lastModified } from "@/lib/last-modified";
+
+/** The content each page shows; pages not listed here get no `lastmod`. */
+const sources: Record<string, string[]> = {
+  "/": ["src/content/site.ts", "src/content/projects/index.ts"],
+  "/projects": ["src/content/projects", "src/content/case-studies.ts"],
+  "/experience": ["src/content/experience.ts"],
+  "/skills": ["src/content/skills.ts"],
+  "/education": ["src/content/education.ts"],
+  "/activity": ["src/content/activity.json"],
+  "/about": ["src/content/site.ts"],
+  "/cv": ["src/content/cv.ts"],
+  "/cv/pdf": ["public/CV_*.pdf"],
+};
+
+// Personal projects have a file each; work projects share the case studies file.
+function projectSource(slug: string) {
+  const file = `src/content/projects/${slug}.ts`;
+  return existsSync(file) ? file : "src/content/case-studies.ts";
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const hrefs = [
+  const pages = [
     "/",
     ...[...navigation, ...secondaryNavigation].map((item) => item.href),
     "/cv/pdf",
-    ...allProjects.map((project) => `/projects/${project.slug}`),
-  ];
+  ].map((href) => ({ href, files: sources[href] ?? [] }));
+  const projects = allProjects.map((project) => ({
+    href: `/projects/${project.slug}`,
+    files: [projectSource(project.slug)],
+  }));
   const url = (locale: (typeof routing.locales)[number], href: string) =>
     new URL(getPathname({ locale, href }), site.url).toString();
 
-  return hrefs.map((href) => ({
+  return [...pages, ...projects].map(({ href, files }) => ({
     url: url(routing.defaultLocale, href),
+    lastModified: files.length ? lastModified(...files) : undefined,
     alternates: {
       languages: Object.fromEntries(routing.locales.map((locale) => [locale, url(locale, href)])),
     },
