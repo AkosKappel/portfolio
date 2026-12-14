@@ -7,6 +7,7 @@ const pages = [
   { path: "/projects/glaucoma-segmentation", heading: "Glaucoma Segmentation" },
   { path: "/experience", heading: "Experience" },
   { path: "/projects/core3", heading: "Core3" },
+  { path: "/projects/home-server", heading: "Home Server" },
   { path: "/activity", heading: "Activity" },
   { path: "/skills", heading: "Skills" },
   { path: "/education", heading: "Education" },

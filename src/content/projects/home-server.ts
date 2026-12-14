@@ -12,11 +12,11 @@ export const homeServer: Project = {
   },
   description: [
     {
-      en: "Several of my projects need a backend or a database, so they run on a notebook at home instead of a paid cloud. Each app is its own Docker Compose project with its own subdomain of akoskappel.dev, and two of them have real users.",
-      sk: "Viaceré moje projekty potrebujú backend alebo databázu, preto bežia na notebooku doma namiesto plateného cloudu. Každá aplikácia je samostatný Docker Compose projekt s vlastnou subdoménou akoskappel.dev a dve z nich majú skutočných používateľov.",
-      de: "Mehrere meiner Projekte brauchen ein Backend oder eine Datenbank, deshalb laufen sie auf einem Notebook zu Hause statt in einer bezahlten Cloud. Jede App ist ein eigenes Docker-Compose-Projekt mit eigener Subdomain von akoskappel.dev, und zwei davon haben echte Nutzer.",
-      cs: "Několik mých projektů potřebuje backend nebo databázi, proto běží na notebooku doma místo placeného cloudu. Každá aplikace je samostatný Docker Compose projekt s vlastní subdoménou akoskappel.dev a dvě z nich mají skutečné uživatele.",
-      hu: "Több projektemnek backend vagy adatbázis kell, ezért fizetős felhő helyett egy otthoni notebookon futnak. Minden alkalmazás külön Docker Compose projekt, saját akoskappel.dev aldomainnel, és kettőnek valódi felhasználói vannak.",
+      en: "Several of my projects need a backend or a database, so they run on a notebook at home instead of a paid cloud. Each app is its own Docker Compose project with its own subdomain of akoskappel.dev, and some of them have real users.",
+      sk: "Viaceré moje projekty potrebujú backend alebo databázu, preto bežia na notebooku doma namiesto plateného cloudu. Každá aplikácia je samostatný Docker Compose projekt s vlastnou subdoménou akoskappel.dev a niektoré z nich majú skutočných používateľov.",
+      de: "Mehrere meiner Projekte brauchen ein Backend oder eine Datenbank, deshalb laufen sie auf einem Notebook zu Hause statt in einer bezahlten Cloud. Jede App ist ein eigenes Docker-Compose-Projekt mit eigener Subdomain von akoskappel.dev, und einige davon haben echte Nutzer.",
+      cs: "Několik mých projektů potřebuje backend nebo databázi, proto běží na notebooku doma místo placeného cloudu. Každá aplikace je samostatný Docker Compose projekt s vlastní subdoménou akoskappel.dev a některé z nich mají skutečné uživatele.",
+      hu: "Több projektemnek backend vagy adatbázis kell, ezért fizetős felhő helyett egy otthoni notebookon futnak. Minden alkalmazás külön Docker Compose projekt, saját akoskappel.dev aldomainnel, és némelyiknek valódi felhasználói vannak.",
     },
     {
       en: "No ports are open. Every app has its own Cloudflare Tunnel, an outbound connection from a small container, so stopping one tunnel takes only that app offline. Images are built, tested and scanned in GitHub Actions, and the server only pulls them.",
