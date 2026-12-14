@@ -31,7 +31,7 @@ export const cv = {
       highlights: [
         {
           en: "Own project management in **Core3**, a nine-module business platform, and wrote large parts of its ticketing and HR modules in a team of 8: kanban, permissions, Scrum, Waterfall.",
-          sk: "V **Core3** mám v tíme 8 ľudí na starosti projektové riadenie a napísal som veľkú časť modulov ticketingu a HR: kanban, Scrum, Waterfall.",
+          sk: "V **Core3** v tíme 8 ľudí riešim projektové riadenie, napísal som veľkú časť ticketingu a HR: kanban, Scrum, Waterfall.",
           de: "Im Team von 8 verantwortlich für das Projektmanagement von **Core3**, einer Unternehmensplattform mit neun Modulen, und große Teile der Module Ticketing und HR geschrieben: Kanban, Berechtigungen, Scrum, Wasserfall.",
           cs: "Ve firemní platformě **Core3** s devíti moduly odpovídám v týmu 8 vývojářů za projektové řízení a napsal jsem velkou část modulů ticketingu a HR: kanban, oprávnění, Scrum, Waterfall.",
           hu: "Egy 8 fős csapatban a kilencmodulos **Core3** üzleti platform projektmenedzsmentjének felelőse vagyok, és a ticketing és HR modul nagy részét én írtam: kanban, jogosultságok, Scrum, vízesés.",

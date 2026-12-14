@@ -128,7 +128,8 @@ export function renderCv(locale: Locale, { photo = true } = {}) {
     "% Generated from src/content by src/lib/cv-latex.ts. Do not edit; run `pnpm cv:tex`.",
     "\\documentclass[10pt]{article}",
     "\\input{cv-style}",
-    `\\hypersetup{pdftitle={${tex(`${site.name} - ${t(cv.labels.pdfTitle)}`)}}, pdfauthor={${tex(site.name)}}}`,
+    // The same name, title and site address as every public profile, for tools that read PDF metadata.
+    `\\hypersetup{pdftitle={${tex(`${site.name} - ${t(cv.labels.pdfTitle)}`)}}, pdfauthor={${tex(site.name)}}, pdfsubject={${tex(`${site.headline}, ${home}`)}}, pdfkeywords={${tex(site.stack.join(", "))}}}`,
     "",
     "\\begin{document}",
     "",
