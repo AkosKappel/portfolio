@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getProject } from "../content/projects";
-import { breadcrumbs, person, projectData } from "./structured-data";
+import { breadcrumbs, person, projectData, workHistory } from "./structured-data";
 
 describe("projectData", () => {
   it("describes a project with a repository as source code", () => {
@@ -28,6 +28,12 @@ describe("person", () => {
     const project = getProject("glaucoma-segmentation");
     if (!project) throw new Error("missing project");
     expect(projectData(project, "en", "https://example.com/x").author["@id"]).toBe(person["@id"]);
+  });
+
+  it("has every job as a role, only the current one without an end", () => {
+    expect(workHistory["@id"]).toBe(person["@id"]);
+    expect(workHistory.worksFor.map((role) => role.worksFor.name)).toContain("IGT Systems");
+    expect(workHistory.worksFor.filter((role) => !("endDate" in role))).toHaveLength(1);
   });
 
   it("can be found by the name without accents", () => {

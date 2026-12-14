@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StackTimeline } from "@/components/experience/stack-timeline";
 import { AnchorHeading } from "@/components/ui/anchor-heading";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Page, PageHeader } from "@/components/ui/page";
 import { logoRef, StackList } from "@/components/ui/tech-badge";
 import { hasCaseStudy } from "@/content/case-studies";
@@ -13,6 +14,7 @@ import type { Locale } from "@/i18n/routing";
 import { formatDuration, formatMonth } from "@/lib/format";
 import { alternates } from "@/lib/metadata";
 import { stackTimeline } from "@/lib/stack-timeline";
+import { workHistory } from "@/lib/structured-data";
 
 export async function generateMetadata({
   params,
@@ -43,6 +45,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ex
 
   return (
     <Page>
+      <JsonLd data={workHistory} />
       <PageHeader title={t("title")} lead={t("lead")} />
       <nav aria-label={t("title")} className="-mt-4 mb-12 flex flex-wrap gap-2">
         {jobs.map((job) => (

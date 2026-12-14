@@ -40,6 +40,20 @@ export const person = {
   sameAs: Object.values(profiles),
 };
 
+/** Every job as a role of the same person (schema.org's Role pattern); past roles have an end date. */
+export const workHistory = {
+  "@type": "Person",
+  "@id": personId,
+  name: site.name,
+  worksFor: jobs.map((job) => ({
+    "@type": "EmployeeRole",
+    roleName: job.role,
+    startDate: job.start,
+    ...(job.end ? { endDate: job.end } : {}),
+    worksFor: { "@type": "Organization", name: job.company },
+  })),
+};
+
 /** Code with a public repository is `SoftwareSourceCode`, anything else a `CreativeWork`. */
 export function projectData(project: Project, locale: Locale, url: string) {
   return {
