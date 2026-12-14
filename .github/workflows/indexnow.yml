@@ -1,0 +1,29 @@
+name: IndexNow
+
+# After every production deploy, tell IndexNow search engines (Bing, Yandex, Seznam and others)
+# that the pages may have changed, so they recrawl in minutes instead of days. Vercel reports
+# its deploys to GitHub, which is what triggers this.
+on: deployment_status
+
+permissions: {}
+
+jobs:
+  submit:
+    if: github.event.deployment.environment == 'Production' && github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://akoskappel.dev
+      # Public by design: IndexNow checks that public/<key>.txt on the site contains it.
+      KEY: 3f7b7bd678af668f22b7dc8b88231b71
+    steps:
+      # Sends every URL in the sitemap, every language included, not only the changed ones.
+      # Fine at a few deploys a week; send only URLs with a new lastmod if deploys get frequent.
+      - name: Submit the sitemap URLs
+        run: |
+          curl -fsS "$SITE/sitemap.xml" \
+            | grep -oE "$SITE[^\"<]*" | sort -u \
+            | jq -R . | jq -s --arg key "$KEY" --arg site "$SITE" \
+              '{host: ($site | ltrimstr("https://")), key: $key, keyLocation: "\($site)/\($key).txt", urlList: .}' \
+            | curl -fsS -X POST https://api.indexnow.org/indexnow \
+              -H "Content-Type: application/json; charset=utf-8" --data-binary @- \
+              -o /dev/null -w "IndexNow answered %{http_code}\n"
