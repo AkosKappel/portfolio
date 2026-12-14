@@ -33,6 +33,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { assistantEnabled } from "@/lib/assistant";
 import { formatMonth } from "@/lib/format";
+import { absoluteUrl } from "@/lib/metadata";
 import { person } from "@/lib/structured-data";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -62,7 +63,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <Page>
-      <JsonLd data={person} />
+      <JsonLd
+        data={{ "@type": "ProfilePage", url: absoluteUrl(locale, "/"), mainEntity: person }}
+      />
       <section className="grid items-center gap-10 pt-12 pb-20 sm:pt-20 md:grid-cols-[1fr_auto] md:gap-16">
         <div className="order-2 md:order-1">
           <h1 className="text-5xl font-semibold sm:text-7xl">

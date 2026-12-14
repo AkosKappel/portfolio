@@ -1,5 +1,5 @@
 // Relative imports keep this module loadable in Vitest, which has no "@" alias.
-import { university } from "../content/education";
+import { degrees, university } from "../content/education";
 import { jobs } from "../content/experience";
 import { site } from "../content/site";
 import { skillGroups } from "../content/skills";
@@ -11,16 +11,29 @@ export const personId = new URL("/#person", site.url).toString();
 const currentJob = jobs.find((job) => !job.end);
 const { status: _statusPage, ...profiles } = site.links;
 
+const alumniOf = { "@type": "CollegeOrUniversity", name: university.name.en };
+
 export const person = {
   "@type": "Person",
   "@id": personId,
   name: site.name,
+  // People often type the name without the accent.
+  alternateName: site.name.normalize("NFD").replace(/\p{M}/gu, ""),
+  honorificPrefix: site.title,
+  description: site.intro.en,
   jobTitle: site.headline,
   url: site.url,
   image: new URL("/images/profile.webp", site.url).toString(),
   address: { "@type": "PostalAddress", addressLocality: "Bratislava", addressCountry: "SK" },
   ...(currentJob ? { worksFor: { "@type": "Organization", name: currentJob.company } } : {}),
-  alumniOf: { "@type": "CollegeOrUniversity", name: university.name.en },
+  alumniOf,
+  hasCredential: degrees.map((degree) => ({
+    "@type": "EducationalOccupationalCredential",
+    credentialCategory: "degree",
+    name: `${degree.degree.en}, ${degree.field.en}`,
+    dateCreated: String(degree.end),
+    recognizedBy: alumniOf,
+  })),
   knowsAbout: [...new Set(skillGroups.flatMap((group) => group.skills))],
   knowsLanguage: site.languages.map((language) => language.name.en),
   // Profiles of the same person; the uptime status page is not one.

@@ -30,6 +30,10 @@ describe("person", () => {
     expect(projectData(project, "en", "https://example.com/x").author["@id"]).toBe(person["@id"]);
   });
 
+  it("can be found by the name without accents", () => {
+    expect(person.alternateName).toBe("Akos Kappel");
+  });
+
   it("lists only profiles as sameAs", () => {
     expect(person.sameAs).toContain("https://github.com/AkosKappel");
     expect(person.sameAs.some((url) => url.includes("uptimerobot"))).toBe(false);
