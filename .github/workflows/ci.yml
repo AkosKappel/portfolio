@@ -73,6 +73,10 @@ jobs:
   lighthouse:
     name: lighthouse (${{ matrix.form }} ${{ matrix.shard }})
     runs-on: ubuntu-latest
+    # The chat is on, as in production, so its launcher counts towards the JavaScript budget.
+    env:
+      NEXT_PUBLIC_ASSISTANT_URL: https://assistant.test
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
     strategy:
       fail-fast: false
       matrix:
@@ -84,7 +88,7 @@ jobs:
           - form: desktop
             shard: 2
             config: lighthouserc.json
-            pages: /experience /about /cv/pdf
+            pages: /experience /about /cv/pdf /assistant
           - form: mobile
             shard: 1
             config: lighthouserc.mobile.json
