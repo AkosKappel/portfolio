@@ -37,11 +37,11 @@ export const cv = {
           hu: "Egy 8 fős csapatban a kilencmodulos **Core3** üzleti platform projektmenedzsmentjének felelőse vagyok, és a ticketing és HR modul nagy részét én írtam: kanban, jogosultságok, Scrum, vízesés.",
         },
         {
-          en: "Sped up the slowest Core3 pages after user complaints: opening a project took 2+ s and 300+ queries. Fixed N+1 queries, added caching and background loading.",
-          sk: "Po sťažnostiach používateľov som zrýchlil najpomalšie stránky Core3: otvorenie projektu trvalo 2+ s a 300+ dopytov. Opravil som N+1 dopyty, pridal cache a načítavanie na pozadí.",
-          de: "Die langsamsten Core3-Seiten nach Nutzerbeschwerden beschleunigt: Ein Projekt zu öffnen dauerte 2+ s und 300+ Abfragen. N+1-Abfragen behoben, Caching und Laden im Hintergrund.",
-          cs: "Po stížnostech uživatelů jsem zrychlil nejpomalejší stránky Core3: otevření projektu trvalo 2+ s a 300+ dotazů. Opravil jsem N+1 dotazy, přidal cache a načítání na pozadí.",
-          hu: "Felhasználói panaszok után felgyorsítottam a Core3 leglassabb oldalait: egy projekt megnyitása 2+ s és 300+ lekérdezés volt. N+1 lekérdezések javítása, gyorsítótár, háttérbetöltés.",
+          en: "Sped up the slowest Core3 pages after user complaints: fixed N+1 queries, added caching and background loading. In a benchmark, a project list now loads in 1.3 s instead of 11.8 s.",
+          sk: "Po sťažnostiach používateľov som zrýchlil najpomalšie stránky Core3: opravil som N+1 dopyty, pridal cache a načítavanie na pozadí. V benchmarku sa zoznam projektov načíta za 1,3 s namiesto 11,8 s.",
+          de: "Die langsamsten Core3-Seiten nach Nutzerbeschwerden beschleunigt: N+1-Abfragen behoben, Caching und Laden im Hintergrund ergänzt. Im Benchmark lädt eine Projektliste jetzt in 1,3 s statt 11,8 s.",
+          cs: "Po stížnostech uživatelů jsem zrychlil nejpomalejší stránky Core3: opravil jsem N+1 dotazy, přidal cache a načítání na pozadí. V benchmarku se seznam projektů načte za 1,3 s místo 11,8 s.",
+          hu: "Felhasználói panaszok után felgyorsítottam a Core3 leglassabb oldalait: N+1 lekérdezések javítása, gyorsítótár, háttérbetöltés. Egy mérésben a projektlista 11,8 s helyett 1,3 s alatt töltődik be.",
         },
         {
           en: "Worked on the **WYDO** sports app in Kotlin Multiplatform and its React web app in a team of 3.",
