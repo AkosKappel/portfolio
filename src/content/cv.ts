@@ -120,6 +120,9 @@ export const cv = {
     },
   } as Record<string, { highlights: Text[]; stack: string[] }>,
 
+  /** Skills the site lists but the PDF leaves out. */
+  omittedSkills: ["Azure", "Cloudflare Workers"],
+
   /** Replaces the plain list of a skill group, keyed by `SkillGroup.id`. */
   skillLines: {
     ai: {

@@ -43,13 +43,6 @@ export function skillLevel(skill: string): SkillLevel {
   return skillLevelOf[skill] ?? "comfortable";
 }
 
-/** Skills the site lists but the CV page and the PDFs leave out. */
-const notOnCv = new Set(["Azure", "Cloudflare Workers"]);
-
-export function cvSkills(group: SkillGroup) {
-  return group.skills.filter((skill) => !notOnCv.has(skill));
-}
-
 /** Grouped by area, the same way as on the CV. Logos come from `src/lib/tech-icons.ts`. */
 export const skillGroups: SkillGroup[] = [
   {

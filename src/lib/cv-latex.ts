@@ -4,7 +4,7 @@ import { degrees, university } from "../content/education";
 import { jobs } from "../content/experience";
 import { getProject } from "../content/projects";
 import { site } from "../content/site";
-import { cvSkills, skillGroups } from "../content/skills";
+import { skillGroups } from "../content/skills";
 import { formatMonth } from "./format";
 
 /** Escapes LaTeX special characters, then turns `**text**` into bold. */
@@ -92,7 +92,8 @@ export function renderCv(locale: Locale, { photo = true } = {}) {
   const skills = [
     ...skillGroups.map((group) => {
       const line = cv.skillLines[group.id];
-      return `  \\skillrow{${tex(t(group.name))}}{${tex(line ? t(line) : cvSkills(group).join(", "))}}`;
+      const listed = group.skills.filter((skill) => !cv.omittedSkills.includes(skill));
+      return `  \\skillrow{${tex(t(group.name))}}{${tex(line ? t(line) : listed.join(", "))}}`;
     }),
     `  \\skillrow{${tex(t(cv.labels.practices))}}{${tex(t(cv.practices))}}`,
     `  \\skillrow{${tex(t(cv.labels.languages))}}{${tex(languages)}}`,
