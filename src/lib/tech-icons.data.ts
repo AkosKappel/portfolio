@@ -516,6 +516,7 @@ export const techIcons: Record<string, TechIcon> = {
 /** Official sites of technologies without a Simple Icons logo, or that share another entry's logo. */
 export const techLinks: Record<string, string> = {
   Albumentations: "https://albumentations.ai",
+  Azure: "https://azure.microsoft.com",
   "C#": "https://learn.microsoft.com/en-us/dotnet/csharp/",
   Canvas: "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
   "Claude API": "https://www.anthropic.com/api",

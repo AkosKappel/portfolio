@@ -36,7 +36,7 @@ import { degrees, secondarySchool, university } from "@/content/education";
 import { jobs } from "@/content/experience";
 import { featuredProjects, projects } from "@/content/projects";
 import { site } from "@/content/site";
-import { practices, skillGroups } from "@/content/skills";
+import { cvSkills, practices, skillGroups } from "@/content/skills";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -300,7 +300,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
                       {pick(group.name, locale)}
                     </h3>
                     <ul className="mt-3 flex flex-wrap gap-1.5">
-                      {group.skills.map((skill) => (
+                      {cvSkills(group).map((skill) => (
                         <li
                           key={skill}
                           className="inline-flex items-center gap-1.5 rounded-md border border-line bg-paper px-2 py-1 text-sm"

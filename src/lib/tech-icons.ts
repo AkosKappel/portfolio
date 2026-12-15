@@ -3,6 +3,8 @@ import { type TechIcon, techIcons, techLinks } from "./tech-icons.data";
 /** Logos whose brand is not in Simple Icons, kept as files in public/icons. */
 const imageIcons: Record<string, string> = {
   Albumentations: "/icons/albumentations.svg",
+  // Devicon (MIT).
+  Azure: "/icons/azure.svg",
   "C#": "/icons/csharp.svg",
   CrowdSec: "/icons/crowdsec.svg",
   FastMCP: "/icons/fastmcp.svg",
