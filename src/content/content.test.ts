@@ -12,7 +12,7 @@ import { techIcon, techUrl } from "../lib/tech-icons";
 import { caseStudies, getCaseStudy } from "./case-studies";
 import { cv } from "./cv";
 import { jobs } from "./experience";
-import { projects } from "./projects";
+import { allProjects, projects } from "./projects";
 import { site } from "./site";
 import { skillGroups, skillLevelOf } from "./skills";
 
@@ -152,10 +152,16 @@ describe("skills", () => {
     for (const skill of Object.keys(skillLevelOf)) expect(skills, skill).toContain(skill);
   });
 
-  it("mostly have logos", () => {
-    const skills = skillGroups.flatMap((group) => group.skills);
-    const withoutLogo = skills.filter((skill) => !techIcon(skill));
-    expect(withoutLogo).toEqual(["MSSQL"]);
+  it("have a logo for every skill, stack item and version", () => {
+    const names = [
+      ...skillGroups.flatMap((group) => group.skills),
+      ...allProjects.flatMap((project) => [
+        ...project.stack,
+        ...(project.versions ?? []).map((version) => version.replace(/\s[\d.]+$/, "")),
+      ]),
+    ];
+    // Recharts has only a wordmark, which is unreadable at this size.
+    expect([...new Set(names.filter((name) => !techIcon(name)))]).toEqual(["Recharts"]);
   });
 
   it("link every skill, stack item and version to its official site", () => {

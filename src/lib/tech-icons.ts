@@ -2,15 +2,29 @@ import { type TechIcon, techIcons, techLinks } from "./tech-icons.data";
 
 /** Logos whose brand is not in Simple Icons, kept as files in public/icons. */
 const imageIcons: Record<string, string> = {
+  Albumentations: "/icons/albumentations.svg",
   "C#": "/icons/csharp.svg",
+  CrowdSec: "/icons/crowdsec.svg",
+  FastMCP: "/icons/fastmcp.svg",
+  GoAccess: "/icons/goaccess.svg",
   // Devicon's coffee cup (MIT): the Simple Icons "Java" glyph is not recognisable as Java.
   Java: "/icons/java.svg",
   Matplotlib: "/icons/matplotlib.svg",
+  // Devicon (MIT).
+  MSSQL: "/icons/mssql.svg",
+  "Open-Meteo": "/icons/open-meteo.webp",
+  Paraglide: "/icons/paraglide.webp",
   Playwright: "/icons/playwright.svg",
+  // WebP where the SVG is about 100 KB, too much for a small logo.
+  PostGIS: "/icons/postgis.webp",
   PowerSync: "/icons/powersync.svg",
   // The Simple Icons glyph in the official blue and yellow: one colour loses the second snake.
   Python: "/icons/python.svg",
   "React Aria": "/icons/react-aria.svg",
+  UptimeRobot: "/icons/uptimerobot.svg",
+  // Lobe Icons (MIT).
+  "Workers AI": "/icons/workers-ai.svg",
+  Zustand: "/icons/zustand.webp",
 };
 
 /** Names used in versions and architecture steps that share another entry's logo. */
@@ -31,6 +45,20 @@ const aliases: Record<string, string> = {
   "Claude API": "Claude Code",
   Codex: "OpenAI",
   Canvas: "HTML",
+  "Cloudflare Tunnel": "Cloudflare",
+  "Cloudflare Worker": "Cloudflare Workers",
+  "Tunnel connector": "Cloudflare",
+  Turnstile: "Cloudflare",
+  Wrangler: "Cloudflare Workers",
+  "SvelteKit server": "Svelte",
+  "Python service": "Python",
+  "Laravel Nova CMS": "Laravel Nova",
+  "GitLab pipeline": "GitLab CI",
+  "Vite and prerender": "Vite",
+  "React back office": "React",
+  "Express API": "Express",
+  "SQL Server": "MSSQL",
+  "Airflow download": "Airflow",
 };
 
 export type ResolvedIcon =
