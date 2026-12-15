@@ -30,11 +30,11 @@ export const cv = {
     "igt-systems": {
       highlights: [
         {
-          en: "Own project management in **Core3**, a nine-module business platform, and wrote large parts of its ticketing and HR modules in a team of 8: kanban, permissions, Scrum, Waterfall.",
-          sk: "V **Core3** v tíme 8 ľudí riešim projektové riadenie, napísal som veľkú časť ticketingu a HR: kanban, Scrum, Waterfall.",
-          de: "Im Team von 8 verantwortlich für das Projektmanagement von **Core3**, einer Unternehmensplattform mit neun Modulen, und große Teile der Module Ticketing und HR geschrieben: Kanban, Berechtigungen, Scrum, Wasserfall.",
-          cs: "Ve firemní platformě **Core3** s devíti moduly odpovídám v týmu 8 vývojářů za projektové řízení a napsal jsem velkou část modulů ticketingu a HR: kanban, oprávnění, Scrum, Waterfall.",
-          hu: "Egy 8 fős csapatban a kilencmodulos **Core3** üzleti platform projektmenedzsmentjének felelőse vagyok, és a ticketing és HR modul nagy részét én írtam: kanban, jogosultságok, Scrum, vízesés.",
+          en: "Responsible for the project management module of **Core3**, a nine-module business platform, in a team of 8 (kanban, permissions, Scrum, Waterfall). Wrote large parts of its ticketing and HR modules.",
+          sk: "Vo firemnej platforme **Core3** zodpovedám v tíme 8 ľudí za modul projektov a napísal som veľkú časť ticketingu a HR.",
+          de: "Im Team von 8 verantwortlich für das Projektmanagement-Modul von **Core3**, einer Unternehmensplattform mit neun Modulen (Kanban, Berechtigungen, Scrum, Wasserfall). Große Teile der Module Ticketing und HR geschrieben.",
+          cs: "Ve firemní platformě **Core3** s devíti moduly odpovídám v týmu 8 vývojářů za modul projektového řízení (kanban, oprávnění, Scrum, Waterfall) a napsal jsem velkou část modulů ticketingu a HR.",
+          hu: "Egy 8 fős csapatban a kilencmodulos **Core3** üzleti platform projektmenedzsment-moduljának felelőse vagyok (kanban, jogosultságok, Scrum, vízesés), és a ticketing és HR modul nagy részét én írtam.",
         },
         {
           en: "Sped up the slowest Core3 pages after user complaints: fixed N+1 queries, added caching and background loading. In a benchmark, a project list now loads in 1.3 s instead of 11.8 s.",
