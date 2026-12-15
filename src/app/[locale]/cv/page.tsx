@@ -192,11 +192,8 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
 
           <CvSection id="profile" title={t("profile")} anchor={anchor} icon={UserRound}>
             <p className="text-lg">{pick(site.intro, locale)}</p>
-            {site.about[0].paragraphs.map((paragraph) => (
-              <p key={paragraph.en} className="mt-3 text-muted">
-                {pick(paragraph, locale)}
-              </p>
-            ))}
+            {/* Only the first paragraph: the second one repeats what the intro says about AI agents. */}
+            <p className="mt-3 text-muted">{pick(site.about[0].paragraphs[0], locale)}</p>
             <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {facts.map((fact) => (
                 <div key={fact.label} className="rounded-xl border border-line bg-surface p-4">
