@@ -20,6 +20,7 @@ import { portfolioMcp } from "./portfolio-mcp";
 import { sketchbook } from "./sketchbook";
 import { skysense } from "./skysense";
 import { smarttechEShop } from "./smarttech-e-shop";
+import { urly } from "./urly";
 import { wacMicrofrontends } from "./wac-microfrontends";
 
 /** Order is the "Recommended" order on the projects page. */
@@ -38,6 +39,7 @@ export const projects: Project[] = [
   pokedex,
   oasis,
   smarttechEShop,
+  urly,
   glaucomaSegmentation,
   sketchbook,
   adventOfCode,
