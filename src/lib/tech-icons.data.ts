@@ -533,6 +533,7 @@ export const techLinks: Record<string, string> = {
   MSSQL: "https://www.microsoft.com/en-us/sql-server",
   "OpenAI API": "https://platform.openai.com",
   Paraglide: "https://inlang.com/m/gerre34r/library-inlang-paraglideJs",
+  pgvector: "https://github.com/pgvector/pgvector",
   Playwright: "https://playwright.dev",
   PostGIS: "https://postgis.net",
   PowerSync: "https://www.powersync.com",

@@ -44,6 +44,8 @@ const aliases: Record<string, string> = {
   "TanStack Form": "TanStack",
   "OpenAI API": "OpenAI",
   "Pydantic AI": "Pydantic",
+  // The extension has no logo of its own.
+  pgvector: "PostgreSQL",
   "Claude API": "Claude Code",
   Codex: "OpenAI",
   Canvas: "HTML",

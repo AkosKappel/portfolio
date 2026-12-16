@@ -12,6 +12,7 @@ import { iridescent } from "./iridescent";
 import { modernFashionStore } from "./modern-fashion-store";
 import { oasis } from "./oasis";
 import { oriel } from "./oriel";
+import { paragraf } from "./paragraf";
 import { petguide } from "./petguide";
 import { pokedex } from "./pokedex";
 import { portfolioAssistant } from "./portfolio-assistant";
@@ -26,6 +27,7 @@ export const projects: Project[] = [
   skysense,
   portfolioAssistant,
   portfolioMcp,
+  paragraf,
   feastFinder,
   modernFashionStore,
   budgetMaster,
