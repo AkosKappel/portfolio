@@ -457,7 +457,7 @@
         "id": "agents",
         "title": "AI ágensekkel készült",
         "paragraphs": [
-          "Ezt az oldalt AI kódoló ágensekkel mint eszközzel építem. A kódot a modell írja, de hogy elég jó-e, azt a köré épített keret dönti el: leírt szabályok, egy backlog, amely őrzi az állapotot, ellenőrzések minden változtatásnál és a saját review-m."
+          "Ezt az oldalt AI kódoló ágensekkel mint eszközzel építem. A kódot a modell írja, de hogy elég jó-e, azt a harness, vagyis a köré épített keret dönti el: leírt szabályok, egy backlog, amely őrzi az állapotot, ellenőrzések minden változtatásnál és a saját review-m."
         ]
       },
       {

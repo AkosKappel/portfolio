@@ -457,7 +457,7 @@
         "id": "agents",
         "title": "Built with AI agents",
         "paragraphs": [
-          "I build this site with AI coding agents as a tool. The model writes code, but the setup around it decides whether that code is good enough: written rules, a backlog that keeps the state, checks on every change and my own review."
+          "I build this site with AI coding agents as a tool. The model writes code, but the harness around it decides whether that code is good enough: written rules, a backlog that keeps the state, checks on every change and my own review."
         ]
       },
       {

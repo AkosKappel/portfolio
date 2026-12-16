@@ -457,7 +457,7 @@
         "id": "agents",
         "title": "Vytvořeno s AI agenty",
         "paragraphs": [
-          "Tento web vytvářím s AI agenty jako nástrojem. Kód píše model, ale jestli je dost dobrý, rozhoduje prostředí kolem něj: sepsaná pravidla, backlog, který drží stav, kontroly u každé změny a moje vlastní review."
+          "Tento web vytvářím s AI agenty jako nástrojem. Kód píše model, ale jestli je dost dobrý, rozhoduje harness, tedy prostředí kolem něj: sepsaná pravidla, backlog, který drží stav, kontroly u každé změny a moje vlastní review."
         ]
       },
       {

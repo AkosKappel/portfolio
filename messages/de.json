@@ -457,7 +457,7 @@
         "id": "agents",
         "title": "Mit KI-Agenten gebaut",
         "paragraphs": [
-          "Ich baue diese Website mit KI-Coding-Agenten als Werkzeug. Den Code schreibt das Modell, ob er gut genug ist, entscheidet aber der Rahmen darum: schriftliche Regeln, ein Backlog, der den Stand hält, Prüfungen bei jeder Änderung und mein eigenes Review."
+          "Ich baue diese Website mit KI-Coding-Agenten als Werkzeug. Den Code schreibt das Modell, ob er gut genug ist, entscheidet aber der Harness, also der Rahmen darum: schriftliche Regeln, ein Backlog, der den Stand hält, Prüfungen bei jeder Änderung und mein eigenes Review."
         ]
       },
       {

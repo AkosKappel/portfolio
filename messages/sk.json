@@ -457,7 +457,7 @@
         "id": "agents",
         "title": "Vytvorené s AI agentmi",
         "paragraphs": [
-          "Túto stránku vytváram s AI agentmi ako nástrojom. Kód píše model, ale či je dosť dobrý, rozhoduje prostredie okolo neho: spísané pravidlá, backlog, ktorý drží stav, kontroly pri každej zmene a moje vlastné review."
+          "Túto stránku vytváram s AI agentmi ako nástrojom. Kód píše model, ale či je dosť dobrý, rozhoduje harness, teda prostredie okolo neho: spísané pravidlá, backlog, ktorý drží stav, kontroly pri každej zmene a moje vlastné review."
         ]
       },
       {
