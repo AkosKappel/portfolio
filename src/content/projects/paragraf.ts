@@ -273,4 +273,5 @@ export const paragraf: Project = {
     "OpenTelemetry",
     "Docker",
   ],
+  repoUrl: "https://github.com/AkosKappel/Paragraf",
 };
