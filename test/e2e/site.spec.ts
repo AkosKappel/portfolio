@@ -109,6 +109,7 @@ test("area filter and table view sort projects", async ({ page }) => {
     "BudgetMaster",
     "Portfolio Assistant",
     "Portfolio MCP",
+    "Paragraf",
   ]);
   await expect(page).toHaveURL(/area=ai/);
 });
