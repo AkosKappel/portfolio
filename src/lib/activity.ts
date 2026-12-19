@@ -131,6 +131,19 @@ export function summarize(
 }
 
 /** Contributions per calendar year for the selected sources and type. */
+/** Every source over the 12 months up to the last refresh, as the home page shows it. */
+export function lastTwelveMonths(data: ActivityData) {
+  const end = data.generatedAt;
+  const start = addDays(end, -364);
+  const summary = summarize(
+    data,
+    data.sources.map((source) => source.id),
+    start,
+    end,
+  );
+  return { start, end, summary };
+}
+
 export function yearTotals(data: ActivityData, sourceIds: string[], category: Category | null) {
   const totals = new Map<number, number>();
   for (const [date, sources] of Object.entries(data.days)) {

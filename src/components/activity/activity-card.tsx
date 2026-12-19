@@ -3,28 +3,14 @@ import { getTranslations } from "next-intl/server";
 import activity from "@/content/activity.json";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import {
-  type ActivityData,
-  addDays,
-  calendarWeeks,
-  level,
-  shades,
-  summarize,
-} from "@/lib/activity";
+import { type ActivityData, calendarWeeks, lastTwelveMonths, level, shades } from "@/lib/activity";
 
 const data = activity as ActivityData;
 
 /** The last 12 months of the activity calendar, for the home page. */
 export async function ActivityCard({ locale }: { locale: Locale }) {
   const t = await getTranslations("activity.card");
-  const end = data.generatedAt;
-  const start = addDays(end, -364);
-  const summary = summarize(
-    data,
-    data.sources.map((source) => source.id),
-    start,
-    end,
-  );
+  const { start, end, summary } = lastTwelveMonths(data);
   const weeks = calendarWeeks(start, end);
 
   return (

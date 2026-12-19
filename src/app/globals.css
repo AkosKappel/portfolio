@@ -386,8 +386,8 @@
 /*
   The numbers in the stat row on the home page count up as they scroll into view.
   The real number stays in the text, only made transparent, so screen readers, crawlers
-  and browsers without scroll timelines get it as is; the counter is drawn over it and
-  ends on the same value once the card is fully in view.
+  and browsers without scroll timelines get it as is; the counter is drawn over it while
+  the card scrolls in.
 */
 @property --count {
   syntax: "<integer>";
@@ -410,14 +410,21 @@
       animation-range: entry 0% entry 100%;
     }
 
-    .stat-count > span {
+    /*
+      A counter cannot group digits, so once the card is fully in view the formatted
+      number ("4,683", "4 683") takes over from the counter.
+    */
+    .stat-count > span,
+    .stat-count::before {
       grid-area: 1 / 1;
-      color: transparent;
+      animation: stat-swap step-end both;
+      animation-timeline: --stat-card;
+      animation-range: entry 0% entry 100%;
     }
 
     .stat-count::before {
-      grid-area: 1 / 1;
       content: counter(count) / "";
+      animation-name: stat-swap-out;
     }
   }
 }
@@ -425,6 +432,18 @@
 @keyframes count {
   to {
     --count: var(--to);
+  }
+}
+
+@keyframes stat-swap {
+  from {
+    color: transparent;
+  }
+}
+
+@keyframes stat-swap-out {
+  to {
+    color: transparent;
   }
 }
 

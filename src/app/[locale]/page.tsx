@@ -4,6 +4,7 @@ import {
   Building2,
   Clock,
   FolderOpen,
+  GitCommitHorizontal,
   Globe,
   Languages,
   Mail,
@@ -26,6 +27,7 @@ import { EmailLink } from "@/components/ui/email-link";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Page } from "@/components/ui/page";
 import { CardStack, StackList, TechLogo } from "@/components/ui/tech-badge";
+import activity from "@/content/activity.json";
 import { hasCaseStudy } from "@/content/case-studies";
 import { experienceYears, jobs } from "@/content/experience";
 import { allProjects, featuredProjects } from "@/content/projects";
@@ -34,6 +36,7 @@ import { skillGroups } from "@/content/skills";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { type ActivityData, lastTwelveMonths } from "@/lib/activity";
 import { assistantEnabled } from "@/lib/assistant";
 import { formatMonth } from "@/lib/format";
 import { absoluteUrl } from "@/lib/metadata";
@@ -69,7 +72,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       value: allProjects.filter((project) => project.liveUrl).length,
       label: t("stats.liveDemos"),
     },
-    { icon: Languages, value: routing.locales.length, label: t("stats.languages") },
+    {
+      icon: GitCommitHorizontal,
+      value: lastTwelveMonths(activity as ActivityData).summary.total,
+      label: t("stats.contributions"),
+    },
   ];
   const otherSkills = [...new Set(skillGroups.flatMap((group) => group.skills))].filter(
     (skill) => !mainStack.has(skill),
@@ -223,6 +230,28 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </section>
       ) : null}
 
+      <section aria-label={t("stats.label")} className="mb-14">
+        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {stats.map(({ icon: Icon, value, suffix, label }) => (
+            <div
+              key={label}
+              className="stat-card reveal flex flex-col-reverse justify-end gap-2 rounded-2xl border border-line bg-surface p-5 sm:p-6"
+            >
+              <dt className="text-muted">{label}</dt>
+              <dd className="flex items-center gap-3 font-display text-4xl font-semibold tabular-nums sm:text-5xl">
+                <Icon aria-hidden size={28} className="shrink-0 text-accent" />
+                <span>
+                  <span className="stat-count" style={{ "--to": value } as CSSProperties}>
+                    <span>{new Intl.NumberFormat(locale).format(value)}</span>
+                  </span>
+                  {suffix}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <section aria-labelledby="selected-work" className="border-t border-line pt-14">
         <div className="flex items-end justify-between gap-6">
           <h2 id="selected-work" className="text-3xl font-semibold sm:text-4xl">
@@ -248,28 +277,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-label={t("stats.label")} className="mt-16">
-        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {stats.map(({ icon: Icon, value, suffix, label }) => (
-            <div
-              key={label}
-              className="stat-card reveal flex flex-col-reverse justify-end gap-2 rounded-2xl border border-line bg-surface p-5 sm:p-6"
-            >
-              <dt className="text-muted">{label}</dt>
-              <dd className="flex items-center gap-3 font-display text-4xl font-semibold tabular-nums sm:text-5xl">
-                <Icon aria-hidden size={28} className="shrink-0 text-accent" />
-                <span>
-                  <span className="stat-count" style={{ "--to": value } as CSSProperties}>
-                    <span>{value}</span>
-                  </span>
-                  {suffix}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section aria-labelledby="workflow" className="mt-24 border-t border-line pt-14">
