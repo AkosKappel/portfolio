@@ -93,10 +93,10 @@
   "home": {
     "stats": {
       "label": "At a glance",
-      "years": "Years of experience",
-      "projects": "Projects on this site",
-      "liveDemos": "Live demos",
-      "contributions": "Contributions in the last 12 months"
+      "years": "{count, plural, one {Year} other {Years}} of experience",
+      "projects": "{count, plural, one {Project} other {Projects}} on this site",
+      "liveDemos": "{count, plural, one {Live demo} other {Live demos}}",
+      "contributions": "{count, plural, one {Contribution} other {Contributions}} in the last 12 months"
     },
     "openTo": "Open to",
     "remoteWork": "Remote work",

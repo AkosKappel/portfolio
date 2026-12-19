@@ -93,10 +93,10 @@
   "home": {
     "stats": {
       "label": "Auf einen Blick",
-      "years": "Jahre Berufserfahrung",
-      "projects": "Projekte auf dieser Website",
-      "liveDemos": "Live-Demos",
-      "contributions": "Beiträge in den letzten 12 Monaten"
+      "years": "{count, plural, one {Jahr} other {Jahre}} Berufserfahrung",
+      "projects": "{count, plural, one {Projekt} other {Projekte}} auf dieser Website",
+      "liveDemos": "{count, plural, one {Live-Demo} other {Live-Demos}}",
+      "contributions": "{count, plural, one {Beitrag} other {Beiträge}} in den letzten 12 Monaten"
     },
     "openTo": "Offen für",
     "remoteWork": "Remote-Arbeit",

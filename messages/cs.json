@@ -93,10 +93,10 @@
   "home": {
     "stats": {
       "label": "Ve zkratce",
-      "years": "Roky praxe",
-      "projects": "Projekty na tomto webu",
-      "liveDemos": "Živá dema",
-      "contributions": "Příspěvky za posledních 12 měsíců"
+      "years": "{count, plural, one {Rok} few {Roky} other {Let}} praxe",
+      "projects": "{count, plural, one {Projekt} few {Projekty} other {Projektů}} na tomto webu",
+      "liveDemos": "{count, plural, one {Živé demo} few {Živá dema} other {Živých dem}}",
+      "contributions": "{count, plural, one {Příspěvek} few {Příspěvky} other {Příspěvků}} za posledních 12 měsíců"
     },
     "openTo": "Mám zájem o",
     "remoteWork": "Práci na dálku",

@@ -1,5 +1,6 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import cs from "../../messages/cs.json";
 import de from "../../messages/de.json";
@@ -147,6 +148,44 @@ describe("messages", () => {
   it("have the same keys in every language", () => {
     for (const messages of [sk, de, cs, hu]) expect(keys(messages).sort()).toEqual(keys(en).sort());
   });
+
+  // The stat labels sit under their number and read as one phrase with it.
+  it.each([
+    [
+      "en",
+      en,
+      ["Year of experience", "Years of experience", "Years of experience", "Projects on this site"],
+    ],
+    ["sk", sk, ["Rok praxe", "Roky praxe", "Rokov praxe", "Projektov na tomto webe"]],
+    [
+      "de",
+      de,
+      [
+        "Jahr Berufserfahrung",
+        "Jahre Berufserfahrung",
+        "Jahre Berufserfahrung",
+        "Projekte auf dieser Website",
+      ],
+    ],
+    ["cs", cs, ["Rok praxe", "Roky praxe", "Let praxe", "Projektů na tomto webu"]],
+    [
+      "hu",
+      hu,
+      [
+        "Év szakmai tapasztalat",
+        "Év szakmai tapasztalat",
+        "Év szakmai tapasztalat",
+        "Projekt ezen az oldalon",
+      ],
+    ],
+  ] as const)(
+    "give the stat labels the plural form of their number in %s",
+    (locale, messages, expected) => {
+      const t = createTranslator({ locale, messages, namespace: "home.stats" });
+      expect([1, 3, 5].map((count) => t("years", { count }))).toEqual(expected.slice(0, 3));
+      expect(t("projects", { count: 28 })).toBe(expected[3]);
+    },
+  );
 });
 
 describe("skills", () => {

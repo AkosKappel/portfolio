@@ -64,18 +64,28 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     .join(" · ");
   const mainStack = new Set<string>(site.stack);
   // Counted from the content, so the numbers stay true as projects and years are added.
+  const years = experienceYears();
+  const projectCount = allProjects.length;
+  const liveDemos = allProjects.filter((project) => project.liveUrl).length;
+  const contributions = lastTwelveMonths(activity as ActivityData).summary.total;
+  // Each label follows its number's plural form, so it reads as one phrase ("28 projektov").
   const stats = [
-    { icon: Briefcase, value: experienceYears(), suffix: "+", label: t("stats.years") },
-    { icon: FolderOpen, value: allProjects.length, label: t("stats.projects") },
     {
-      icon: Rocket,
-      value: allProjects.filter((project) => project.liveUrl).length,
-      label: t("stats.liveDemos"),
+      icon: Briefcase,
+      value: years,
+      suffix: "+",
+      label: t("stats.years", { count: years }),
     },
     {
+      icon: FolderOpen,
+      value: projectCount,
+      label: t("stats.projects", { count: projectCount }),
+    },
+    { icon: Rocket, value: liveDemos, label: t("stats.liveDemos", { count: liveDemos }) },
+    {
       icon: GitCommitHorizontal,
-      value: lastTwelveMonths(activity as ActivityData).summary.total,
-      label: t("stats.contributions"),
+      value: contributions,
+      label: t("stats.contributions", { count: contributions }),
     },
   ];
   const otherSkills = [...new Set(skillGroups.flatMap((group) => group.skills))].filter(
