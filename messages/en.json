@@ -91,6 +91,13 @@
     "status": "Project status"
   },
   "home": {
+    "stats": {
+      "label": "At a glance",
+      "years": "Years of experience",
+      "projects": "Projects on this site",
+      "liveDemos": "Live demos",
+      "languages": "Site languages"
+    },
     "openTo": "Open to",
     "remoteWork": "Remote work",
     "hybridEu": "Hybrid roles in the EU",

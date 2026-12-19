@@ -384,6 +384,51 @@
 }
 
 /*
+  The numbers in the stat row on the home page count up as they scroll into view.
+  The real number stays in the text, only made transparent, so screen readers, crawlers
+  and browsers without scroll timelines get it as is; the counter is drawn over it and
+  ends on the same value once the card is fully in view.
+*/
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* The count follows the whole card, not the number, which is in view well before the card is. */
+    .stat-card {
+      view-timeline-name: --stat-card;
+    }
+
+    .stat-count {
+      display: inline-grid;
+      counter-reset: count var(--count);
+      animation: count linear both;
+      animation-timeline: --stat-card;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .stat-count > span {
+      grid-area: 1 / 1;
+      color: transparent;
+    }
+
+    .stat-count::before {
+      grid-area: 1 / 1;
+      content: counter(count) / "";
+    }
+  }
+}
+
+@keyframes count {
+  to {
+    --count: var(--to);
+  }
+}
+
+/*
   The workflow walkthrough on the home page. Every animation only runs from a start
   state to the element's normal look, so without motion each scene is simply complete.
   The progress line drives the auto-advance and is not drawn at all with reduced motion.

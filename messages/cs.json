@@ -91,6 +91,13 @@
     "status": "Stav projektů"
   },
   "home": {
+    "stats": {
+      "label": "Ve zkratce",
+      "years": "Roky praxe",
+      "projects": "Projekty na tomto webu",
+      "liveDemos": "Živé ukázky",
+      "languages": "Jazyky webu"
+    },
     "openTo": "Mám zájem o",
     "remoteWork": "Práci na dálku",
     "hybridEu": "Hybridní práci v EU",

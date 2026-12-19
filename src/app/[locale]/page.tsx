@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Briefcase,
   Building2,
   Clock,
   FolderOpen,
@@ -9,12 +10,14 @@ import {
   MapPin,
   MessageCircle,
   Plane,
+  Rocket,
   Sparkles,
 } from "lucide-react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { CSSProperties } from "react";
 import { ActivityCard } from "@/components/activity/activity-card";
 import { WorkflowShowcase } from "@/components/home/workflow-showcase";
 import { ProjectCard } from "@/components/projects/project-card";
@@ -24,8 +27,8 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { Page } from "@/components/ui/page";
 import { CardStack, StackList, TechLogo } from "@/components/ui/tech-badge";
 import { hasCaseStudy } from "@/content/case-studies";
-import { jobs } from "@/content/experience";
-import { featuredProjects } from "@/content/projects";
+import { experienceYears, jobs } from "@/content/experience";
+import { allProjects, featuredProjects } from "@/content/projects";
 import { site } from "@/content/site";
 import { skillGroups } from "@/content/skills";
 import { pick } from "@/content/types";
@@ -57,6 +60,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     })
     .join(" · ");
   const mainStack = new Set<string>(site.stack);
+  // Counted from the content, so the numbers stay true as projects and years are added.
+  const stats = [
+    { icon: Briefcase, value: experienceYears(), suffix: "+", label: t("stats.years") },
+    { icon: FolderOpen, value: allProjects.length, label: t("stats.projects") },
+    {
+      icon: Rocket,
+      value: allProjects.filter((project) => project.liveUrl).length,
+      label: t("stats.liveDemos"),
+    },
+    { icon: Languages, value: routing.locales.length, label: t("stats.languages") },
+  ];
   const otherSkills = [...new Set(skillGroups.flatMap((group) => group.skills))].filter(
     (skill) => !mainStack.has(skill),
   );
@@ -234,6 +248,28 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-label={t("stats.label")} className="mt-16">
+        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {stats.map(({ icon: Icon, value, suffix, label }) => (
+            <div
+              key={label}
+              className="stat-card reveal flex flex-col-reverse justify-end gap-2 rounded-2xl border border-line bg-surface p-5 sm:p-6"
+            >
+              <dt className="text-muted">{label}</dt>
+              <dd className="flex items-center gap-3 font-display text-4xl font-semibold tabular-nums sm:text-5xl">
+                <Icon aria-hidden size={28} className="shrink-0 text-accent" />
+                <span>
+                  <span className="stat-count" style={{ "--to": value } as CSSProperties}>
+                    <span>{value}</span>
+                  </span>
+                  {suffix}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section aria-labelledby="workflow" className="mt-24 border-t border-line pt-14">

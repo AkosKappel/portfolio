@@ -11,7 +11,7 @@ import { formatMonth, monthsBetween, yearRange } from "../lib/format";
 import { techIcon, techUrl } from "../lib/tech-icons";
 import { caseStudies, getCaseStudy } from "./case-studies";
 import { cv } from "./cv";
-import { jobs } from "./experience";
+import { experienceYears, jobs } from "./experience";
 import { allProjects, projects } from "./projects";
 import { site } from "./site";
 import { skillGroups, skillLevelOf } from "./skills";
@@ -95,10 +95,18 @@ describe("experience", () => {
 
   // Fails once a year passes, as a reminder to raise the "N+ years" in the intro and the CV.
   it("matches the years of experience in the intro and the CV", () => {
-    const thisMonth = new Date().toISOString().slice(0, 7);
-    const years = Math.floor((monthsBetween(jobs.at(-1)?.start ?? thisMonth, thisMonth) - 1) / 12);
+    const years = experienceYears();
     expect(site.intro.en).toContain(`${years}+ years`);
     expect(cv.profile.en).toContain(`${years}+ years`);
+  });
+
+  it("counts a year of experience only once it is complete", () => {
+    const firstStart = jobs.at(-1)?.start ?? "";
+    const [year, month] = firstStart.split("-").map(Number);
+    const anniversary = new Date(Date.UTC(year + 1, month - 1, 15));
+    const monthBefore = new Date(Date.UTC(year + 1, month - 2, 15));
+    expect(experienceYears(monthBefore)).toBe(0);
+    expect(experienceYears(anniversary)).toBe(1);
   });
 });
 

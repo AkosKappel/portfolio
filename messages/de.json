@@ -91,6 +91,13 @@
     "status": "Projektstatus"
   },
   "home": {
+    "stats": {
+      "label": "Auf einen Blick",
+      "years": "Jahre Berufserfahrung",
+      "projects": "Projekte auf dieser Website",
+      "liveDemos": "Live-Demos",
+      "languages": "Sprachen der Website"
+    },
     "openTo": "Offen für",
     "remoteWork": "Remote-Arbeit",
     "hybridEu": "Hybride Stellen in der EU",

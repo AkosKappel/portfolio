@@ -1,3 +1,4 @@
+import { monthsBetween } from "../lib/format";
 import type { Job, Text } from "./types";
 
 const same = (name: string): Text => ({ en: name, sk: name, de: name, cs: name, hu: name });
@@ -674,3 +675,10 @@ export const jobs: Job[] = [
     ],
   },
 ];
+
+/** Full years since the first job started, shown as "N+ years". */
+export function experienceYears(today = new Date()) {
+  const thisMonth = today.toISOString().slice(0, 7);
+  const firstStart = jobs.at(-1)?.start ?? thisMonth;
+  return Math.floor((monthsBetween(firstStart, thisMonth) - 1) / 12);
+}

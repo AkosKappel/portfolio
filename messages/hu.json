@@ -91,6 +91,13 @@
     "status": "Projektek állapota"
   },
   "home": {
+    "stats": {
+      "label": "Röviden",
+      "years": "Év szakmai tapasztalat",
+      "projects": "Projekt ezen az oldalon",
+      "liveDemos": "Élő demó",
+      "languages": "Nyelven olvasható az oldal"
+    },
     "openTo": "Nyitott vagyok",
     "remoteWork": "Távmunkára",
     "hybridEu": "Hibrid munkára az EU-ban",

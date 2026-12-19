@@ -26,7 +26,7 @@ Personal website of Ákos Kappel, full-stack software engineer: projects and wor
 - Command palette (Ctrl+K or ⌘K, or the search button) to jump to any page, project or section, switch theme or language and copy the e-mail; it loads on first use
 - A `/terminal` page that browses the same content from a command line (`help`, `whoami`, `ls projects`, `open <name>`), with Tab completion and history
 - Live status of every deployed demo (home server, Vercel, GitHub Pages) on its project page, checked by a route handler whose answer the CDN caches for five minutes
-- Light and dark mode with five themes each, without a flash, view transitions between pages and from a project card into its case study, scroll-driven reveals in CSS
+- Light and dark mode with five themes each, without a flash, view transitions between pages and from a project card into its case study, scroll-driven reveals in CSS, and a stat row on the home page whose numbers come from the content and count up in CSS as it scrolls into view
 - A WebGL2 particle background that reacts to the pointer, and a colophon page on how the site is built, with an accessibility statement
 - An activity page with one contribution calendar across personal and work GitHub and GitLab activity, with filters, streaks, breakdowns by type and source, commit times and languages per year, refreshed weekly by a workflow
 - Technical notes at `/notes` from Markdown files, with an RSS feed, a Markdown version of each note and article structured data
