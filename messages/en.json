@@ -14,7 +14,8 @@
     "chat": "AI chat",
     "assistant": "How the chat works",
     "terminal": "Terminal",
-    "notes": "Notes"
+    "notes": "Notes",
+    "uses": "Uses"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -774,5 +775,106 @@
     "allNotes": "All notes",
     "published": "Published",
     "draft": "Draft, visible only on previews"
+  },
+  "uses": {
+    "title": "What I use",
+    "description": "The tools I work with every day: my development setup, editor and agents, terminal, the home server that hosts my demos, and where the rest runs.",
+    "lead": "The tools I work with every day, and why each one is there.",
+    "sections": [
+      {
+        "id": "setup",
+        "title": "Development setup",
+        "items": [
+          {
+            "name": "Windows with WSL 2",
+            "text": "I work in Ubuntu running in WSL 2 on Windows. Code, containers and tools run in Linux, as they do in production."
+          },
+          {
+            "name": "Tailscale and SSH",
+            "text": "My machines share one private network, so I can reach my setup from any of my laptops."
+          }
+        ]
+      },
+      {
+        "id": "editor",
+        "title": "Editor and agents",
+        "items": [
+          {
+            "name": "VS Code",
+            "text": "One workspace with all my projects side by side."
+          },
+          {
+            "name": "Claude Code",
+            "text": "My coding agent, in the terminal and the desktop app. I plan the work, the agent writes code against written rules and a backlog, and I review every change before it goes in."
+          }
+        ],
+        "link": {
+          "href": "/colophon#agents",
+          "label": "How I work with agents"
+        }
+      },
+      {
+        "id": "terminal",
+        "title": "Terminal",
+        "items": [
+          {
+            "name": "zsh and Starship",
+            "text": "A fast shell with a prompt that shows the git branch and the runtime versions of the project."
+          },
+          {
+            "name": "fzf, zoxide, eza, bat and delta",
+            "text": "Fuzzy search, quick jumps between folders, readable file lists, highlighted files and readable git diffs."
+          },
+          {
+            "name": "mise",
+            "text": "Installs and updates language runtimes and command-line tools in one place."
+          },
+          {
+            "name": "pnpm and uv",
+            "text": "Package managers for JavaScript and Python."
+          }
+        ]
+      },
+      {
+        "id": "server",
+        "title": "Home server",
+        "items": [
+          {
+            "name": "A notebook with WSL 2 and Docker",
+            "text": "Hosts the demos of my projects. Each app is a Docker Compose project with nginx in front and its own database."
+          },
+          {
+            "name": "Cloudflare Tunnels",
+            "text": "Each app reaches the internet through its own tunnel, so no port of my home network is open."
+          },
+          {
+            "name": "Monitoring",
+            "text": "A status page checks every app, and a traffic dashboard built on GoAccess shows visits and suspicious requests."
+          }
+        ],
+        "link": {
+          "href": "/projects/home-server",
+          "label": "More about the home server"
+        }
+      },
+      {
+        "id": "cloud",
+        "title": "Hosting and CI",
+        "items": [
+          {
+            "name": "Vercel",
+            "text": "Hosts this site and my Next.js and SvelteKit apps, with a preview of every branch."
+          },
+          {
+            "name": "Cloudflare Workers",
+            "text": "Runs the AI chat of this site on free tiers."
+          },
+          {
+            "name": "GitHub Actions",
+            "text": "Runs linting, type checks, unit and end-to-end tests, Lighthouse and accessibility checks on every push. Dependabot keeps dependencies up to date."
+          }
+        ]
+      }
+    ]
   }
 }

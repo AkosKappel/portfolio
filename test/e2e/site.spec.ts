@@ -21,6 +21,7 @@ const pages = [
   { path: "/cv", heading: "Ákos Kappel" },
   { path: "/cv/pdf", heading: "Curriculum vitae" },
   { path: "/colophon", heading: "How this site is built" },
+  { path: "/uses", heading: "What I use" },
   { path: "/assistant", heading: "How the chat works" },
   // CI builds with the chat on; without it the page explains that the chat is off.
   { path: "/chat", heading: process.env.NEXT_PUBLIC_ASSISTANT_URL ? "Ask about Ákos" : "AI chat" },

@@ -137,7 +137,8 @@ export async function sectionOgImage(
     | "terminal"
     | "assistantPage"
     | "chatPage"
-    | "notes",
+    | "notes"
+    | "uses",
 ) {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace });

@@ -14,7 +14,8 @@
     "chat": "KI-Chat",
     "assistant": "So funktioniert der Chat",
     "terminal": "Terminal",
-    "notes": "Notizen"
+    "notes": "Notizen",
+    "uses": "Werkzeuge"
   },
   "common": {
     "skipToContent": "Zum Inhalt springen",
@@ -784,5 +785,106 @@
     "allNotes": "Alle Notizen",
     "published": "Veröffentlicht",
     "draft": "Entwurf, nur in Vorschauen sichtbar"
+  },
+  "uses": {
+    "title": "Meine Werkzeuge",
+    "description": "Die Werkzeuge, mit denen ich täglich arbeite: Entwicklungsumgebung, Editor und Agenten, Terminal, der Heimserver mit den Demos meiner Projekte und wo der Rest läuft.",
+    "lead": "Die Werkzeuge, mit denen ich täglich arbeite, und warum ich sie nutze.",
+    "sections": [
+      {
+        "id": "setup",
+        "title": "Entwicklungsumgebung",
+        "items": [
+          {
+            "name": "Windows mit WSL 2",
+            "text": "Ich arbeite in Ubuntu, das in WSL 2 unter Windows läuft. Code, Container und Werkzeuge laufen unter Linux, genau wie in der Produktion."
+          },
+          {
+            "name": "Tailscale und SSH",
+            "text": "Meine Rechner teilen sich ein privates Netzwerk, sodass ich meine Umgebung von jedem meiner Laptops aus erreiche."
+          }
+        ]
+      },
+      {
+        "id": "editor",
+        "title": "Editor und Agenten",
+        "items": [
+          {
+            "name": "VS Code",
+            "text": "Ein Workspace mit allen meinen Projekten nebeneinander."
+          },
+          {
+            "name": "Claude Code",
+            "text": "Mein Coding-Agent, im Terminal und in der Desktop-App. Ich plane die Arbeit, der Agent schreibt Code nach schriftlichen Regeln und einem Backlog, und ich prüfe jede Änderung, bevor sie übernommen wird."
+          }
+        ],
+        "link": {
+          "href": "/colophon#agents",
+          "label": "Wie ich mit Agenten arbeite"
+        }
+      },
+      {
+        "id": "terminal",
+        "title": "Terminal",
+        "items": [
+          {
+            "name": "zsh und Starship",
+            "text": "Eine schnelle Shell mit einem Prompt, der den Git-Branch und die Laufzeitversionen des Projekts zeigt."
+          },
+          {
+            "name": "fzf, zoxide, eza, bat und delta",
+            "text": "Unscharfe Suche, schnelle Ordnerwechsel, übersichtliche Dateilisten, hervorgehobene Dateien und lesbare Git-Diffs."
+          },
+          {
+            "name": "mise",
+            "text": "Installiert und aktualisiert Sprachumgebungen und Kommandozeilenwerkzeuge an einer Stelle."
+          },
+          {
+            "name": "pnpm und uv",
+            "text": "Paketmanager für JavaScript und Python."
+          }
+        ]
+      },
+      {
+        "id": "server",
+        "title": "Heimserver",
+        "items": [
+          {
+            "name": "Ein Notebook mit WSL 2 und Docker",
+            "text": "Hostet die Demos meiner Projekte. Jede App ist ein eigenes Docker-Compose-Projekt mit nginx davor und eigener Datenbank."
+          },
+          {
+            "name": "Cloudflare Tunnels",
+            "text": "Jede App erreicht das Internet über ihren eigenen Tunnel, sodass in meinem Heimnetz kein Port offen ist."
+          },
+          {
+            "name": "Monitoring",
+            "text": "Eine Statusseite prüft jede App, und ein Traffic-Dashboard auf Basis von GoAccess zeigt Besuche und verdächtige Anfragen."
+          }
+        ],
+        "link": {
+          "href": "/projects/home-server",
+          "label": "Mehr zum Heimserver"
+        }
+      },
+      {
+        "id": "cloud",
+        "title": "Hosting und CI",
+        "items": [
+          {
+            "name": "Vercel",
+            "text": "Hostet diese Seite und meine Apps mit Next.js und SvelteKit, mit einer Vorschau für jeden Branch."
+          },
+          {
+            "name": "Cloudflare Workers",
+            "text": "Betreibt den KI-Chat dieser Seite in kostenlosen Tarifen."
+          },
+          {
+            "name": "GitHub Actions",
+            "text": "Führt bei jedem Push Linting, Typprüfung, Unit- und End-to-End-Tests, Lighthouse und Barrierefreiheitsprüfungen aus. Dependabot hält die Abhängigkeiten aktuell."
+          }
+        ]
+      }
+    ]
   }
 }

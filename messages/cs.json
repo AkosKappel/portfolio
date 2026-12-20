@@ -14,7 +14,8 @@
     "chat": "AI chat",
     "assistant": "Jak funguje chat",
     "terminal": "Terminál",
-    "notes": "Poznámky"
+    "notes": "Poznámky",
+    "uses": "Co používám"
   },
   "common": {
     "skipToContent": "Přejít na obsah",
@@ -781,5 +782,106 @@
     "allNotes": "Všechny poznámky",
     "published": "Publikováno",
     "draft": "Koncept, viditelný jen v náhledech"
+  },
+  "uses": {
+    "title": "Co používám",
+    "description": "Nástroje, se kterými pracuji každý den: vývojové prostředí, editor a agenti, terminál, domácí server s ukázkami mých projektů a kde běží všechno ostatní.",
+    "lead": "Nástroje, se kterými pracuji každý den, a proč je používám.",
+    "sections": [
+      {
+        "id": "setup",
+        "title": "Vývojové prostředí",
+        "items": [
+          {
+            "name": "Windows s WSL 2",
+            "text": "Pracuji v Ubuntu, které běží ve WSL 2 na Windows. Kód, kontejnery i nástroje běží v Linuxu stejně jako v produkci."
+          },
+          {
+            "name": "Tailscale a SSH",
+            "text": "Moje počítače jsou v jedné soukromé síti, takže se ke svému prostředí dostanu z kteréhokoli notebooku."
+          }
+        ]
+      },
+      {
+        "id": "editor",
+        "title": "Editor a agenti",
+        "items": [
+          {
+            "name": "VS Code",
+            "text": "Jeden workspace se všemi mými projekty vedle sebe."
+          },
+          {
+            "name": "Claude Code",
+            "text": "Můj agent pro programování, v terminálu i v desktopové aplikaci. Práci plánuji já, agent píše kód podle psaných pravidel a backlogu a každou změnu zkontroluji dřív, než ji přijmu."
+          }
+        ],
+        "link": {
+          "href": "/colophon#agents",
+          "label": "Jak pracuji s agenty"
+        }
+      },
+      {
+        "id": "terminal",
+        "title": "Terminál",
+        "items": [
+          {
+            "name": "zsh a Starship",
+            "text": "Rychlý shell s promptem, který ukazuje git větev a verze nástrojů projektu."
+          },
+          {
+            "name": "fzf, zoxide, eza, bat a delta",
+            "text": "Fuzzy vyhledávání, rychlé přesuny mezi složkami, přehledné výpisy souborů, zvýrazněný obsah souborů a čitelné git diffy."
+          },
+          {
+            "name": "mise",
+            "text": "Instaluje a aktualizuje jazyková prostředí a nástroje příkazové řádky na jednom místě."
+          },
+          {
+            "name": "pnpm a uv",
+            "text": "Správci balíčků pro JavaScript a Python."
+          }
+        ]
+      },
+      {
+        "id": "server",
+        "title": "Domácí server",
+        "items": [
+          {
+            "name": "Notebook s WSL 2 a Dockerem",
+            "text": "Hostuje ukázky mých projektů. Každá aplikace je samostatný Docker Compose projekt s nginx a vlastní databází."
+          },
+          {
+            "name": "Cloudflare Tunnels",
+            "text": "Každá aplikace se do internetu připojuje vlastním tunelem, takže v mé domácí síti není otevřený žádný port."
+          },
+          {
+            "name": "Monitoring",
+            "text": "Stavová stránka kontroluje každou aplikaci a přehled návštěvnosti postavený na GoAccess ukazuje návštěvy i podezřelé požadavky."
+          }
+        ],
+        "link": {
+          "href": "/projects/home-server",
+          "label": "Více o domácím serveru"
+        }
+      },
+      {
+        "id": "cloud",
+        "title": "Hosting a CI",
+        "items": [
+          {
+            "name": "Vercel",
+            "text": "Hostuje tento web a mé aplikace v Next.js a SvelteKitu, s náhledem každé větve."
+          },
+          {
+            "name": "Cloudflare Workers",
+            "text": "Provozuje AI chat tohoto webu v bezplatných tarifech."
+          },
+          {
+            "name": "GitHub Actions",
+            "text": "Při každém pushi spouští linter, kontrolu typů, unit a end-to-end testy, Lighthouse a kontroly přístupnosti. Dependabot udržuje závislosti aktuální."
+          }
+        ]
+      }
+    ]
   }
 }

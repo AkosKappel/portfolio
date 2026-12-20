@@ -19,6 +19,7 @@ export const secondaryNavigation = [
   { href: "/cv", key: "cv" },
   { href: "/notes", key: "notes" },
   { href: "/colophon", key: "colophon" },
+  { href: "/uses", key: "uses" },
   { href: "/chat", key: "chat" },
   { href: "/assistant", key: "assistant" },
   { href: "/terminal", key: "terminal" },

@@ -30,6 +30,7 @@ Personal website of Ákos Kappel, full-stack software engineer: projects and wor
 - A WebGL2 particle background that reacts to the pointer, and a colophon page on how the site is built, with an accessibility statement
 - An activity page with one contribution calendar across personal and work GitHub and GitLab activity, with filters, streaks, breakdowns by type and source, commit times and languages per year, refreshed weekly by a workflow
 - Technical notes at `/notes` from Markdown files, with an RSS feed, a Markdown version of each note and article structured data
+- A `/uses` page with my development setup, editor and agents, terminal tools, home server and hosting
 - Contact form with a shared Zod schema, honeypot and rate limit, sent from a Server Action
 - CV as an HTML page with print styles and as a shareable PDF viewer
 - WCAG 2.2 AA: axe checks every page in both themes on desktop and mobile; Lighthouse CI keeps performance, accessibility, best practices and SEO budgets

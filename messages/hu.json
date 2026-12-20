@@ -14,7 +14,8 @@
     "chat": "AI-csevegő",
     "assistant": "Így működik a csevegő",
     "terminal": "Terminál",
-    "notes": "Jegyzetek"
+    "notes": "Jegyzetek",
+    "uses": "Eszközeim"
   },
   "common": {
     "skipToContent": "Ugrás a tartalomra",
@@ -777,5 +778,106 @@
     "allNotes": "Összes jegyzet",
     "published": "Közzétéve",
     "draft": "Piszkozat, csak az előnézetekben látható"
+  },
+  "uses": {
+    "title": "Amit használok",
+    "description": "Az eszközök, amelyekkel nap mint nap dolgozom: fejlesztői környezet, szerkesztő és ágensek, terminál, a projektjeim demóit futtató otthoni szerver, és hogy hol fut a többi.",
+    "lead": "Az eszközök, amelyekkel nap mint nap dolgozom, és hogy miért használom őket.",
+    "sections": [
+      {
+        "id": "setup",
+        "title": "Fejlesztői környezet",
+        "items": [
+          {
+            "name": "Windows és WSL 2",
+            "text": "WSL 2-ben futó Ubuntuban dolgozom Windowson. A kód, a konténerek és az eszközök Linuxon futnak, ugyanúgy, mint élesben."
+          },
+          {
+            "name": "Tailscale és SSH",
+            "text": "A gépeim egy közös privát hálózaton vannak, így bármelyik laptopomról elérem a környezetemet."
+          }
+        ]
+      },
+      {
+        "id": "editor",
+        "title": "Szerkesztő és ágensek",
+        "items": [
+          {
+            "name": "VS Code",
+            "text": "Egy workspace, benne az összes projektem egymás mellett."
+          },
+          {
+            "name": "Claude Code",
+            "text": "A programozó ágensem, a terminálban és az asztali alkalmazásban. A munkát én tervezem, az ágens írott szabályok és egy backlog alapján írja a kódot, és minden változtatást átnézek, mielőtt bekerül."
+          }
+        ],
+        "link": {
+          "href": "/colophon#agents",
+          "label": "Hogyan dolgozom ágensekkel"
+        }
+      },
+      {
+        "id": "terminal",
+        "title": "Terminál",
+        "items": [
+          {
+            "name": "zsh és Starship",
+            "text": "Gyors shell olyan prompttal, amely mutatja a git ágat és a projekt futtatókörnyezeteinek verzióit."
+          },
+          {
+            "name": "fzf, zoxide, eza, bat és delta",
+            "text": "Fuzzy keresés, gyors váltás a mappák között, áttekinthető fájllisták, kiemelt fájltartalom és olvasható git diffek."
+          },
+          {
+            "name": "mise",
+            "text": "Egy helyen telepíti és frissíti a nyelvi környezeteket és a parancssori eszközöket."
+          },
+          {
+            "name": "pnpm és uv",
+            "text": "Csomagkezelők JavaScripthez és Pythonhoz."
+          }
+        ]
+      },
+      {
+        "id": "server",
+        "title": "Otthoni szerver",
+        "items": [
+          {
+            "name": "Egy notebook WSL 2-vel és Dockerrel",
+            "text": "Ezen futnak a projektjeim demói. Minden alkalmazás külön Docker Compose projekt, előtte nginx, saját adatbázissal."
+          },
+          {
+            "name": "Cloudflare Tunnels",
+            "text": "Minden alkalmazás saját alagúton éri el az internetet, így az otthoni hálózatomon egyetlen port sincs nyitva."
+          },
+          {
+            "name": "Monitorozás",
+            "text": "Egy állapotoldal minden alkalmazást ellenőriz, a GoAccess-re épülő forgalmi irányítópult pedig a látogatásokat és a gyanús kéréseket mutatja."
+          }
+        ],
+        "link": {
+          "href": "/projects/home-server",
+          "label": "Bővebben az otthoni szerverről"
+        }
+      },
+      {
+        "id": "cloud",
+        "title": "Hosting és CI",
+        "items": [
+          {
+            "name": "Vercel",
+            "text": "Ezt az oldalt és a Next.js és SvelteKit alkalmazásaimat hosztolja, minden ághoz külön előnézettel."
+          },
+          {
+            "name": "Cloudflare Workers",
+            "text": "Ingyenes csomagokon futtatja az oldal AI-csevegőjét."
+          },
+          {
+            "name": "GitHub Actions",
+            "text": "Minden pushnál lefuttatja a lintert, a típusellenőrzést, az egység- és end-to-end teszteket, a Lighthouse-t és az akadálymentességi ellenőrzéseket. A Dependabot naprakészen tartja a függőségeket."
+          }
+        ]
+      }
+    ]
   }
 }

@@ -14,7 +14,8 @@
     "chat": "AI chat",
     "assistant": "Ako funguje chat",
     "terminal": "Terminál",
-    "notes": "Poznámky"
+    "notes": "Poznámky",
+    "uses": "Čo používam"
   },
   "common": {
     "skipToContent": "Preskočiť na obsah",
@@ -781,5 +782,106 @@
     "allNotes": "Všetky poznámky",
     "published": "Publikované",
     "draft": "Koncept, viditeľný len v náhľadoch"
+  },
+  "uses": {
+    "title": "Čo používam",
+    "description": "Nástroje, s ktorými pracujem každý deň: vývojové prostredie, editor a agenti, terminál, domáci server s ukážkami mojich projektov a kde beží všetko ostatné.",
+    "lead": "Nástroje, s ktorými pracujem každý deň, a prečo ich používam.",
+    "sections": [
+      {
+        "id": "setup",
+        "title": "Vývojové prostredie",
+        "items": [
+          {
+            "name": "Windows s WSL 2",
+            "text": "Pracujem v Ubuntu, ktoré beží vo WSL 2 na Windows. Kód, kontajnery aj nástroje bežia v Linuxe rovnako ako v produkcii."
+          },
+          {
+            "name": "Tailscale a SSH",
+            "text": "Moje počítače sú v jednej súkromnej sieti, takže sa k svojmu prostrediu dostanem z ktoréhokoľvek notebooku."
+          }
+        ]
+      },
+      {
+        "id": "editor",
+        "title": "Editor a agenti",
+        "items": [
+          {
+            "name": "VS Code",
+            "text": "Jeden workspace so všetkými mojimi projektmi vedľa seba."
+          },
+          {
+            "name": "Claude Code",
+            "text": "Môj agent na programovanie, v termináli aj v desktopovej aplikácii. Prácu plánujem ja, agent píše kód podľa písaných pravidiel a backlogu a každú zmenu skontrolujem skôr, než ju prijmem."
+          }
+        ],
+        "link": {
+          "href": "/colophon#agents",
+          "label": "Ako pracujem s agentmi"
+        }
+      },
+      {
+        "id": "terminal",
+        "title": "Terminál",
+        "items": [
+          {
+            "name": "zsh a Starship",
+            "text": "Rýchly shell s promptom, ktorý ukazuje git vetvu a verzie nástrojov projektu."
+          },
+          {
+            "name": "fzf, zoxide, eza, bat a delta",
+            "text": "Fuzzy vyhľadávanie, rýchle presuny medzi priečinkami, prehľadné výpisy súborov, zvýraznený obsah súborov a čitateľné git diffy."
+          },
+          {
+            "name": "mise",
+            "text": "Inštaluje a aktualizuje jazykové prostredia a nástroje príkazového riadka na jednom mieste."
+          },
+          {
+            "name": "pnpm a uv",
+            "text": "Správcovia balíčkov pre JavaScript a Python."
+          }
+        ]
+      },
+      {
+        "id": "server",
+        "title": "Domáci server",
+        "items": [
+          {
+            "name": "Notebook s WSL 2 a Dockerom",
+            "text": "Hostí ukážky mojich projektov. Každá aplikácia je samostatný Docker Compose projekt s nginx a vlastnou databázou."
+          },
+          {
+            "name": "Cloudflare Tunnels",
+            "text": "Každá aplikácia sa do internetu pripája vlastným tunelom, takže v mojej domácej sieti nie je otvorený žiadny port."
+          },
+          {
+            "name": "Monitoring",
+            "text": "Stavová stránka kontroluje každú aplikáciu a prehľad návštevnosti postavený na GoAccess ukazuje návštevy aj podozrivé požiadavky."
+          }
+        ],
+        "link": {
+          "href": "/projects/home-server",
+          "label": "Viac o domácom serveri"
+        }
+      },
+      {
+        "id": "cloud",
+        "title": "Hosting a CI",
+        "items": [
+          {
+            "name": "Vercel",
+            "text": "Hostí túto stránku a moje aplikácie v Next.js a SvelteKite, s náhľadom každej vetvy."
+          },
+          {
+            "name": "Cloudflare Workers",
+            "text": "Spúšťa AI chat tejto stránky na bezplatných plánoch."
+          },
+          {
+            "name": "GitHub Actions",
+            "text": "Pri každom pushi spúšťa linter, kontrolu typov, unit a end-to-end testy, Lighthouse a kontroly prístupnosti. Dependabot udržiava závislosti aktuálne."
+          }
+        ]
+      }
+    ]
   }
 }
