@@ -137,7 +137,7 @@ export const feastFinder: Project = {
       hu: "Az Axios kikerült",
     },
   ],
-  versions: ["Nuxt 4.6", "Vue 3.5", "Tailwind CSS 4", "TypeScript 6"],
+  versions: ["Nuxt 4.7", "Vue 3.5", "Tailwind CSS 4", "TypeScript 6"],
   kind: "personal",
   areas: ["web"],
   year: 2024,

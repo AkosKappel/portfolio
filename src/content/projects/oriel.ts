@@ -160,7 +160,7 @@ export const oriel: Project = {
     "TanStack Start 1.169",
     "React 19.3",
     "PowerSync 1.27",
-    "PostgreSQL 18",
+    "PostgreSQL 19",
     "TypeScript 7",
   ],
   kind: "personal",

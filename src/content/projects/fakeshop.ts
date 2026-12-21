@@ -137,7 +137,7 @@ export const fakeshop: Project = {
       hu: "Az adatforrás a Fake Store API-ról DummyJSON-ra változott",
     },
   ],
-  versions: ["React 19", "React Router 8", "Vite 8", "Tailwind CSS 4"],
+  versions: ["React 19", "React Router 8", "Vite 8", "Tailwind CSS 4", "TypeScript 7"],
   kind: "personal",
   areas: ["web"],
   year: 2024,

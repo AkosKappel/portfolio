@@ -196,7 +196,7 @@ export const budgetMaster: Project = {
   versions: [
     "TanStack Start 1.169",
     "React 19.2",
-    "PostgreSQL 18",
+    "PostgreSQL 19",
     "Tailwind CSS 4",
     "TypeScript 7",
   ],
