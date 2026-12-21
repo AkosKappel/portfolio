@@ -12,11 +12,11 @@ export const homeServer: Project = {
   },
   description: [
     {
-      en: "Several of my projects need a backend or a database, so they run on a notebook at home instead of a paid cloud. Each app is its own Docker Compose project with its own subdomain of akoskappel.dev, and some of them have real users.",
-      sk: "Viaceré moje projekty potrebujú backend alebo databázu, preto bežia na notebooku doma namiesto plateného cloudu. Každá aplikácia je samostatný Docker Compose projekt s vlastnou subdoménou akoskappel.dev a niektoré z nich majú skutočných používateľov.",
-      de: "Mehrere meiner Projekte brauchen ein Backend oder eine Datenbank, deshalb laufen sie auf einem Notebook zu Hause statt in einer bezahlten Cloud. Jede App ist ein eigenes Docker-Compose-Projekt mit eigener Subdomain von akoskappel.dev, und einige davon haben echte Nutzer.",
-      cs: "Několik mých projektů potřebuje backend nebo databázi, proto běží na notebooku doma místo placeného cloudu. Každá aplikace je samostatný Docker Compose projekt s vlastní subdoménou akoskappel.dev a některé z nich mají skutečné uživatele.",
-      hu: "Több projektemnek backend vagy adatbázis kell, ezért fizetős felhő helyett egy otthoni notebookon futnak. Minden alkalmazás külön Docker Compose projekt, saját akoskappel.dev aldomainnel, és némelyiknek valódi felhasználói vannak.",
+      en: "Several of my projects need a backend or a database, so they run on a notebook at home instead of a paid cloud. Each app is its own Docker Compose project with its own subdomain of akoskappel.dev.",
+      sk: "Viaceré moje projekty potrebujú backend alebo databázu, preto bežia na notebooku doma namiesto plateného cloudu. Každá aplikácia je samostatný Docker Compose projekt s vlastnou subdoménou akoskappel.dev.",
+      de: "Mehrere meiner Projekte brauchen ein Backend oder eine Datenbank, deshalb laufen sie auf einem Notebook zu Hause statt in einer bezahlten Cloud. Jede App ist ein eigenes Docker-Compose-Projekt mit eigener Subdomain von akoskappel.dev.",
+      cs: "Několik mých projektů potřebuje backend nebo databázi, proto běží na notebooku doma místo placeného cloudu. Každá aplikace je samostatný Docker Compose projekt s vlastní subdoménou akoskappel.dev.",
+      hu: "Több projektemnek backend vagy adatbázis kell, ezért fizetős felhő helyett egy otthoni notebookon futnak. Minden alkalmazás külön Docker Compose projekt, saját akoskappel.dev aldomainnel.",
     },
     {
       en: "No ports are open. Every app has its own Cloudflare Tunnel, an outbound connection from a small container, so stopping one tunnel takes only that app offline. Images are built, tested and scanned in GitHub Actions, and the server only pulls them.",
@@ -72,11 +72,11 @@ export const homeServer: Project = {
       hu: "A bemutató alkalmazások minden éjjel visszaállítják a mintaadataikat, és az élesítés nem indul el a visszaállítás közelében",
     },
     {
-      en: "Nightly database dumps for the finance app with real users, kept for 14 days, plus one before every deploy",
-      sk: "Nočné zálohy databázy finančnej aplikácie so skutočnými používateľmi, uchované 14 dní, a jedna pred každým nasadením",
-      de: "Nächtliche Datenbank-Dumps der Finanz-App mit echten Nutzern, 14 Tage aufbewahrt, dazu einer vor jedem Deployment",
-      cs: "Noční zálohy databáze finanční aplikace se skutečnými uživateli, uchované 14 dní, a jedna před každým nasazením",
-      hu: "Éjszakai adatbázismentés a valódi felhasználókkal működő pénzügyi alkalmazásról, 14 napig megőrizve, és egy minden élesítés előtt",
+      en: "Nightly database dumps for the finance app, kept for 14 days, plus one before every deploy",
+      sk: "Nočné zálohy databázy finančnej aplikácie, uchované 14 dní, a jedna pred každým nasadením",
+      de: "Nächtliche Datenbank-Dumps der Finanz-App, 14 Tage aufbewahrt, dazu einer vor jedem Deployment",
+      cs: "Noční zálohy databáze finanční aplikace, uchované 14 dní, a jedna před každým nasazením",
+      hu: "Éjszakai adatbázismentés a pénzügyi alkalmazásról, 14 napig megőrizve, és egy minden élesítés előtt",
     },
     {
       en: "Every nginx writes the same access log format, read by a private GoAccess dashboard over Tailscale and by CrowdSec, which flags scanners",
