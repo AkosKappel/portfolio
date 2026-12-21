@@ -9,13 +9,7 @@ export function pick(text: Text, locale: Locale) {
 
 export type ProjectKind = "personal" | "university" | "team" | "work";
 export type ProjectArea =
-  | "web"
-  | "ai"
-  | "math"
-  | "games"
-  | "infrastructure"
-  | "challenges"
-  | "work";
+  "web" | "ai" | "math" | "games" | "infrastructure" | "challenges" | "work";
 
 export type Figure = {
   /** Image, or the poster frame when the figure is a video. */

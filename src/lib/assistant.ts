@@ -139,11 +139,9 @@ export function sitePath(href: string): string | undefined {
 // Answers use a little Markdown: paragraphs, bullet and numbered lists, **bold** and links. It is
 // turned into data, never HTML, so a model answer cannot inject markup.
 export type Inline =
-  | { type: "text" | "bold"; text: string }
-  | { type: "link"; text: string; href: string };
+  { type: "text" | "bold"; text: string } | { type: "link"; text: string; href: string };
 export type Block =
-  | { type: "paragraph"; content: Inline[] }
-  | { type: "list"; ordered: boolean; items: Inline[][] };
+  { type: "paragraph"; content: Inline[] } | { type: "list"; ordered: boolean; items: Inline[][] };
 
 const INLINE = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s)]+[^\s).,;:!?])/g;
 
