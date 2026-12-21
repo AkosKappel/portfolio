@@ -7,10 +7,16 @@ on: deployment_status
 
 permissions: {}
 
+# Preview deploys trigger this too, so a cancelling group could drop a production submission.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   submit:
     if: github.event.deployment.environment == 'Production' && github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       SITE: https://akoskappel.dev
       # Public by design: IndexNow checks that public/<key>.txt on the site contains it.
@@ -21,7 +27,7 @@ jobs:
       - name: Submit the sitemap URLs
         run: |
           curl -fsS "$SITE/sitemap.xml" \
-            | grep -oE "$SITE[^\"<]*" | sort -u \
+            | grep -oE "${SITE}[^\"<]*" | sort -u \
             | jq -R . | jq -s --arg key "$KEY" --arg site "$SITE" \
               '{host: ($site | ltrimstr("https://")), key: $key, keyLocation: "\($site)/\($key).txt", urlList: .}' \
             | curl -fsS -X POST https://api.indexnow.org/indexnow \

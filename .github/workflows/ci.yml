@@ -13,13 +13,14 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Vercel builds and deploys on its own; this workflow only guards quality. The jobs run in
 # parallel, and each one rebuilds because the build is faster than passing `.next` around.
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       id-token: write # Codecov upload through OIDC, no token secret
@@ -44,6 +45,7 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # The chat is on in this build, so every page is checked with it; the tests stub the Worker
     # and Turnstile (test/e2e/assistant.spec.ts).
     env:
@@ -73,6 +75,7 @@ jobs:
   lighthouse:
     name: lighthouse (${{ matrix.form }} ${{ matrix.shard }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # The chat is on, as in production, so its launcher counts towards the JavaScript budget.
     env:
       NEXT_PUBLIC_ASSISTANT_URL: https://assistant.test
