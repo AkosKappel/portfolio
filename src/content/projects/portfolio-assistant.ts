@@ -329,11 +329,11 @@ export const portfolioAssistant: Project = {
       width: 1280,
       height: 800,
       alt: {
-        en: "Bars showing how many of the 34 test questions each model answered correctly",
-        sk: "Pruhy ukazujúce, na koľko z 34 testovacích otázok každý model odpovedal správne",
-        de: "Balken, die zeigen, wie viele der 34 Testfragen jedes Modell richtig beantwortet hat",
-        cs: "Pruhy ukazující, na kolik z 34 testovacích otázek každý model odpověděl správně",
-        hu: "Sávok, amelyek mutatják, hány tesztkérdésre válaszolt helyesen a 34-ből az egyes modellek",
+        en: "Bars showing how many of the test questions each model answered correctly",
+        sk: "Pruhy ukazujúce, na koľko testovacích otázok každý model odpovedal správne",
+        de: "Balken, die zeigen, wie viele der Testfragen jedes Modell richtig beantwortet hat",
+        cs: "Pruhy ukazující, na kolik testovacích otázek každý model odpověděl správně",
+        hu: "Sávok, amelyek mutatják, hány tesztkérdésre válaszoltak helyesen az egyes modellek",
       },
       caption: {
         en: "The weekly eval results on the page about how the chat works. The scores set the order in which models are tried.",

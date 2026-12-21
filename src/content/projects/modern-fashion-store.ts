@@ -58,11 +58,11 @@ export const modernFashionStore: Project = {
   ],
   features: [
     {
-      en: "Create, edit and delete products with photos, prices, stock and several tags",
-      sk: "Pridávanie, úprava a mazanie produktov s fotkami, cenami, zásobami a viacerými štítkami",
-      de: "Produkte mit Fotos, Preisen, Bestand und mehreren Tags anlegen, bearbeiten und löschen",
-      cs: "Přidávání, úprava a mazání produktů s fotkami, cenami, zásobami a více štítky",
-      hu: "Termékek létrehozása, szerkesztése és törlése fotókkal, árakkal, készlettel és több címkével",
+      en: "Create, edit and delete products with uploaded or linked photos, prices, stock and several tags",
+      sk: "Pridávanie, úprava a mazanie produktov s nahranými alebo odkazovanými fotkami, cenami, zásobami a viacerými štítkami",
+      de: "Produkte mit hochgeladenen oder verlinkten Fotos, Preisen, Bestand und mehreren Tags anlegen, bearbeiten und löschen",
+      cs: "Přidávání, úprava a mazání produktů s nahranými nebo odkazovanými fotkami, cenami, zásobami a více štítky",
+      hu: "Termékek létrehozása, szerkesztése és törlése feltöltött vagy hivatkozott fotókkal, árakkal, készlettel és több címkével",
     },
     {
       en: "Combine filters by tags, price range and availability, search and sort; the filters stay in the URL",
@@ -177,6 +177,20 @@ export const modernFashionStore: Project = {
       de: "Sicherheitsprüfung: strikte Content Security Policy, eine Allowlist für Foto-Hosts, Limits für WebSocket-Nachrichten und Eingaben, serverseitige Demo-Anmeldung mit CSRF-Schutz",
       cs: "Bezpečnostní kontrola: přísná Content Security Policy, povolené zdroje fotek, limity WebSocket zpráv a vstupů, přihlášení do dema na serveru s ochranou CSRF",
       hu: "Biztonsági átvizsgálás: szigorú Content Security Policy, engedélyezett fotóforrások listája, korlátok a WebSocket-üzenetekre és a bemenetekre, szerveroldali demóbelépés CSRF-védelemmel",
+    },
+    {
+      en: "Uploaded photos arrive over the LiveView socket, are checked and limited in size, and libvips scales them down and re-encodes them to WebP without metadata",
+      sk: "Nahrané fotky prichádzajú cez LiveView socket, prejdú kontrolou a limitom veľkosti a libvips ich zmenší a prekóduje do WebP bez metadát",
+      de: "Hochgeladene Fotos kommen über den LiveView-Socket, werden geprüft und in der Größe begrenzt, und libvips verkleinert sie und kodiert sie ohne Metadaten neu als WebP",
+      cs: "Nahrané fotky přicházejí přes LiveView socket, projdou kontrolou a limitem velikosti a libvips je zmenší a překóduje do WebP bez metadat",
+      hu: "A feltöltött fotók a LiveView socketen érkeznek, ellenőrzés és méretkorlát után a libvips lekicsinyíti és metaadatok nélkül WebP-be kódolja őket",
+    },
+    {
+      en: "User roles: Phoenix LiveDashboard opens only for admins, with its inline scripts allowed by a per-request CSP nonce; anyone else gets a 404",
+      sk: "Používateľské roly: Phoenix LiveDashboard sa otvorí len administrátorom a jeho inline skripty povoľuje CSP nonce pre každú požiadavku; ostatní dostanú 404",
+      de: "Benutzerrollen: Phoenix LiveDashboard öffnet sich nur für Admins, seine Inline-Skripte erlaubt eine CSP-Nonce pro Anfrage; alle anderen bekommen eine 404",
+      cs: "Uživatelské role: Phoenix LiveDashboard se otevře jen administrátorům a jeho inline skripty povoluje CSP nonce pro každý požadavek; ostatní dostanou 404",
+      hu: "Felhasználói szerepkörök: a Phoenix LiveDashboard csak adminoknak nyílik meg, inline szkriptjeit kérésenkénti CSP-nonce engedélyezi; mindenki más 404-et kap",
     },
     {
       en: "Built as a release in a multi-stage Docker image, behind nginx with security headers and rate limits, published through a Cloudflare Tunnel with health checks",

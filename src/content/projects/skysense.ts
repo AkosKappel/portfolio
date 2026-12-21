@@ -70,6 +70,13 @@ export const skysense: Project = {
       hu: "Esőradar az elmúlt 2 órára és a modell szerinti eső a következő 3-ra, szavakkal is leírva",
     },
     {
+      en: "Official weather warnings from MeteoAlarm, with the level and hazard in your language and the weather service's own words on request",
+      sk: "Oficiálne výstrahy pred počasím z MeteoAlarmu so stupňom a druhom nebezpečenstva vo vašom jazyku a na požiadanie aj s pôvodným textom meteorologickej služby",
+      de: "Amtliche Wetterwarnungen von MeteoAlarm, mit Stufe und Gefahr in Ihrer Sprache und auf Wunsch im Wortlaut des Wetterdienstes",
+      cs: "Oficiální výstrahy před počasím z MeteoAlarmu se stupněm a druhem nebezpečí ve vašem jazyce a na požádání i s původním textem meteorologické služby",
+      hu: "Hivatalos időjárási figyelmeztetések a MeteoAlarmtól, a fokozattal és a veszély fajtájával az Ön nyelvén, kérésre a meteorológiai szolgálat eredeti szövegével",
+    },
+    {
       en: '"Where is it better?": a map of about 150 km around you scored for an activity, with the answer in a sentence',
       sk: "„Kde je lepšie?“: mapa okolia v okruhu asi 150 km ohodnotená pre aktivitu, s odpoveďou v jednej vete",
       de: "„Wo ist es besser?“: eine Karte von etwa 150 km um Sie herum, bewertet für eine Aktivität, mit der Antwort in einem Satz",
@@ -105,6 +112,13 @@ export const skysense: Project = {
       de: "Der Browser spricht nur mit der App: Serverrouten rufen Open-Meteo auf, prüfen die Antworten mit Zod und verdichten sie, sodass aus 51 Ensemble-Mitgliedern drei Zahlen pro Stunde werden",
       cs: "Prohlížeč komunikuje jen s aplikací: serverové routy volají Open-Meteo, ověří odpovědi přes Zod a zredukují je, takže z 51 členů ansámblu jsou tři čísla za hodinu",
       hu: "A böngésző csak az alkalmazással kommunikál: a szerverútvonalak hívják az Open-Meteót, Zoddal ellenőrzik és összesűrítik a válaszokat, így az 51 ensemble-tagból óránként három szám lesz",
+    },
+    {
+      en: "Warnings come from EUMETNET's MeteoGate: the server tests the place against the outline of each nearby warning area and reads the CAP messages that cover it. The aurora line, satellite pictures, holidays and place names come from NOAA, NASA GIBS, Nager.Date and Nominatim",
+      sk: "Výstrahy prichádzajú z MeteoGate od EUMETNET: server overí miesto voči obrysu každej blízkej výstražnej oblasti a prečíta CAP správy, ktoré ho pokrývajú. Polárnu žiaru, satelitné snímky, sviatky a názvy miest dodávajú NOAA, NASA GIBS, Nager.Date a Nominatim",
+      de: "Warnungen kommen aus MeteoGate von EUMETNET: Der Server prüft den Ort gegen den Umriss jedes nahen Warngebiets und liest die CAP-Meldungen, die ihn abdecken. Polarlicht, Satellitenbilder, Feiertage und Ortsnamen stammen von NOAA, NASA GIBS, Nager.Date und Nominatim",
+      cs: "Výstrahy přicházejí z MeteoGate od EUMETNET: server ověří místo vůči obrysu každé blízké výstražné oblasti a přečte CAP zprávy, které ho pokrývají. Polární záři, satelitní snímky, svátky a názvy míst dodávají NOAA, NASA GIBS, Nager.Date a Nominatim",
+      hu: "A figyelmeztetések az EUMETNET MeteoGate szolgáltatásából érkeznek: a szerver összeveti a helyet minden közeli figyelmeztetési terület körvonalával, és beolvassa a rá vonatkozó CAP-üzeneteket. A sarki fény, a műholdképek, az ünnepnapok és a helynevek a NOAA-tól, a NASA GIBS-től, a Nager.Date-től és a Nominatimtól származnak",
     },
     {
       en: "Coordinates rounded to about 1 km for privacy and cache hits; answers cached on the CDN and in memory",
@@ -369,18 +383,18 @@ export const skysense: Project = {
     },
     {
       title: {
-        en: "One data source behind the app's own routes",
-        sk: "Jeden zdroj dát za vlastnými routami",
-        de: "Eine Datenquelle hinter eigenen Routen",
-        cs: "Jeden zdroj dat za vlastními routami",
-        hu: "Egy adatforrás saját útvonalak mögött",
+        en: "Open-Meteo behind the app's own routes",
+        sk: "Open-Meteo za vlastnými routami",
+        de: "Open-Meteo hinter eigenen Routen",
+        cs: "Open-Meteo za vlastními routami",
+        hu: "Open-Meteo saját útvonalak mögött",
       },
       text: {
-        en: "Open-Meteo was the only free source with ensemble runs and decades of history without an API key. The browser talks only to SkySense: server routes round coordinates to about 1 km for privacy and cache hits, shrink the 51 ensemble runs to a range, and cache each kind of data for as long as it stays fresh. The cost is a single provider, and its free tier is for non-commercial use only.",
-        sk: "Open-Meteo bol jediný bezplatný zdroj s ensemble predpoveďami a desaťročiami histórie bez API kľúča. Prehliadač komunikuje len so SkySense: serverové routy zaokrúhlia súradnice na asi 1 km kvôli súkromiu a cache, zúžia 51 behov ensemble na rozsah a každý druh dát držia v cache, kým je aktuálny. Cenou je jediný poskytovateľ, ktorého bezplatné použitie je len nekomerčné.",
-        de: "Open-Meteo war die einzige kostenlose Quelle mit Ensemble-Läufen und jahrzehntelanger Historie ohne API-Schlüssel. Der Browser spricht nur mit SkySense: Serverrouten runden Koordinaten auf etwa 1 km für Datenschutz und Cache-Treffer, fassen die 51 Ensemble-Läufe zu einer Spanne zusammen und cachen jede Datenart, solange sie aktuell bleibt. Der Preis ist ein einziger Anbieter, dessen kostenlose Nutzung nur nichtkommerziell erlaubt ist.",
-        cs: "Open-Meteo byl jediný bezplatný zdroj s ensemble předpověďmi a desetiletími historie bez API klíče. Prohlížeč komunikuje jen se SkySense: serverové routy zaokrouhlí souřadnice na asi 1 km kvůli soukromí a cache, zúží 51 běhů ensemble na rozsah a každý druh dat drží v cache, dokud je aktuální. Cenou je jediný poskytovatel, jehož bezplatné použití je jen nekomerční.",
-        hu: "Az Open-Meteo volt az egyetlen ingyenes forrás ensemble-futásokkal és évtizedes előzményekkel, API-kulcs nélkül. A böngésző csak a SkySense-szel kommunikál: a szerverútvonalak a koordinátákat kb. 1 km-re kerekítik az adatvédelem és a gyorsítótár miatt, az 51 ensemble-futást egy tartományra szűkítik, és minden adatfajtát addig tárolnak, amíg friss. Az ára egyetlen szolgáltató, amelynek ingyenes használata csak nem kereskedelmi célra szól.",
+        en: "Open-Meteo was the only free source with ensemble runs and decades of history without an API key. The browser talks only to SkySense: server routes round coordinates to about 1 km for privacy and cache hits, shrink the 51 ensemble runs to a range, and cache each kind of data for as long as it stays fresh. The cost is a single forecast provider, and its free tier is for non-commercial use only.",
+        sk: "Open-Meteo bol jediný bezplatný zdroj s ensemble predpoveďami a desaťročiami histórie bez API kľúča. Prehliadač komunikuje len so SkySense: serverové routy zaokrúhlia súradnice na asi 1 km kvôli súkromiu a cache, zúžia 51 behov ensemble na rozsah a každý druh dát držia v cache, kým je aktuálny. Cenou je jediný poskytovateľ predpovede, ktorého bezplatné použitie je len nekomerčné.",
+        de: "Open-Meteo war die einzige kostenlose Quelle mit Ensemble-Läufen und jahrzehntelanger Historie ohne API-Schlüssel. Der Browser spricht nur mit SkySense: Serverrouten runden Koordinaten auf etwa 1 km für Datenschutz und Cache-Treffer, fassen die 51 Ensemble-Läufe zu einer Spanne zusammen und cachen jede Datenart, solange sie aktuell bleibt. Der Preis ist ein einziger Vorhersageanbieter, dessen kostenlose Nutzung nur nichtkommerziell erlaubt ist.",
+        cs: "Open-Meteo byl jediný bezplatný zdroj s ensemble předpověďmi a desetiletími historie bez API klíče. Prohlížeč komunikuje jen se SkySense: serverové routy zaokrouhlí souřadnice na asi 1 km kvůli soukromí a cache, zúží 51 běhů ensemble na rozsah a každý druh dat drží v cache, dokud je aktuální. Cenou je jediný poskytovatel předpovědi, jehož bezplatné použití je jen nekomerční.",
+        hu: "Az Open-Meteo volt az egyetlen ingyenes forrás ensemble-futásokkal és évtizedes előzményekkel, API-kulcs nélkül. A böngésző csak a SkySense-szel kommunikál: a szerverútvonalak a koordinátákat kb. 1 km-re kerekítik az adatvédelem és a gyorsítótár miatt, az 51 ensemble-futást egy tartományra szűkítik, és minden adatfajtát addig tárolnak, amíg friss. Az ára egyetlen előrejelzés-szolgáltató, amelynek ingyenes használata csak nem kereskedelmi célra szól.",
       },
     },
     {

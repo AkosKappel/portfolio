@@ -114,6 +114,13 @@ export const smarttechEShop: Project = {
       hu: "Csillagos értékelések, kívánságlista és legfeljebb négy telefon egymás melletti összehasonlítása",
     },
     {
+      en: "A notification when a phone on the wishlist is back in stock or gets cheaper",
+      sk: "Upozornenie, keď je telefón zo zoznamu želaní znova na sklade alebo zlacnie",
+      de: "Eine Benachrichtigung, wenn ein Handy von der Wunschliste wieder vorrätig oder günstiger ist",
+      cs: "Upozornění, když je telefon ze seznamu přání znovu skladem nebo zlevní",
+      hu: "Értesítés, ha egy kívánságlistás telefon újra raktáron van vagy olcsóbb lett",
+    },
+    {
       en: "Order history with the status of each order",
       sk: "História objednávok so stavom každej z nich",
       de: "Bestellverlauf mit dem Status jeder Bestellung",
