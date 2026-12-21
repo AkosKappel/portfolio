@@ -261,11 +261,11 @@ export const homeServer: Project = {
     width: 1600,
     height: 1000,
     alt: {
-      en: "Architecture of the home server: a visitor, Cloudflare, one tunnel connector per app, nginx, and the app with its database",
-      sk: "Architektúra domáceho servera: návštevník, Cloudflare, jeden konektor tunela na aplikáciu, nginx a aplikácia s databázou",
-      de: "Architektur des Heimservers: ein Besucher, Cloudflare, ein Tunnel-Connector pro App, nginx sowie die App mit ihrer Datenbank",
-      cs: "Architektura domácího serveru: návštěvník, Cloudflare, jeden konektor tunelu na aplikaci, nginx a aplikace s databází",
-      hu: "Az otthoni szerver felépítése: látogató, Cloudflare, alkalmazásonként egy tunnel-csatlakozó, nginx, valamint az alkalmazás és az adatbázisa",
+      en: "Architecture of the home server in three lanes: visitors reach the seven apps through Cloudflare and one tunnel per app, code goes from GitHub Actions to a deploy script, and private access runs over Tailscale. Inside the notebook, the apps feed monitoring and backups; uptime checks, e-mail and the apps hosted elsewhere sit around it",
+      sk: "Architektúra domáceho servera v troch pruhoch: návštevníci sa k siedmim aplikáciám dostanú cez Cloudflare a jeden tunel na aplikáciu, kód ide z GitHub Actions do skriptu na nasadenie a súkromný prístup vedie cez Tailscale. V notebooku aplikácie napájajú monitoring a zálohy; okolo sú kontroly dostupnosti, e-mail a aplikácie hostované inde",
+      de: "Architektur des Heimservers in drei Spuren: Besucher erreichen die sieben Apps über Cloudflare und einen Tunnel pro App, Code gelangt aus GitHub Actions zu einem Deploy-Skript, und der private Zugang läuft über Tailscale. Im Notebook speisen die Apps Monitoring und Backups; außen herum liegen Verfügbarkeitsprüfungen, E-Mail und die anderswo gehosteten Apps",
+      cs: "Architektura domácího serveru ve třech pruzích: návštěvníci se k sedmi aplikacím dostanou přes Cloudflare a jeden tunel na aplikaci, kód jde z GitHub Actions do skriptu pro nasazení a soukromý přístup vede přes Tailscale. V notebooku aplikace napájejí monitoring a zálohy; kolem jsou kontroly dostupnosti, e-mail a aplikace hostované jinde",
+      hu: "Az otthoni szerver felépítése három sávban: a látogatók a Cloudflare-en és alkalmazásonként egy tunnelen át érik el a hét alkalmazást, a kód a GitHub Actionsből egy élesítő szkripthez jut, a privát hozzáférés pedig Tailscale-en fut. A notebookon belül az alkalmazások a monitorozást és a mentéseket táplálják; körülötte az elérhetőségi ellenőrzések, az e-mail és a máshol futó alkalmazások",
     },
   },
   stack: [
