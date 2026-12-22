@@ -236,3 +236,7 @@ The public CV contains no birth date or street address. Two pages show it:
 
 - `/cv` renders the same content as HTML from `src/content/`, with print styles.
 - `/cv/pdf` (and `/sk/cv/pdf`) shows the PDF itself, for sharing a link instead of a file. Desktop browsers get their built-in PDF viewer; phones and tablets get the page images.
+
+## License
+
+The code is released under the [MIT License](LICENSE). It does not cover my personal content: the photo, the CV (PDFs, page images and LaTeX sources), the texts about me and my work in `src/content/` and `messages/`, and the project screenshots and videos. Please replace these with your own if you reuse the site. Technology logos belong to their respective owners.
