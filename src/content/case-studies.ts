@@ -1569,17 +1569,17 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "svarba-api",
-    title: "Back-Office API",
+    title: "Direct Sales API",
     image: {
       src: "/images/projects/svarba-api/architecture.webp",
       width: 1600,
       height: 1000,
       alt: {
-        en: "Architecture of the back-office API: React back office, Express API, procedure gateway and SQL Server, with scheduled jobs and live updates",
-        sk: "Architektúra back-office API: back-office v Reacte, Express API, brána k procedúram a SQL Server, s plánovanými úlohami a živými zmenami",
-        de: "Architektur der Back-Office-API: Back-Office in React, Express-API, Prozedur-Gateway und SQL Server, mit geplanten Jobs und Live-Updates",
-        cs: "Architektura back-office API: back-office v Reactu, Express API, brána k procedurám a SQL Server, s plánovanými úlohami a živými změnami",
-        hu: "A back-office API felépítése: React back-office, Express API, eljárás-átjáró és SQL Server, ütemezett feladatokkal és élő frissítésekkel",
+        en: "Architecture of the Direct Sales API: React back office, Express API, procedure gateway and SQL Server, with scheduled jobs and live updates",
+        sk: "Architektúra Direct Sales API: back-office v Reacte, Express API, brána k procedúram a SQL Server, s plánovanými úlohami a živými zmenami",
+        de: "Architektur der Direct Sales API: Back-Office in React, Express-API, Prozedur-Gateway und SQL Server, mit geplanten Jobs und Live-Updates",
+        cs: "Architektura Direct Sales API: back-office v Reactu, Express API, brána k procedurám a SQL Server, s plánovanými úlohami a živými změnami",
+        hu: "A Direct Sales API felépítése: React back-office, Express API, eljárás-átjáró és SQL Server, ütemezett feladatokkal és élő frissítésekkel",
       },
     },
     year: 2024,
