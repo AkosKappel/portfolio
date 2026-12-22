@@ -69,8 +69,8 @@ jobs:
           path: test-results/
 
   # Desktop Lighthouse: performance 90, accessibility, best practices and SEO 100,
-  # and at most 320 KB of compressed JavaScript per page. Mobile Lighthouse only reports
-  # (performance below 90 is a warning) until the mobile scores reach the budget.
+  # and at most 320 KB of compressed JavaScript per page. Mobile Lighthouse: performance 90.
+  # The median run counts, because single runs drop when the CI machine is busy.
   # The pages are split into shards that override the URL list in the config.
   lighthouse:
     name: lighthouse (${{ matrix.form }} ${{ matrix.shard }})
