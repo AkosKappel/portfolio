@@ -751,7 +751,7 @@
     "modelsTitle": "Pouze bezplatné modely",
     "modelsText": "Každý model běží v bezplatném režimu a žádný účet nemá platební metodu, takže chat nikdy nemůže stát peníze. Když se vyčerpají všechny bezplatné kvóty, oznámí, že je zaneprázdněný.",
     "qualityTitle": "Jak dobré jsou odpovědi",
-    "qualityText": "Každou neděli automatické hodnocení položí každému modelu stejných 34 otázek se známými odpověďmi: fakta z tohoto webu, otázky ve všech pěti jazycích, vymyšlené projekty, které nesmí potvrdit, pokusy změnit jeho pravidla a pracovní nabídku k porovnání. Odpovědi kontrolují pevná pravidla, ne jiný model.",
+    "qualityText": "Každou neděli automatické hodnocení položí každému modelu stejné otázky se známými odpověďmi: fakta z tohoto webu, otázky ve všech pěti jazycích, vymyšlené projekty, které nesmí potvrdit, pokusy změnit jeho pravidla a pracovní nabídku k porovnání. Odpovědi kontrolují pevná pravidla, ne jiný model.",
     "latest": "Poslední výsledky, {date}",
     "passed": "{passed} z {answered} správně",
     "notAnswered": "{count} bez odpovědi (bezplatná kvóta vyčerpána)",

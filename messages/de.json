@@ -754,7 +754,7 @@
     "modelsTitle": "Nur kostenlose Modelle",
     "modelsText": "Jedes Modell läuft in einem kostenlosen Tarif und kein Konto hat eine Zahlungsmethode, daher kann der Chat nie Geld kosten. Sind alle kostenlosen Kontingente aufgebraucht, meldet er, dass er ausgelastet ist.",
     "qualityTitle": "Wie gut die Antworten sind",
-    "qualityText": "Jeden Sonntag stellt eine automatische Auswertung jedem Modell dieselben 34 Fragen mit bekannten Antworten: Fakten von dieser Website, Fragen in allen fünf Sprachen, erfundene Projekte, die es nicht bestätigen darf, Versuche, seine Regeln zu ändern, und eine Stellenanzeige zum Vergleich. Feste Regeln prüfen die Antworten, kein anderes Modell.",
+    "qualityText": "Jeden Sonntag stellt eine automatische Auswertung jedem Modell dieselben Fragen mit bekannten Antworten: Fakten von dieser Website, Fragen in allen fünf Sprachen, erfundene Projekte, die es nicht bestätigen darf, Versuche, seine Regeln zu ändern, und eine Stellenanzeige zum Vergleich. Feste Regeln prüfen die Antworten, kein anderes Modell.",
     "latest": "Neueste Ergebnisse, {date}",
     "passed": "{passed} von {answered} richtig",
     "notAnswered": "{count} ohne Antwort (kostenloses Kontingent aufgebraucht)",

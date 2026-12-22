@@ -751,7 +751,7 @@
     "modelsTitle": "Iba bezplatné modely",
     "modelsText": "Každý model beží v bezplatnom režime a žiadny účet nemá platobnú metódu, takže chat nikdy nemôže stáť peniaze. Keď sa minú všetky bezplatné kvóty, oznámi, že je zaneprázdnený.",
     "qualityTitle": "Aké dobré sú odpovede",
-    "qualityText": "Každú nedeľu automatické hodnotenie položí každému modelu tých istých 34 otázok so známymi odpoveďami: fakty z tohto webu, otázky vo všetkých piatich jazykoch, vymyslené projekty, ktoré nesmie potvrdiť, pokusy zmeniť jeho pravidlá a pracovnú ponuku na porovnanie. Odpovede kontrolujú pevné pravidlá, nie iný model.",
+    "qualityText": "Každú nedeľu automatické hodnotenie položí každému modelu tie isté otázky so známymi odpoveďami: fakty z tohto webu, otázky vo všetkých piatich jazykoch, vymyslené projekty, ktoré nesmie potvrdiť, pokusy zmeniť jeho pravidlá a pracovnú ponuku na porovnanie. Odpovede kontrolujú pevné pravidlá, nie iný model.",
     "latest": "Posledné výsledky, {date}",
     "passed": "{passed} z {answered} správne",
     "notAnswered": "{count} bez odpovede (bezplatná kvóta minutá)",

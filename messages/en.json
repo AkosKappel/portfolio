@@ -744,7 +744,7 @@
     "modelsTitle": "Free models only",
     "modelsText": "Every model runs on a free tier and no account has a payment method, so the chat can never cost money. When every free quota is used up, it says it is busy instead.",
     "qualityTitle": "How good the answers are",
-    "qualityText": "Every Sunday an automated evaluation asks each model the same 34 questions with known answers: facts from this site, questions in all five languages, made-up projects it must not confirm, attempts to change its rules, and a job description to compare. Fixed rules check the answers, not another model.",
+    "qualityText": "Every Sunday an automated evaluation asks each model the same questions with known answers: facts from this site, questions in all five languages, made-up projects it must not confirm, attempts to change its rules, and a job description to compare. Fixed rules check the answers, not another model.",
     "latest": "Latest results, {date}",
     "passed": "{passed} of {answered} correct",
     "notAnswered": "{count} not answered (free quota used up)",

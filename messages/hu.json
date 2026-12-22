@@ -747,7 +747,7 @@
     "modelsTitle": "Csak ingyenes modellek",
     "modelsText": "Minden modell ingyenes csomagban fut, és egyik fióknak sincs fizetési módja, így a csevegő soha nem kerülhet pénzbe. Ha minden ingyenes keret elfogyott, jelzi, hogy foglalt.",
     "qualityTitle": "Mennyire jók a válaszok",
-    "qualityText": "Minden vasárnap egy automatikus kiértékelés ugyanazt a 34 ismert válaszú kérdést teszi fel minden modellnek: tények erről az oldalról, kérdések mind az öt nyelven, kitalált projektek, amelyeket nem erősíthet meg, kísérletek a szabályai megváltoztatására, és egy összevetendő álláshirdetés. A válaszokat rögzített szabályok ellenőrzik, nem egy másik modell.",
+    "qualityText": "Minden vasárnap egy automatikus kiértékelés ugyanazokat az ismert válaszú kérdéseket teszi fel minden modellnek: tények erről az oldalról, kérdések mind az öt nyelven, kitalált projektek, amelyeket nem erősíthet meg, kísérletek a szabályai megváltoztatására, és egy összevetendő álláshirdetés. A válaszokat rögzített szabályok ellenőrzik, nem egy másik modell.",
     "latest": "Legutóbbi eredmények, {date}",
     "passed": "{answered} kérdésből {passed} helyes",
     "notAnswered": "{count} megválaszolatlan (elfogyott az ingyenes keret)",

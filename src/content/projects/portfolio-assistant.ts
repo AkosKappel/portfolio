@@ -63,6 +63,13 @@ export const portfolioAssistant: Project = {
       hu: "Javasolt további kérdések, hangbevitel és felfelé vagy lefelé mutató hüvelykujj minden válaszhoz",
     },
     {
+      en: "A full-screen chat page that keeps previous chats in your browser, shows which model wrote each answer and lets you download the conversation",
+      sk: "Chat na celú obrazovku, ktorý si pamätá predchádzajúce rozhovory vo vašom prehliadači, ukazuje, ktorý model odpoveď napísal, a umožňuje rozhovor stiahnuť",
+      de: "Eine Chatseite im Vollbild, die frühere Chats in Ihrem Browser behält, zu jeder Antwort das Modell nennt und das Gespräch herunterladen lässt",
+      cs: "Chat na celou obrazovku, který si pamatuje předchozí rozhovory ve vašem prohlížeči, ukazuje, který model odpověď napsal, a umožňuje rozhovor stáhnout",
+      hu: "Teljes képernyős csevegőoldal, amely az Ön böngészőjében őrzi a korábbi beszélgetéseket, jelzi, melyik modell írta a választ, és a beszélgetés le is tölthető",
+    },
+    {
       en: "The weekly test results of every model, shown on the page about how the chat works",
       sk: "Týždenné výsledky testov každého modelu, zobrazené na stránke o tom, ako chat funguje",
       de: "Die wöchentlichen Testergebnisse jedes Modells, gezeigt auf der Seite darüber, wie der Chat funktioniert",
@@ -86,11 +93,11 @@ export const portfolioAssistant: Project = {
       hu: "Öt ingyenes modell a Groq, a Workers AI, a Google AI Studio és az OpenRouter kínálatából, sorban kipróbálva; a korlátba ütköző, lassú vagy a stream közben elakadó modell kimarad és pihen egy ideig",
     },
     {
-      en: "Before answering, a fast model picks the one to four pages a question needs through function calling, so each request sends only part of the site",
-      sk: "Pred odpoveďou rýchly model cez function calling vyberie jednu až štyri stránky, ktoré otázka potrebuje, takže každá požiadavka posiela len časť webu",
-      de: "Vor der Antwort wählt ein schnelles Modell per Function Calling die ein bis vier Seiten, die eine Frage braucht, sodass jede Anfrage nur einen Teil der Website sendet",
-      cs: "Před odpovědí rychlý model přes function calling vybere jednu až čtyři stránky, které otázka potřebuje, takže každý požadavek posílá jen část webu",
-      hu: "Válasz előtt egy gyors modell function callinggal kiválasztja azt az egy-négy oldalt, amelyre a kérdésnek szüksége van, így minden kérés az oldalnak csak egy részét küldi",
+      en: "Before answering, a fast model picks the one to four pages a question needs through function calling; projects and work case studies are then read in full, as Markdown",
+      sk: "Pred odpoveďou rýchly model cez function calling vyberie jednu až štyri stránky, ktoré otázka potrebuje; projekty a prípadové štúdie z práce sa potom čítajú celé, ako Markdown",
+      de: "Vor der Antwort wählt ein schnelles Modell per Function Calling die ein bis vier Seiten, die eine Frage braucht; Projekte und Fallstudien aus der Arbeit werden dann vollständig als Markdown gelesen",
+      cs: "Před odpovědí rychlý model přes function calling vybere jednu až čtyři stránky, které otázka potřebuje; projekty a případové studie z práce se pak čtou celé, jako Markdown",
+      hu: "Válasz előtt egy gyors modell function callinggal kiválasztja azt az egy-négy oldalt, amelyre a kérdésnek szüksége van; a projekteket és a munkahelyi esettanulmányokat ezután teljes egészében, Markdownként olvassa",
     },
     {
       en: "Checks run cheapest first: origin allowlist, body size, five requests a minute per IP, then Cloudflare Turnstile, which fails closed",
@@ -98,6 +105,13 @@ export const portfolioAssistant: Project = {
       de: "Die Prüfungen laufen von der günstigsten an: erlaubte Origins, Größe der Anfrage, fünf Anfragen pro Minute und IP, dann Cloudflare Turnstile, das bei einem Ausfall ablehnt",
       cs: "Kontroly běží od nejlevnější: seznam povolených originů, velikost těla, pět požadavků za minutu na IP, pak Cloudflare Turnstile, který při výpadku požadavek odmítne",
       hu: "Az ellenőrzések a legolcsóbbal kezdődnek: engedélyezett originek, a kérés mérete, IP-nként percenként öt kérés, végül a Cloudflare Turnstile, amely kiesés esetén elutasít",
+    },
+    {
+      en: "The Worker signs its answers, and an earlier answer without a valid signature is left out of the model's context, so nobody can put words in its mouth",
+      sk: "Worker svoje odpovede podpisuje a skoršia odpoveď bez platného podpisu sa do kontextu modelu nedostane, takže mu nikto nemôže podsunúť vymyslené odpovede",
+      de: "Der Worker signiert seine Antworten; eine frühere Antwort ohne gültige Signatur kommt nicht in den Kontext des Modells, sodass ihm niemand erfundene Antworten unterschieben kann",
+      cs: "Worker své odpovědi podepisuje a dřívější odpověď bez platného podpisu se do kontextu modelu nedostane, takže mu nikdo nemůže podstrčit vymyšlené odpovědi",
+      hu: "A Worker aláírja a válaszait, az érvényes aláírás nélküli korábbi válasz pedig nem kerül a modell kontextusába, így senki sem adhat kitalált válaszokat a szájába",
     },
     {
       en: "An eval suite of fixed questions runs against every model each week in GitHub Actions; the results decide the model order and are served as JSON",
@@ -273,15 +287,15 @@ export const portfolioAssistant: Project = {
   repoUrl: "https://github.com/AkosKappel/portfolio-assistant",
   liveUrl: "https://akoskappel.dev/assistant",
   image: {
-    src: "/images/projects/portfolio-assistant/api-docs.webp",
-    width: 1280,
-    height: 800,
+    src: "/images/projects/portfolio-assistant/chat-answer.webp",
+    width: 1600,
+    height: 1000,
     alt: {
-      en: "Swagger UI listing the chat, feedback, evals and health endpoints",
-      sk: "Swagger UI so zoznamom endpointov chat, feedback, evals a health",
-      de: "Swagger UI mit den Endpunkten chat, feedback, evals und health",
-      cs: "Swagger UI se seznamem endpointů chat, feedback, evals a health",
-      hu: "Swagger UI a chat, feedback, evals és health végpontokkal",
+      en: "The chat page with a question about Elixir, the answer, its sources and follow-up questions",
+      sk: "Stránka chatu s otázkou o Elixire, odpoveďou, jej zdrojmi a ďalšími otázkami",
+      de: "Die Chatseite mit einer Frage zu Elixir, der Antwort, ihren Quellen und Folgefragen",
+      cs: "Stránka chatu s otázkou o Elixiru, odpovědí, jejími zdroji a dalšími otázkami",
+      hu: "A csevegőoldal egy Elixirről szóló kérdéssel, a válasszal, a forrásaival és további kérdésekkel",
     },
   },
   gallery: [
@@ -306,9 +320,47 @@ export const portfolioAssistant: Project = {
       },
     },
     {
+      src: "/images/projects/portfolio-assistant/chat-start.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "The empty chat page with starter questions grouped by work, projects, tech stack and availability",
+        sk: "Prázdna stránka chatu s úvodnými otázkami o práci, projektoch, technológiách a dostupnosti",
+        de: "Die leere Chatseite mit Einstiegsfragen zu Arbeit, Projekten, Tech-Stack und Verfügbarkeit",
+        cs: "Prázdná stránka chatu s úvodními otázkami o práci, projektech, technologiích a dostupnosti",
+        hu: "Az üres csevegőoldal kezdő kérdésekkel a munkáról, a projektekről, a technológiákról és az elérhetőségről",
+      },
+      caption: {
+        en: "The full-screen chat says what it knows and offers questions to start with.",
+        sk: "Chat na celú obrazovku povie, čo vie, a ponúkne otázky na začiatok.",
+        de: "Der Chat im Vollbild sagt, was er weiß, und schlägt Fragen für den Einstieg vor.",
+        cs: "Chat na celou obrazovku řekne, co ví, a nabídne otázky na začátek.",
+        hu: "A teljes képernyős csevegő elmondja, mit tud, és kérdéseket ajánl a kezdéshez.",
+      },
+    },
+    {
+      src: "/images/projects/portfolio-assistant/chat-on-page.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "The floating chat open over the Feast Finder project page with an answer about that project",
+        sk: "Plávajúci chat otvorený nad stránkou projektu Feast Finder s odpoveďou o tomto projekte",
+        de: "Der schwebende Chat über der Projektseite von Feast Finder mit einer Antwort zu diesem Projekt",
+        cs: "Plovoucí chat otevřený nad stránkou projektu Feast Finder s odpovědí o tomto projektu",
+        hu: "A lebegő csevegő a Feast Finder projektoldala fölött, egy erről a projektről szóló válasszal",
+      },
+      caption: {
+        en: 'On any page, "this project" means the one you are looking at.',
+        sk: "Na každej stránke znamená „tento projekt“ ten, ktorý si práve prezeráte.",
+        de: "Auf jeder Seite meint „dieses Projekt“ das, das Sie gerade ansehen.",
+        cs: "Na každé stránce znamená „tento projekt“ ten, který si právě prohlížíte.",
+        hu: "Bármelyik oldalon „ez a projekt” azt jelenti, amelyiket éppen nézi.",
+      },
+    },
+    {
       src: "/images/projects/portfolio-assistant/chat-recruiter.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Recruiter mode comparing a pasted job description with the portfolio",
         sk: "Režim pre recruiterov porovnáva vložený popis pozície s portfóliom",
@@ -326,8 +378,8 @@ export const portfolioAssistant: Project = {
     },
     {
       src: "/images/projects/portfolio-assistant/evals.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Bars showing how many of the test questions each model answered correctly",
         sk: "Pruhy ukazujúce, na koľko testovacích otázok každý model odpovedal správne",
@@ -345,8 +397,8 @@ export const portfolioAssistant: Project = {
     },
     {
       src: "/images/projects/portfolio-assistant/api-docs.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Swagger UI listing the chat, feedback, evals and health endpoints",
         sk: "Swagger UI so zoznamom endpointov chat, feedback, evals a health",
