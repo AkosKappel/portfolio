@@ -152,8 +152,8 @@ export const oasis: Project = {
   repoUrl: "https://github.com/AkosKappel/Oasis",
   image: {
     src: "/images/projects/oasis-2026.webp",
-    width: 1280,
-    height: 800,
+    width: 1600,
+    height: 1000,
     alt: {
       en: "The Oasis new tab: a large clock, the date and a bookmark search over an illustrated mountain landscape",
       sk: "Nová karta Oasis: veľké hodiny, dátum a vyhľadávanie v záložkách nad ilustrovanou horskou krajinou",
@@ -165,8 +165,8 @@ export const oasis: Project = {
   gallery: [
     {
       src: "/images/projects/oasis/links.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "The Links panel open over the new tab, with favourites and folders",
         sk: "Panel odkazov otvorený nad novou kartou s obľúbenými a priečinkami",
@@ -184,8 +184,8 @@ export const oasis: Project = {
     },
     {
       src: "/images/projects/oasis/library.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "The library in grid view with tagged bookmarks, filters and sorting",
         sk: "Knižnica v zobrazení mriežky so záložkami so štítkami, filtrami a triedením",
@@ -203,8 +203,8 @@ export const oasis: Project = {
     },
     {
       src: "/images/projects/oasis/notes.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Editing the notes of a bookmark in a dialog",
         sk: "Úprava poznámok k záložke v dialógovom okne",

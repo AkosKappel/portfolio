@@ -79,6 +79,20 @@ export const modernFashionStore: Project = {
       hu: "Nyissa meg a dashboardot két ablakban, és nézze, ahogy a változások azonnal megjelennek a másikban",
     },
     {
+      en: "A public storefront with search, categories, sale prices and stock per size that follows the dashboard live",
+      sk: "Verejný obchod s vyhľadávaním, kategóriami, zľavnenými cenami a zásobami podľa veľkosti, ktorý naživo sleduje zmeny v dashboarde",
+      de: "Ein öffentliches Schaufenster mit Suche, Kategorien, Aktionspreisen und Bestand je Größe, das dem Dashboard live folgt",
+      cs: "Veřejný obchod s vyhledáváním, kategoriemi, zlevněnými cenami a zásobami podle velikosti, který živě sleduje změny v dashboardu",
+      hu: "Nyilvános kirakat kereséssel, kategóriákkal, akciós árakkal és méretenkénti készlettel, amely élőben követi az irányítópultot",
+    },
+    {
+      en: "Purchase orders with quantities suggested from recent sales, current stock and what is already on the way; a booked delivery fills the emptiest sizes first",
+      sk: "Objednávky tovaru s množstvom navrhnutým podľa nedávneho predaja, zásob a toho, čo je už na ceste; prijatá dodávka doplní najprv veľkosti, ktorých je najmenej",
+      de: "Nachbestellungen mit Mengenvorschlägen aus jüngsten Verkäufen, aktuellem Bestand und bereits unterwegs befindlicher Ware; eine gebuchte Lieferung füllt zuerst die knappsten Größen auf",
+      cs: "Objednávky zboží s množstvím navrženým podle nedávného prodeje, zásob a toho, co je už na cestě; přijatá dodávka doplní nejprve velikosti, kterých je nejméně",
+      hu: "Beszerzési rendelések a friss eladások, a jelenlegi készlet és a már úton lévő áru alapján javasolt mennyiségekkel; a beérkezett szállítmány először a legfogyatkozóbb méreteket tölti fel",
+    },
+    {
       en: "Transactions grouped by month with a month picker and pagination",
       sk: "Transakcie po mesiacoch s výberom mesiaca a stránkovaním",
       de: "Transaktionen nach Monaten gruppiert, mit Monatsauswahl und Seitennavigation",
@@ -151,11 +165,11 @@ export const modernFashionStore: Project = {
   ],
   technical: [
     {
-      en: "About 320 tests in 46 test files; a pre-commit check runs the compiler with warnings as errors, Credo, the Sobelow security scanner and the tests",
-      sk: "Asi 320 testov v 46 súboroch; kontrola pred commitom spúšťa kompilátor s varovaniami ako chybami, Credo, bezpečnostný skener Sobelow a testy",
-      de: "Etwa 320 Tests in 46 Testdateien; eine Pre-Commit-Prüfung führt den Compiler mit Warnungen als Fehler, Credo, den Sicherheitsscanner Sobelow und die Tests aus",
-      cs: "Asi 320 testů ve 46 souborech; kontrola před commitem spouští kompilátor s varováními jako chybami, Credo, bezpečnostní skener Sobelow a testy",
-      hu: "Körülbelül 320 teszt 46 tesztfájlban; a commit előtti ellenőrzés futtatja a fordítót úgy, hogy a figyelmeztetések hibának számítanak, a Credót, a Sobelow biztonsági szkennert és a teszteket",
+      en: "A pre-commit check runs the compiler with warnings as errors, Credo, the Sobelow security scanner and the tests",
+      sk: "Kontrola pred commitom spúšťa kompilátor s varovaniami ako chybami, Credo, bezpečnostný skener Sobelow a testy",
+      de: "Eine Pre-Commit-Prüfung führt den Compiler mit Warnungen als Fehlern, Credo, den Sicherheitsscanner Sobelow und die Tests aus",
+      cs: "Kontrola před commitem spouští kompilátor s varováními jako chybami, Credo, bezpečnostní skener Sobelow a testy",
+      hu: "A commit előtti ellenőrzés a fordítót hibaként kezelt figyelmeztetésekkel, a Credót, a Sobelow biztonsági ellenőrzőt és a teszteket futtatja",
     },
     {
       en: "GitHub Actions also runs Dialyzer, builds the release image, scans it with Trivy and publishes it to GHCR; the server only pulls and runs that image",
@@ -352,8 +366,8 @@ export const modernFashionStore: Project = {
   gallery: [
     {
       src: "/images/projects/modern-fashion-store/inventory.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Inventory table filtered by the winter tag, with product photos, categories, prices and stock badges",
         sk: "Tabuľka skladu filtrovaná podľa štítku winter, s fotkami produktov, kategóriami, cenami a stavom zásob",
@@ -371,8 +385,8 @@ export const modernFashionStore: Project = {
     },
     {
       src: "/images/projects/modern-fashion-store/product-drawer.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Product details of a trench coat in a side drawer over the inventory, with a 20 % discount and stock per size",
         sk: "Detail trenčkotu v bočnom paneli nad skladom, so zľavou 20 % a zásobami podľa veľkostí",
@@ -389,9 +403,28 @@ export const modernFashionStore: Project = {
       },
     },
     {
+      src: "/images/projects/modern-fashion-store/live-storefront.webp",
+      width: 1536,
+      height: 900,
+      alt: {
+        en: "The dashboard and the public storefront side by side, with the same new price highlighted in both",
+        sk: "Dashboard a verejný obchod vedľa seba, s rovnakou novou cenou zvýraznenou v oboch",
+        de: "Dashboard und öffentliches Schaufenster nebeneinander, derselbe neue Preis in beiden hervorgehoben",
+        cs: "Dashboard a veřejný obchod vedle sebe, se stejnou novou cenou zvýrazněnou v obou",
+        hu: "Az irányítópult és a nyilvános kirakat egymás mellett, mindkettőben kiemelve ugyanaz az új ár",
+      },
+      caption: {
+        en: "A price edited in the dashboard changes in the public storefront right away.",
+        sk: "Cena upravená v dashboarde sa hneď zmení aj vo verejnom obchode.",
+        de: "Ein im Dashboard geänderter Preis ändert sich sofort auch im öffentlichen Schaufenster.",
+        cs: "Cena upravená v dashboardu se hned změní i ve veřejném obchodě.",
+        hu: "Az irányítópulton módosított ár azonnal megváltozik a nyilvános kirakatban is.",
+      },
+    },
+    {
       src: "/images/projects/modern-fashion-store/product-dark.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Product page of slim fit jeans in the dark theme with stock per size, a sales forecast and a QR code",
         sk: "Stránka produktu džínsov v tmavom režime so zásobami podľa veľkostí, odhadom predaja a QR kódom",
@@ -408,9 +441,28 @@ export const modernFashionStore: Project = {
       },
     },
     {
+      src: "/images/projects/modern-fashion-store/order-stock.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Purchase order form with products and suggested quantities",
+        sk: "Formulár objednávky tovaru s produktmi a navrhnutým množstvom",
+        de: "Bestellformular mit Produkten und vorgeschlagenen Mengen",
+        cs: "Formulář objednávky zboží s produkty a navrženým množstvím",
+        hu: "Beszerzési űrlap termékekkel és javasolt mennyiségekkel",
+      },
+      caption: {
+        en: "Ordering stock: the quantities are suggested from recent sales and can be changed.",
+        sk: "Objednávanie tovaru: množstvá sú navrhnuté podľa nedávneho predaja a dajú sa zmeniť.",
+        de: "Ware nachbestellen: Die Mengen werden aus jüngsten Verkäufen vorgeschlagen und lassen sich ändern.",
+        cs: "Objednávání zboží: množství je navrženo podle nedávného prodeje a dá se změnit.",
+        hu: "Árurendelés: a mennyiségeket a friss eladások alapján javasolja a rendszer, és módosíthatók.",
+      },
+    },
+    {
       src: "/images/projects/modern-fashion-store/shelf-label.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Printable shelf label with the product name, price, category and a QR code",
         sk: "Štítok na regál na tlač s názvom produktu, cenou, kategóriou a QR kódom",
@@ -428,8 +480,8 @@ export const modernFashionStore: Project = {
     },
     {
       src: "/images/projects/modern-fashion-store/transactions.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Transactions page with a month picker, sales totals and sales grouped by month",
         sk: "Stránka transakcií s výberom mesiaca, súčtami predaja a predajmi zoskupenými po mesiacoch",
@@ -447,8 +499,8 @@ export const modernFashionStore: Project = {
     },
     {
       src: "/images/projects/modern-fashion-store/statistics.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Sales statistics with monthly revenue bars and a revenue-by-category donut chart",
         sk: "Štatistiky predaja so stĺpcami mesačných tržieb a koláčovým grafom tržieb podľa kategórií",

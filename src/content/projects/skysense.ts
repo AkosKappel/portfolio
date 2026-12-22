@@ -63,6 +63,13 @@ export const skysense: Project = {
       hu: "A mai nap a 30 éves éghajlati átlaghoz mérve, ugyanaz a dátum az elmúlt tíz év mindegyikében, és mióta nem esett",
     },
     {
+      en: "Any past day, week, month or year against its normal, how the local weather has changed since 1961, and what climate models expect for the 2040s",
+      sk: "Ktorýkoľvek minulý deň, týždeň, mesiac či rok oproti normálu, ako sa miestne počasie zmenilo od roku 1961 a čo klimatické modely čakajú v 40. rokoch",
+      de: "Jeder vergangene Tag, jede Woche, jeder Monat und jedes Jahr im Vergleich zum Normalwert, wie sich das Wetter vor Ort seit 1961 verändert hat und was Klimamodelle für die 2040er erwarten",
+      cs: "Kterýkoli minulý den, týden, měsíc či rok oproti normálu, jak se místní počasí změnilo od roku 1961 a co klimatické modely čekají ve 40. letech",
+      hu: "Bármely múltbeli nap, hét, hónap vagy év az átlaghoz képest, hogyan változott a helyi időjárás 1961 óta, és mit várnak a klímamodellek a 2040-es évekre",
+    },
+    {
       en: "Rain radar for the last 2 hours and the model's rain for the next 3, also described in words",
       sk: "Dažďový radar za posledné 2 hodiny a dážď z modelu na ďalšie 3, opísaný aj slovami",
       de: "Regenradar für die letzten 2 Stunden und der Modellregen für die nächsten 3, auch in Worten beschrieben",
@@ -91,6 +98,13 @@ export const skysense: Project = {
       hu: "Heti nézet a legjobb nappal tevékenységenként, két hely napról napra összevetve, beágyazható kártya és falikijelző egy régi tablethez",
     },
     {
+      en: "Tiles you can hide, reorder and resize, and a rain check for the weekday commute",
+      sk: "Dlaždice, ktoré môžete skryť, presunúť a zväčšiť či zmenšiť, a kontrola dažďa na ceste do práce",
+      de: "Kacheln, die Sie ausblenden, umsortieren und in der Größe ändern können, und ein Regencheck für den Arbeitsweg",
+      cs: "Dlaždice, které můžete skrýt, přesunout a zvětšit či zmenšit, a kontrola deště na cestě do práce",
+      hu: "Elrejthető, átrendezhető és átméretezhető csempék, valamint esőfigyelés a hétköznapi munkába járáshoz",
+    },
+    {
       en: "Installable and usable offline for places opened before; no accounts and no tracking",
       sk: "Dá sa nainštalovať a funguje offline pre už otvorené miesta; bez účtov a bez sledovania",
       de: "Installierbar und offline nutzbar für bereits geöffnete Orte; keine Konten und kein Tracking",
@@ -98,11 +112,11 @@ export const skysense: Project = {
       hu: "Telepíthető és offline is működik a korábban megnyitott helyekre; nincs fiók és nincs követés",
     },
     {
-      en: "English, German, Slovak, Hungarian and Spanish, light and dark theme",
-      sk: "Angličtina, nemčina, slovenčina, maďarčina a španielčina, svetlá a tmavá téma",
-      de: "Englisch, Deutsch, Slowakisch, Ungarisch und Spanisch, helles und dunkles Design",
-      cs: "Angličtina, němčina, slovenština, maďarština a španělština, světlý a tmavý motiv",
-      hu: "Angol, német, szlovák, magyar és spanyol nyelv, világos és sötét téma",
+      en: "English, German, Slovak, Hungarian and Spanish; light, dark and black-on-white themes, and one that follows the weather",
+      sk: "Angličtina, nemčina, slovenčina, maďarčina a španielčina; svetlá, tmavá a čiernobiela téma a jedna, ktorá sa riadi počasím",
+      de: "Englisch, Deutsch, Slowakisch, Ungarisch und Spanisch; helles, dunkles und schwarz-weißes Theme und eines, das dem Wetter folgt",
+      cs: "Angličtina, němčina, slovenština, maďarština a španělština; světlý, tmavý a černobílý motiv a jeden, který se řídí počasím",
+      hu: "Angol, német, szlovák, magyar és spanyol nyelv; világos, sötét és fekete-fehér téma, valamint egy, amely az időjárást követi",
     },
   ],
   technical: [
@@ -169,8 +183,8 @@ export const skysense: Project = {
   liveUrl: "https://skysense.akoskappel.dev",
   image: {
     src: "/images/projects/skysense-2026.webp",
-    width: 1440,
-    height: 900,
+    width: 1600,
+    height: 1000,
     alt: {
       en: "SkySense for a hot, sunny afternoon in Madrid on a wide screen: the summary, 35 degrees, the umbrella answer and the best times to go out",
       sk: "SkySense pre horúce slnečné popoludnie v Madride na širokej obrazovke: zhrnutie, 35 stupňov, odpoveď o dáždniku a najlepšie časy na von",
@@ -270,14 +284,14 @@ export const skysense: Project = {
     },
     {
       src: "/images/projects/skysense/desktop-rain.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
-        en: "Bratislava on a wide screen with rain until 16:00 and tiles for the umbrella, darkness and wind",
-        sk: "Bratislava na širokej obrazovke s dažďom do 16:00 a dlaždicami pre dáždnik, tmu a vietor",
-        de: "Bratislava auf einem breiten Bildschirm mit Regen bis 16:00 und Kacheln für Schirm, Dunkelheit und Wind",
-        cs: "Bratislava na široké obrazovce s deštěm do 16:00 a dlaždicemi pro deštník, tmu a vítr",
-        hu: "Pozsony széles képernyőn, eső 16:00-ig, csempék az esernyőhöz, a sötétedéshez és a szélhez",
+        en: "Bratislava on a wide screen with rain until 16:00 and tiles for the umbrella and activities",
+        sk: "Bratislava na širokej obrazovke s dažďom do 16:00 a dlaždicami pre dáždnik a aktivity",
+        de: "Bratislava auf einem breiten Bildschirm mit Regen bis 16:00 und Kacheln für Regenschirm und Aktivitäten",
+        cs: "Bratislava na široké obrazovce s deštěm do 16:00 a dlaždicemi pro deštník a aktivity",
+        hu: "Pozsony széles képernyőn, 16:00-ig tartó esővel, az esernyő és a tevékenységek csempéivel",
       },
       caption: {
         en: "A rainy morning: the umbrella tile says until when, and how many model runs agree.",
@@ -327,8 +341,8 @@ export const skysense: Project = {
     },
     {
       src: "/images/projects/skysense/models.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Five weather models compared for Madrid, with temperature lines and each model's rain",
         sk: "Päť modelov počasia porovnaných pre Madrid s krivkami teploty a dažďom každého modelu",
@@ -342,6 +356,25 @@ export const skysense: Project = {
         de: "Fünf Vorhersagezentren nebeneinander: wo sie übereinstimmen, ist die Vorhersage solide.",
         cs: "Pět předpovědních center vedle sebe: kde se shodují, je předpověď spolehlivá.",
         hu: "Öt előrejelző központ egymás mellett: ahol egyeznek, ott az előrejelzés megbízható.",
+      },
+    },
+    {
+      src: "/images/projects/skysense/week.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Week view with the best day for each activity and a 10-day forecast",
+        sk: "Týždenný prehľad s najlepším dňom pre každú aktivitu a predpoveďou na 10 dní",
+        de: "Wochenansicht mit dem besten Tag je Aktivität und einer 10-Tage-Vorhersage",
+        cs: "Týdenní přehled s nejlepším dnem pro každou aktivitu a předpovědí na 10 dní",
+        hu: "Heti nézet minden tevékenység legjobb napjával és 10 napos előrejelzéssel",
+      },
+      caption: {
+        en: "The week view: which day suits each activity best.",
+        sk: "Týždenný prehľad: ktorý deň sa na ktorú aktivitu hodí najviac.",
+        de: "Die Wochenansicht: welcher Tag für welche Aktivität am besten passt.",
+        cs: "Týdenní přehled: který den se na kterou aktivitu hodí nejvíc.",
+        hu: "A heti nézet: melyik nap melyik tevékenységhez a legjobb.",
       },
     },
     {

@@ -28,11 +28,11 @@ export const pokedex: Project = {
       hu: "Keresés név vagy szám alapján bármelyik oldalról; az ékezetek és az írásjelek nem számítanak",
     },
     {
-      en: "Filter by up to two types and a region, sort, and share the result by URL",
-      sk: "Filter až podľa dvoch typov a regiónu, triedenie a zdieľanie výsledku cez URL",
-      de: "Filtern nach bis zu zwei Typen und einer Region, Sortieren und Teilen des Ergebnisses per URL",
-      cs: "Filtr až podle dvou typů a regionu, řazení a sdílení výsledku přes URL",
-      hu: "Szűrés legfeljebb két típusra és egy régióra, rendezés és az eredmény megosztása URL-lel",
+      en: "Filter by up to two types, a region and minimum base stats, sort by any single stat, and share the result by URL",
+      sk: "Filtrovanie podľa najviac dvoch typov, regiónu a minimálnych základných štatistík, zoradenie podľa ktorejkoľvek z nich a zdieľanie výsledku cez URL",
+      de: "Filter nach bis zu zwei Typen, Region und minimalen Basiswerten, Sortierung nach jedem einzelnen Wert, und das Ergebnis lässt sich per URL teilen",
+      cs: "Filtrování podle nejvýše dvou typů, regionu a minimálních základních statistik, řazení podle kterékoli z nich a sdílení výsledku přes URL",
+      hu: "Szűrés legfeljebb két típusra, régióra és minimális alapértékekre, rendezés bármelyik érték szerint, az eredmény pedig URL-lel megosztható",
     },
     {
       en: "Pokémon pages with artwork, shiny versions, stats, type matchups, evolutions with conditions, moves, forms and cries",
@@ -42,11 +42,11 @@ export const pokedex: Project = {
       hu: "Pokémon-oldalak illusztrációkkal, shiny változatokkal, statisztikákkal, típusviszonyokkal, feltételekkel ellátott fejlődésekkel, támadásokkal, formákkal és hangokkal",
     },
     {
-      en: "A team builder that shows shared weaknesses and attack coverage",
-      sk: "Skladač tímu, ktorý ukáže spoločné slabiny a pokrytie útokmi",
-      de: "Ein Team-Builder, der gemeinsame Schwächen und die Abdeckung durch Attacken zeigt",
-      cs: "Skladač týmu, který ukáže společné slabiny a pokrytí útoky",
-      hu: "Csapatépítő, amely megmutatja a közös gyengeségeket és a támadások lefedettségét",
+      en: "A team builder with up to four moves and an ability per Pokémon, both counted in the shared weaknesses and attack coverage, and suggestions of Pokémon that close the gaps",
+      sk: "Zostavovač tímu s najviac štyrmi útokmi a schopnosťou pre každého Pokémona, ktoré sa rátajú do spoločných slabín a pokrytia útokov, a s návrhmi Pokémonov, ktorí medzery vyplnia",
+      de: "Ein Team-Builder mit bis zu vier Attacken und einer Fähigkeit pro Pokémon, die in gemeinsame Schwächen und Angriffsabdeckung einfließen, und Vorschlägen für Pokémon, die Lücken schließen",
+      cs: "Sestavovač týmu s nejvýše čtyřmi útoky a schopností pro každého Pokémona, které se počítají do společných slabin a pokrytí útoků, a s návrhy Pokémonů, kteří mezery vyplní",
+      hu: "Csapatépítő Pokémononként legfeljebb négy támadással és egy képességgel, amelyek beleszámítanak a közös gyengeségekbe és a támadási lefedettségbe, valamint javaslatokkal a hiányokat pótló Pokémonokra",
     },
     {
       en: "Searchable lists of moves, abilities and items; each move and ability page lists the Pokémon that learn or have it",
@@ -105,6 +105,13 @@ export const pokedex: Project = {
       de: "Pokémon-Details werden beim Öffnen einer Seite von den REST-Endpunkten der PokéAPI geladen, und der Service Worker speichert sie samt Artworks 30 Tage im Cache",
       cs: "Detaily Pokémona se načtou z REST API PokéAPI až při otevření stránky a service worker je spolu s ilustracemi uchová 30 dní",
       hu: "A Pokémonok részletei az oldal megnyitásakor töltődnek be a PokéAPI REST végpontjairól, a service worker pedig az illusztrációkkal együtt 30 napig gyorsítótárazza őket",
+    },
+    {
+      en: "When PokéAPI is down, detail pages fall back to a saved copy of the data, without artwork and cries",
+      sk: "Keď PokéAPI nefunguje, stránky detailov použijú uloženú kópiu dát, bez obrázkov a zvukov",
+      de: "Wenn PokéAPI ausfällt, nutzen die Detailseiten eine gespeicherte Kopie der Daten, ohne Artworks und Rufe",
+      cs: "Když PokéAPI nefunguje, stránky detailů použijí uloženou kopii dat, bez obrázků a zvuků",
+      hu: "Ha a PokéAPI nem elérhető, a részletes oldalak az adatok mentett másolatát használják, képek és hangok nélkül",
     },
     {
       en: "A script refreshes the data snapshots from PokéAPI through GraphQL when new games come out",
@@ -167,8 +174,8 @@ export const pokedex: Project = {
   gallery: [
     {
       src: "/images/projects/pokedex/pokemon.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Pokémon detail page with stats, types and evolutions",
         sk: "Detail Pokémona so štatistikami, typmi a evolúciami",
@@ -186,27 +193,27 @@ export const pokedex: Project = {
     },
     {
       src: "/images/projects/pokedex/browse-dark.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
-        en: "Grid of Pokémon cards in the dark theme",
-        sk: "Mriežka kariet Pokémonov v tmavom režime",
-        de: "Raster aus Pokémon-Karten im dunklen Design",
-        cs: "Mřížka karet Pokémonů v tmavém režimu",
-        hu: "Pokémon-kártyák rácsa sötét témában",
+        en: "Water Pokémon with high attack sorted by speed, in the dark theme",
+        sk: "Vodní Pokémoni s vysokým útokom zoradení podľa rýchlosti, v tmavom režime",
+        de: "Wasser-Pokémon mit hohem Angriff, nach Initiative sortiert, im dunklen Theme",
+        cs: "Vodní Pokémoni s vysokým útokem seřazení podle rychlosti, v tmavém režimu",
+        hu: "Magas támadású víz típusú Pokémonok sebesség szerint rendezve, sötét témában",
       },
       caption: {
-        en: "Browsing all 1025 Pokémon in the dark theme.",
-        sk: "Prehliadanie všetkých 1025 Pokémonov v tmavom režime.",
-        de: "Alle 1025 Pokémon im dunklen Design durchsuchen.",
-        cs: "Procházení všech 1025 Pokémonů v tmavém režimu.",
-        hu: "Mind az 1025 Pokémon böngészése sötét témában.",
+        en: "Filters for type and minimum stats, here Water types with at least 90 attack, fastest first.",
+        sk: "Filtre podľa typu a minimálnych štatistík, tu vodný typ s útokom aspoň 90, od najrýchlejších.",
+        de: "Filter nach Typ und Mindestwerten, hier Wasser-Typen mit mindestens 90 Angriff, die schnellsten zuerst.",
+        cs: "Filtry podle typu a minimálních statistik, zde vodní typ s útokem alespoň 90, od nejrychlejších.",
+        hu: "Szűrők típusra és minimális értékekre: itt a legalább 90-es támadású víz típusúak, a leggyorsabbal kezdve.",
       },
     },
     {
       src: "/images/projects/pokedex/team-builder.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Team builder with six Pokémon and an analysis of weaknesses and coverage",
         sk: "Skladač tímu so šiestimi Pokémonmi a rozborom slabín a pokrytia",
@@ -215,17 +222,17 @@ export const pokedex: Project = {
         hu: "Csapatépítő hat Pokémonnal, a gyengeségek és a lefedettség elemzésével",
       },
       caption: {
-        en: "Team builder: shared weaknesses, attack coverage and a table per attack type.",
-        sk: "Skladač tímu: spoločné slabiny, pokrytie útokmi a tabuľka pre každý typ útoku.",
-        de: "Team-Builder: gemeinsame Schwächen, Abdeckung durch Attacken und eine Tabelle pro Attackentyp.",
-        cs: "Skladač týmu: společné slabiny, pokrytí útoky a tabulka pro každý typ útoku.",
-        hu: "Csapatépítő: közös gyengeségek, a támadások lefedettsége és táblázat támadástípusonként.",
+        en: "Team builder: each member's moves and ability count towards weaknesses and attack coverage.",
+        sk: "Zostavovač tímu: útoky a schopnosť každého člena sa rátajú do slabín a pokrytia útokov.",
+        de: "Team-Builder: Attacken und Fähigkeit jedes Mitglieds zählen bei Schwächen und Angriffsabdeckung mit.",
+        cs: "Sestavovač týmu: útoky a schopnost každého člena se počítají do slabin a pokrytí útoků.",
+        hu: "Csapatépítő: minden tag támadásai és képessége beleszámít a gyengeségekbe és a támadási lefedettségbe.",
       },
     },
     {
       src: "/images/projects/pokedex/compare.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Venusaur, Charizard and Blastoise compared stat by stat",
         sk: "Venusaur, Charizard a Blastoise porovnaní podľa štatistík",
@@ -243,8 +250,8 @@ export const pokedex: Project = {
     },
     {
       src: "/images/projects/pokedex/quiz.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Black silhouette of a Pokémon with a field for the guess",
         sk: "Čierna silueta Pokémona s políčkom na tip",
@@ -262,8 +269,8 @@ export const pokedex: Project = {
     },
     {
       src: "/images/projects/pokedex/move.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Flamethrower move page with power, accuracy and the Pokémon that learn it",
         sk: "Stránka útoku Flamethrower so silou, presnosťou a Pokémonmi, ktorí ho poznajú",

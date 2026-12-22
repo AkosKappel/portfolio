@@ -28,11 +28,11 @@ export const feastFinder: Project = {
       hu: "Keresés név szerint, vagy böngészés kezdőbetű, kategória, hozzávaló vagy konyha szerint",
     },
     {
-      en: '"What\'s in my fridge": pick several ingredients and find meals that use all of them, or all but one',
-      sk: "„Čo mám v chladničke“: vyberte viac surovín a nájdite jedlá, ktoré ich použijú všetky alebo všetky okrem jednej",
-      de: "„Was ist in meinem Kühlschrank“: mehrere Zutaten wählen und Gerichte finden, die alle davon verwenden oder alle bis auf eine",
-      cs: "„Co mám v lednici“: vyberte více surovin a najděte jídla, která je použijí všechna nebo všechna kromě jedné",
-      hu: "„Mi van a hűtőmben”: válasszon ki több hozzávalót, és keressen olyan ételeket, amelyek mindet felhasználják, vagy egy kivételével mindet",
+      en: '"What\'s in my fridge": pick what you have and get meals ranked by how much of the recipe is already at home, with the missing ingredients listed; salt, pepper, water and oil can count as always there',
+      sk: "„Čo mám v chladničke“: vyberte, čo máte, a dostanete jedlá zoradené podľa toho, koľko z receptu už máte doma, aj so zoznamom chýbajúcich surovín; soľ, korenie, voda a olej sa môžu rátať ako vždy dostupné",
+      de: "„Was ist in meinem Kühlschrank“: wählen Sie, was Sie haben, und Sie erhalten Gerichte, sortiert danach, wie viel vom Rezept schon zu Hause ist, samt fehlender Zutaten; Salz, Pfeffer, Wasser und Öl können immer als vorhanden gelten",
+      cs: "„Co mám v lednici“: vyberte, co máte, a dostanete jídla seřazená podle toho, kolik z receptu už máte doma, i se seznamem chybějících surovin; sůl, pepř, voda a olej se mohou počítat jako vždy dostupné",
+      hu: "„Mi van a hűtőmben”: válassza ki, ami otthon van, és az ételek aszerint rendezve jelennek meg, hogy a recept mekkora része van már meg, a hiányzó hozzávalókkal együtt; a só, a bors, a víz és az olaj mindig meglévőnek számíthat",
     },
     {
       en: "Cooking mode: one step at a time, full screen, the screen stays on, timers taken from the recipe",
@@ -49,11 +49,18 @@ export const feastFinder: Project = {
       hu: "Az elkészítés felolvasása az aktuális lépés kiemelésével",
     },
     {
-      en: "Ingredient checklist, a shopping list for several meals, metric or US units",
-      sk: "Kontrolný zoznam surovín, nákupný zoznam pre viac jedál, metrické alebo americké jednotky",
-      de: "Checkliste für Zutaten, eine Einkaufsliste für mehrere Gerichte, metrische oder US-Einheiten",
-      cs: "Kontrolní seznam surovin, nákupní seznam pro více jídel, metrické nebo americké jednotky",
-      hu: "Kipipálható hozzávalólista, bevásárlólista több ételhez, metrikus vagy amerikai mértékegységek",
+      en: "Recipes halved, doubled or tripled, in metric or US units",
+      sk: "Recepty na polovičnú, dvojnásobnú alebo trojnásobnú dávku, v metrických alebo amerických jednotkách",
+      de: "Rezepte in halber, doppelter oder dreifacher Menge, in metrischen oder US-Einheiten",
+      cs: "Recepty na poloviční, dvojnásobnou nebo trojnásobnou dávku, v metrických nebo amerických jednotkách",
+      hu: "Receptek fél, dupla vagy tripla adagban, metrikus vagy amerikai mértékegységekkel",
+    },
+    {
+      en: "A shopping list that adds up the amounts from several meals and groups them by aisle",
+      sk: "Nákupný zoznam, ktorý sčíta množstvá z viacerých jedál a zoskupí ich podľa oddelení v obchode",
+      de: "Eine Einkaufsliste, die die Mengen aus mehreren Gerichten addiert und nach Supermarktabteilung gruppiert",
+      cs: "Nákupní seznam, který sečte množství z více jídel a seskupí je podle oddělení v obchodě",
+      hu: "Bevásárlólista, amely összeadja a több ételhez szükséges mennyiségeket, és az áruház részlegei szerint csoportosítja őket",
     },
     {
       en: "Favourites, share and print, dark mode, works offline",
@@ -105,6 +112,13 @@ export const feastFinder: Project = {
       de: "API-Antworten werden 30 Minuten im Speicher gecacht und identische Anfragen zusammengeführt",
       cs: "Odpovědi API se ukládají do paměti na 30 minut a stejné požadavky se sloučí do jednoho",
       hu: "Az API-válaszok 30 percig a memóriában maradnak, az azonos kérések pedig összevonódnak",
+    },
+    {
+      en: "A saved copy of the recipes ships with the site and takes over when TheMealDB is down",
+      sk: "S webom sa nasadzuje aj uložená kópia receptov, ktorá sa použije, keď TheMealDB nefunguje",
+      de: "Eine gespeicherte Kopie der Rezepte wird mit der Seite ausgeliefert und springt ein, wenn TheMealDB ausfällt",
+      cs: "S webem se nasazuje i uložená kopie receptů, která se použije, když TheMealDB nefunguje",
+      hu: "Az oldallal együtt a receptek mentett másolata is települ, és ez lép be, ha a TheMealDB nem elérhető",
     },
     {
       en: "A small service worker keeps the app shell, recipes and images, so visited pages open offline",
@@ -170,8 +184,8 @@ export const feastFinder: Project = {
   gallery: [
     {
       src: "/images/projects/feast-finder/fridge.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Ingredient picker that finds meals from what is in the fridge",
         sk: "Výber ingrediencií, ktorý nájde jedlá z toho, čo je v chladničke",
@@ -180,17 +194,17 @@ export const feastFinder: Project = {
         hu: "Hozzávaló-választó, amely a hűtő tartalmából talál ételeket",
       },
       caption: {
-        en: '"What is in my fridge": pick several ingredients and get the meals that use all of them.',
-        sk: '„Čo mám v chladničke": vyberte niekoľko ingrediencií a dostanete jedlá, ktoré ich obsahujú všetky.',
-        de: "„Was ist in meinem Kühlschrank“: mehrere Zutaten wählen und Gerichte erhalten, die alle davon enthalten.",
-        cs: "„Co mám v lednici“: vyberte několik ingrediencí a dostanete jídla, která je obsahují všechna.",
-        hu: "„Mi van a hűtőmben”: válasszon ki több hozzávalót, és megkapja azokat az ételeket, amelyek mindet tartalmazzák.",
+        en: '"What is in my fridge": meals ranked by how much of the recipe you already have, with what is missing.',
+        sk: "„Čo mám v chladničke“: jedlá zoradené podľa toho, koľko z receptu už máte, aj s tým, čo chýba.",
+        de: "„Was ist in meinem Kühlschrank“: Gerichte, sortiert danach, wie viel vom Rezept Sie schon haben, mit den fehlenden Zutaten.",
+        cs: "„Co mám v lednici“: jídla seřazená podle toho, kolik z receptu už máte, i s tím, co chybí.",
+        hu: "„Mi van a hűtőmben”: ételek aszerint rendezve, hogy a recept mekkora része van már meg, a hiányzó hozzávalókkal.",
       },
     },
     {
       src: "/images/projects/feast-finder/meal.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Recipe page with a photo, ingredients and instructions",
         sk: "Stránka receptu s fotkou, ingredienciami a postupom",
@@ -199,17 +213,17 @@ export const feastFinder: Project = {
         hu: "Receptoldal fotóval, hozzávalókkal és elkészítési útmutatóval",
       },
       caption: {
-        en: "Recipe page with ingredients, steps, favourites, sharing and printing.",
-        sk: "Stránka receptu s ingredienciami, krokmi, obľúbenými, zdieľaním a tlačou.",
-        de: "Rezeptseite mit Zutaten, Schritten, Favoriten, Teilen und Drucken.",
-        cs: "Stránka receptu s ingrediencemi, kroky, oblíbenými, sdílením a tiskem.",
-        hu: "Receptoldal hozzávalókkal, lépésekkel, kedvencekkel, megosztással és nyomtatással.",
+        en: "Recipe page with adjustable amounts, steps, favourites, sharing and printing.",
+        sk: "Stránka receptu s nastaviteľným množstvom, krokmi, obľúbenými, zdieľaním a tlačou.",
+        de: "Rezeptseite mit anpassbaren Mengen, Schritten, Favoriten, Teilen und Drucken.",
+        cs: "Stránka receptu s nastavitelným množstvím, kroky, oblíbenými, sdílením a tiskem.",
+        hu: "Receptoldal állítható mennyiségekkel, lépésekkel, kedvencekkel, megosztással és nyomtatással.",
       },
     },
     {
       src: "/images/projects/feast-finder/cooking-mode.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Cooking mode showing one large recipe step at a time",
         sk: "Režim varenia, ktorý ukazuje jeden veľký krok receptu naraz",
@@ -227,8 +241,8 @@ export const feastFinder: Project = {
     },
     {
       src: "/images/projects/feast-finder/planner.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Weekly meal planner with meals for lunch and dinner",
         sk: "Týždenný plánovač s jedlami na obed a večeru",
@@ -245,9 +259,28 @@ export const feastFinder: Project = {
       },
     },
     {
+      src: "/images/projects/feast-finder/shopping-list.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Shopping list with ingredients grouped by aisle and amounts added up from several meals",
+        sk: "Nákupný zoznam so surovinami podľa oddelení a množstvami sčítanými z viacerých jedál",
+        de: "Einkaufsliste mit Zutaten nach Abteilung und addierten Mengen aus mehreren Gerichten",
+        cs: "Nákupní seznam se surovinami podle oddělení a množstvím sečteným z více jídel",
+        hu: "Bevásárlólista részlegek szerint csoportosított hozzávalókkal és több ételből összeadott mennyiségekkel",
+      },
+      caption: {
+        en: "The shopping list adds up the same ingredient across meals and sorts it by aisle.",
+        sk: "Nákupný zoznam sčíta rovnakú surovinu z viacerých jedál a zoradí ju podľa oddelení.",
+        de: "Die Einkaufsliste addiert gleiche Zutaten aus mehreren Gerichten und ordnet sie nach Abteilung.",
+        cs: "Nákupní seznam sečte stejnou surovinu z více jídel a seřadí ji podle oddělení.",
+        hu: "A bevásárlólista összeadja a több ételben szereplő azonos hozzávalókat, és részlegek szerint rendezi őket.",
+      },
+    },
+    {
       src: "/images/projects/feast-finder/cuisines.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Grid of countries with flags and meal counts",
         sk: "Mriežka krajín s vlajkami a počtom jedál",
@@ -265,8 +298,8 @@ export const feastFinder: Project = {
     },
     {
       src: "/images/projects/feast-finder/ingredients-dark.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Ingredient cards with photos in the dark theme",
         sk: "Karty surovín s fotkami v tmavom režime",
@@ -293,11 +326,11 @@ export const feastFinder: Project = {
         hu: "Előre elkészített ételindex a hűtős kereséshez",
       },
       text: {
-        en: 'TheMealDB\'s free API filters by one ingredient at a time, so "what can I cook with these five things" would mean a request per ingredient. Instead a build script collects every meal with its ingredients and country into one small JSON file, and the matching runs in the browser: meals with all your ingredients, or all but one. A weekly CI run refreshes the file, so new recipes can be up to a week late.',
-        sk: "Bezplatné API TheMealDB filtruje vždy len podľa jednej suroviny, takže „čo uvarím z týchto piatich vecí“ by znamenalo požiadavku na každú surovinu. Namiesto toho skript pri zostavení zozbiera všetky jedlá so surovinami a krajinou do jedného malého JSON súboru a porovnávanie beží v prehliadači: jedlá so všetkými surovinami alebo so všetkými okrem jednej. Týždenný beh v CI súbor obnovuje, takže nové recepty môžu meškať až týždeň.",
-        de: "Die kostenlose API von TheMealDB filtert immer nur nach einer Zutat, „was koche ich aus diesen fünf Dingen“ hieße also eine Anfrage pro Zutat. Stattdessen sammelt ein Build-Skript alle Gerichte mit Zutaten und Land in einer kleinen JSON-Datei, und der Abgleich läuft im Browser: Gerichte mit allen Zutaten oder allen bis auf eine. Ein wöchentlicher CI-Lauf erneuert die Datei, neue Rezepte können also bis zu einer Woche später erscheinen.",
-        cs: "Bezplatné API TheMealDB filtruje vždy jen podle jedné suroviny, takže „co uvařím z těchto pěti věcí“ by znamenalo požadavek na každou surovinu. Místo toho skript při sestavení posbírá všechna jídla se surovinami a zemí do jednoho malého JSON souboru a porovnávání běží v prohlížeči: jídla se všemi surovinami, nebo se všemi kromě jedné. Týdenní běh v CI soubor obnovuje, takže nové recepty mohou mít zpoždění až týden.",
-        hu: "A TheMealDB ingyenes API-ja egyszerre csak egy hozzávalóra szűr, így a „mit főzzek ebből az öt dologból” hozzávalónként egy kérést jelentene. Ehelyett egy build-szkript minden ételt a hozzávalóival és az országával egyetlen kis JSON-fájlba gyűjt, az egyeztetés pedig a böngészőben fut: az összes hozzávalót tartalmazó ételek, vagy azok, amelyekből csak egy hiányzik. Egy heti CI-futás frissíti a fájlt, így az új receptek akár egy hetet is késhetnek.",
+        en: 'TheMealDB\'s free API filters by one ingredient at a time, so "what can I cook with these five things" would mean a request per ingredient. Instead a build script collects every meal with its ingredients and country into one small JSON file, and the matching runs in the browser: meals are ranked by how much of the recipe you already have. A weekly CI run refreshes the file, so new recipes can be up to a week late.',
+        sk: "Bezplatné API TheMealDB filtruje vždy len podľa jednej suroviny, takže „čo uvarím z týchto piatich vecí“ by znamenalo požiadavku na každú surovinu. Namiesto toho skript pri zostavení zozbiera všetky jedlá so surovinami a krajinou do jedného malého JSON súboru a porovnávanie beží v prehliadači: jedlá sa zoradia podľa toho, koľko z receptu už máte. Týždenný beh v CI súbor obnovuje, takže nové recepty môžu meškať až týždeň.",
+        de: "Die kostenlose API von TheMealDB filtert immer nur nach einer Zutat, „was koche ich aus diesen fünf Dingen“ hieße also eine Anfrage pro Zutat. Stattdessen sammelt ein Build-Skript alle Gerichte mit Zutaten und Land in einer kleinen JSON-Datei, und der Abgleich läuft im Browser: Die Gerichte werden danach sortiert, wie viel vom Rezept Sie schon haben. Ein wöchentlicher CI-Lauf erneuert die Datei, neue Rezepte können also bis zu einer Woche später erscheinen.",
+        cs: "Bezplatné API TheMealDB filtruje vždy jen podle jedné suroviny, takže „co uvařím z těchto pěti věcí“ by znamenalo požadavek na každou surovinu. Místo toho skript při sestavení posbírá všechna jídla se surovinami a zemí do jednoho malého JSON souboru a porovnávání běží v prohlížeči: jídla se seřadí podle toho, kolik z receptu už máte. Týdenní běh v CI soubor obnovuje, takže nové recepty mohou mít zpoždění až týden.",
+        hu: "A TheMealDB ingyenes API-ja egyszerre csak egy hozzávalóra szűr, így a „mit főzzek ebből az öt dologból” hozzávalónként egy kérést jelentene. Ehelyett egy build-szkript minden ételt a hozzávalóival és az országával egyetlen kis JSON-fájlba gyűjt, az egyeztetés pedig a böngészőben fut: az ételek aszerint kerülnek sorba, hogy a recept mekkora része van már meg. Egy heti CI-futás frissíti a fájlt, így az új receptek akár egy hetet is késhetnek.",
       },
     },
     {

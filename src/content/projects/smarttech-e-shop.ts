@@ -114,6 +114,13 @@ export const smarttechEShop: Project = {
       hu: "Csillagos értékelések, kívánságlista és legfeljebb négy telefon egymás melletti összehasonlítása",
     },
     {
+      en: "Similar phones on every product page, chosen by price, system, brand and display size",
+      sk: "Podobné telefóny na stránke každého produktu, vybrané podľa ceny, systému, značky a veľkosti displeja",
+      de: "Ähnliche Smartphones auf jeder Produktseite, ausgewählt nach Preis, System, Marke und Displaygröße",
+      cs: "Podobné telefony na stránce každého produktu, vybrané podle ceny, systému, značky a velikosti displeje",
+      hu: "Hasonló telefonok minden termékoldalon, ár, rendszer, márka és kijelzőméret alapján kiválasztva",
+    },
+    {
       en: "A notification when a phone on the wishlist is back in stock or gets cheaper",
       sk: "Upozornenie, keď je telefón zo zoznamu želaní znova na sklade alebo zlacnie",
       de: "Eine Benachrichtigung, wenn ein Handy von der Wunschliste wieder vorrätig oder günstiger ist",
@@ -121,11 +128,11 @@ export const smarttechEShop: Project = {
       hu: "Értesítés, ha egy kívánságlistás telefon újra raktáron van vagy olcsóbb lett",
     },
     {
-      en: "Order history with the status of each order",
-      sk: "História objednávok so stavom každej z nich",
-      de: "Bestellverlauf mit dem Status jeder Bestellung",
-      cs: "Historie objednávek se stavem každé z nich",
-      hu: "Rendelési előzmények az egyes rendelések állapotával",
+      en: "Order pages with the status, a printable invoice and cancelling before the order ships, plus a notification when the status changes",
+      sk: "Stránky objednávok so stavom, faktúrou na tlač a možnosťou zrušenia pred odoslaním, a k tomu upozornenie pri zmene stavu",
+      de: "Bestellseiten mit Status, druckbarer Rechnung und Stornierung vor dem Versand, dazu eine Benachrichtigung bei Statusänderungen",
+      cs: "Stránky objednávek se stavem, fakturou k tisku a možností zrušení před odesláním, a k tomu upozornění při změně stavu",
+      hu: "Rendelési oldalak állapottal, nyomtatható számlával és a feladás előtti lemondás lehetőségével, valamint értesítéssel az állapot változásakor",
     },
     {
       en: "Ctrl+K quick find for pages and phones, and a dark mode",
@@ -151,11 +158,11 @@ export const smarttechEShop: Project = {
   ],
   technical: [
     {
-      en: "About 140 tests run against PostgreSQL in GitHub Actions",
-      sk: "Asi 140 testov beží proti PostgreSQL v GitHub Actions",
-      de: "Rund 140 Tests laufen gegen PostgreSQL in GitHub Actions",
-      cs: "Asi 140 testů běží proti PostgreSQL v GitHub Actions",
-      hu: "Körülbelül 140 teszt fut PostgreSQL ellen GitHub Actionsben",
+      en: "Feature tests run against PostgreSQL in GitHub Actions",
+      sk: "Feature testy bežia v GitHub Actions proti PostgreSQL",
+      de: "Feature-Tests laufen in GitHub Actions gegen PostgreSQL",
+      cs: "Feature testy běží v GitHub Actions proti PostgreSQL",
+      hu: "A feature tesztek a GitHub Actionsben PostgreSQL-en futnak",
     },
     {
       en: "Admin routes protected by gates and a policy; demo admins have their own rate limit and never touch the shop's products or orders",
@@ -367,11 +374,11 @@ export const smarttechEShop: Project = {
       width: 1600,
       height: 1000,
       alt: {
-        en: "Product page of a Sony phone with quantity, total price and an add to cart button",
-        sk: "Stránka produktu telefónu Sony s množstvom, celkovou cenou a tlačidlom do košíka",
-        de: "Produktseite eines Sony-Handys mit Menge, Gesamtpreis und einem Button zum Warenkorb",
-        cs: "Stránka produktu telefonu Sony s množstvím, celkovou cenou a tlačítkem do košíku",
-        hu: "Egy Sony telefon termékoldala mennyiséggel, végösszeggel és kosárba gombbal",
+        en: "Product page of a Nokia phone with quantity, total price and an add to cart button",
+        sk: "Stránka telefónu Nokia s množstvom, celkovou cenou a tlačidlom na pridanie do košíka",
+        de: "Produktseite eines Nokia-Smartphones mit Menge, Gesamtpreis und Warenkorb-Button",
+        cs: "Stránka telefonu Nokia s množstvím, celkovou cenou a tlačítkem pro přidání do košíku",
+        hu: "Egy Nokia telefon termékoldala mennyiséggel, végösszeggel és kosárba gombbal",
       },
       caption: {
         en: "Product detail with quantity, live total and specifications.",
@@ -383,8 +390,8 @@ export const smarttechEShop: Project = {
     },
     {
       src: "/images/projects/smarttech-e-shop/search.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Search suggestions for the misspelt query samsng, listing Samsung phones with photos and prices",
         sk: "Návrhy vyhľadávania pre preklep samsng so zoznamom telefónov Samsung s fotkami a cenami",
@@ -402,14 +409,14 @@ export const smarttechEShop: Project = {
     },
     {
       src: "/images/projects/smarttech-e-shop/catalog-dark.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
-        en: "Smartphone catalog in the dark theme filtered to Apple, Google and Samsung, sorted by price",
-        sk: "Katalóg smartfónov v tmavom režime filtrovaný na Apple, Google a Samsung, zoradený podľa ceny",
-        de: "Smartphone-Katalog im dunklen Design, gefiltert auf Apple, Google und Samsung, nach Preis sortiert",
-        cs: "Katalog smartphonů v tmavém režimu filtrovaný na Apple, Google a Samsung, seřazený podle ceny",
-        hu: "Okostelefon-katalógus sötét témában Apple, Google és Samsung szűrővel, ár szerint rendezve",
+        en: "Smartphone catalog in the dark theme filtered to Apple, Google and Samsung",
+        sk: "Katalóg smartfónov v tmavom režime s filtrom na Apple, Google a Samsung",
+        de: "Smartphone-Katalog im dunklen Theme, gefiltert nach Apple, Google und Samsung",
+        cs: "Katalog smartphonů v tmavém režimu s filtrem na Apple, Google a Samsung",
+        hu: "Okostelefon-katalógus sötét témában, Apple, Google és Samsung szűrővel",
       },
       caption: {
         en: "The catalog in the dark theme, with brand filters shown as removable chips.",
@@ -421,14 +428,14 @@ export const smarttechEShop: Project = {
     },
     {
       src: "/images/projects/smarttech-e-shop/cart.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
-        en: "Shopping cart with one phone, a quantity selector, a discount code field and the total",
-        sk: "Košík s jedným telefónom, výberom množstva, poľom na zľavový kód a celkovou sumou",
-        de: "Warenkorb mit einem Handy, Mengenauswahl, einem Feld für Rabattcodes und der Gesamtsumme",
-        cs: "Košík s jedním telefonem, výběrem množství, polem pro slevový kód a celkovou částkou",
-        hu: "Kosár egy telefonnal, mennyiségválasztóval, kedvezménykód-mezővel és a végösszeggel",
+        en: "Shopping cart with two phones, quantity selectors, a discount code field and the total",
+        sk: "Nákupný košík s dvoma telefónmi, výberom množstva, poľom na zľavový kód a celkovou sumou",
+        de: "Warenkorb mit zwei Smartphones, Mengenauswahl, Feld für den Rabattcode und Gesamtsumme",
+        cs: "Nákupní košík se dvěma telefony, výběrem množství, polem na slevový kód a celkovou částkou",
+        hu: "Kosár két telefonnal, mennyiségválasztóval, kedvezménykód mezővel és végösszeggel",
       },
       caption: {
         en: "The cart with a field for discount codes.",
@@ -439,9 +446,28 @@ export const smarttechEShop: Project = {
       },
     },
     {
+      src: "/images/projects/smarttech-e-shop/order.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Order page with the status, ordered phones, delivery and payment",
+        sk: "Stránka objednávky so stavom, objednanými telefónmi, doručením a platbou",
+        de: "Bestellseite mit Status, bestellten Smartphones, Lieferung und Zahlung",
+        cs: "Stránka objednávky se stavem, objednanými telefony, doručením a platbou",
+        hu: "Rendelési oldal az állapottal, a megrendelt telefonokkal, a szállítással és a fizetéssel",
+      },
+      caption: {
+        en: "An order with its status and a printable invoice.",
+        sk: "Objednávka so stavom a faktúrou na tlač.",
+        de: "Eine Bestellung mit Status und druckbarer Rechnung.",
+        cs: "Objednávka se stavem a fakturou k tisku.",
+        hu: "Egy rendelés az állapotával és nyomtatható számlával.",
+      },
+    },
+    {
       src: "/images/projects/smarttech-e-shop/admin-products.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Admin product list with search, sorting, thumbnails, prices and stock badges, and a demo admin notice",
         sk: "Zoznam produktov v administrácii s vyhľadávaním, triedením, náhľadmi, cenami a stavom zásob a upozornením pre demo administrátora",

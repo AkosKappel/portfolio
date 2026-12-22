@@ -28,11 +28,11 @@ export const fakeshop: Project = {
       hu: "Keresés javaslatokkal, valamint ár, értékelés, márka, készlet és kedvezmények szerinti szűrők, mind az URL-ben tárolva",
     },
     {
-      en: "Product pages with a zoomable gallery, reviews and related products",
-      sk: "Stránky produktov s galériou so zoomom, recenziami a podobnými produktmi",
-      de: "Produktseiten mit zoombarer Galerie, Bewertungen und ähnlichen Produkten",
-      cs: "Stránky produktů s galerií s přiblížením, recenzemi a podobnými produkty",
-      hu: "Termékoldalak nagyítható galériával, értékelésekkel és kapcsolódó termékekkel",
+      en: "Product pages with a zoomable gallery, related products and reviews; you can write, edit and delete your own, saved in the browser",
+      sk: "Stránky produktov s galériou s priblížením, súvisiacimi produktmi a recenziami; vlastnú recenziu môžete napísať, upraviť aj zmazať, ukladá sa v prehliadači",
+      de: "Produktseiten mit zoombarer Galerie, ähnlichen Produkten und Bewertungen; eigene Bewertungen können Sie schreiben, bearbeiten und löschen, gespeichert im Browser",
+      cs: "Stránky produktů s galerií s přiblížením, souvisejícími produkty a recenzemi; vlastní recenzi můžete napsat, upravit i smazat, ukládá se v prohlížeči",
+      hu: "Termékoldalak nagyítható galériával, kapcsolódó termékekkel és értékelésekkel; saját értékelését megírhatja, szerkesztheti és törölheti, a böngésző menti el",
     },
     {
       en: "A cart with undo, the promo codes FAKE10 and FREESHIP, and a free-delivery threshold",
@@ -49,6 +49,13 @@ export const fakeshop: Project = {
       hu: "Fizetés kártyaszám-ellenőrzéssel és munkanapokban számolt szállítási időpontokkal; csak az utolsó négy számjegy marad meg",
     },
     {
+      en: "Order pages with delivery tracking, returns that follow each product's return policy, and buy again; nothing is really shipped",
+      sk: "Stránky objednávok so sledovaním doručenia, vrátením podľa podmienok každého produktu a opätovným nákupom; nič sa naozaj neposiela",
+      de: "Bestellseiten mit Sendungsverfolgung, Rückgabe nach den Bedingungen des jeweiligen Produkts und erneutem Kauf; es wird nichts wirklich verschickt",
+      cs: "Stránky objednávek se sledováním doručení, vrácením podle podmínek každého produktu a opětovným nákupem; nic se doopravdy neposílá",
+      hu: "Rendelési oldalak a kiszállítás követésével, az adott termék feltételei szerinti visszaküldéssel és újravásárlással; valójában semmit nem szállítunk ki",
+    },
+    {
       en: "Compare products, wishlist, recently viewed and order history, synced across open tabs",
       sk: "Porovnanie produktov, zoznam želaní, naposledy pozreté a história objednávok, synchronizované medzi kartami",
       de: "Produktvergleich, Wunschliste, zuletzt angesehene Produkte und Bestellverlauf, synchronisiert zwischen offenen Tabs",
@@ -56,11 +63,11 @@ export const fakeshop: Project = {
       hu: "Termék-összehasonlítás, kívánságlista, legutóbb megtekintett termékek és rendelési előzmények, szinkronban a megnyitott lapok között",
     },
     {
-      en: "Dark mode, image transitions from card to product page, installable as an app",
-      sk: "Tmavý režim, prechod obrázka z karty na stránku produktu, inštalácia ako aplikácia",
-      de: "Dunkelmodus, Bildübergänge von der Karte zur Produktseite, als App installierbar",
-      cs: "Tmavý režim, přechod obrázku z karty na stránku produktu, instalace jako aplikace",
-      hu: "Sötét mód, képátmenet a kártyáról a termékoldalra, alkalmazásként telepíthető",
+      en: "Dark mode, image transitions from card to product page, installable as an app that also works offline after the first visit",
+      sk: "Tmavý režim, prechod obrázka z karty na stránku produktu, inštalácia ako aplikácia, ktorá po prvej návšteve funguje aj offline",
+      de: "Dunkelmodus, Bildübergänge von der Karte zur Produktseite, installierbar als App, die nach dem ersten Besuch auch offline funktioniert",
+      cs: "Tmavý režim, přechod obrázku z karty na stránku produktu, instalace jako aplikace, která po první návštěvě funguje i offline",
+      hu: "Sötét mód, képátmenet a kártyáról a termékoldalra, telepíthető alkalmazásként, amely az első látogatás után offline is működik",
     },
     {
       en: "Optional demo sign-in with DummyJSON accounts; checkout then fills in the account's address",
@@ -105,6 +112,20 @@ export const fakeshop: Project = {
       de: "Der Katalog wird einmal geladen und für die Sitzung zwischengespeichert, sodass Suche, Filter, Sortierung und Seitenwechsel im Browser laufen",
       cs: "Katalog se stáhne jednou a zůstane v paměti po dobu relace, takže vyhledávání, filtry, řazení a stránkování běží v prohlížeči",
       hu: "A katalógus egyszer töltődik le, és a munkamenet végéig gyorsítótárban marad, így a keresés, a szűrés, a rendezés és a lapozás a böngészőben fut",
+    },
+    {
+      en: "The build writes an HTML file for every page with its own title and link preview, plus a sitemap",
+      sk: "Build vytvorí pre každú stránku HTML súbor s vlastným titulkom a náhľadom odkazu, a k tomu sitemap",
+      de: "Der Build erzeugt für jede Seite eine HTML-Datei mit eigenem Titel und eigener Linkvorschau, dazu eine Sitemap",
+      cs: "Build vytvoří pro každou stránku HTML soubor s vlastním titulkem a náhledem odkazu, a k tomu sitemapu",
+      hu: "A build minden oldalhoz saját című és linkelőnézetű HTML-fájlt készít, valamint sitemapet",
+    },
+    {
+      en: "A saved copy of the catalog and a small service worker keep the shop running when DummyJSON is slow or down",
+      sk: "Uložená kópia katalógu a malý service worker udržia obchod v chode, aj keď je DummyJSON pomalé alebo nedostupné",
+      de: "Eine gespeicherte Kopie des Katalogs und ein kleiner Service Worker halten den Shop am Laufen, wenn DummyJSON langsam oder nicht erreichbar ist",
+      cs: "Uložená kopie katalogu a malý service worker udrží obchod v chodu, i když je DummyJSON pomalé nebo nedostupné",
+      hu: "A katalógus mentett másolata és egy kis service worker akkor is működésben tartja a boltot, ha a DummyJSON lassú vagy nem elérhető",
     },
     {
       en: "Cart, wishlist, orders and theme are small stores saved to localStorage and read with useSyncExternalStore; the storage event keeps open tabs in sync",
@@ -171,8 +192,8 @@ export const fakeshop: Project = {
   gallery: [
     {
       src: "/images/projects/fakeshop/search.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Product search results with filters",
         sk: "Výsledky vyhľadávania produktov s filtrami",
@@ -190,8 +211,8 @@ export const fakeshop: Project = {
     },
     {
       src: "/images/projects/fakeshop/checkout.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Checkout form with the order summary",
         sk: "Formulár pokladne so súhrnom objednávky",
@@ -208,9 +229,28 @@ export const fakeshop: Project = {
       },
     },
     {
+      src: "/images/projects/fakeshop/order.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Order page with a tracking timeline: placed, packed, shipped and delivered",
+        sk: "Stránka objednávky s časovou osou sledovania: prijatá, zabalená, odoslaná a doručená",
+        de: "Bestellseite mit Sendungsverlauf: bestellt, verpackt, versendet und zugestellt",
+        cs: "Stránka objednávky s časovou osou sledování: přijatá, zabalená, odeslaná a doručená",
+        hu: "Rendelési oldal követési idővonallal: leadva, becsomagolva, feladva és kézbesítve",
+      },
+      caption: {
+        en: "An order with pretend delivery tracking, counted from the day it was placed.",
+        sk: "Objednávka s predstieraným sledovaním doručenia, počítaným odo dňa objednania.",
+        de: "Eine Bestellung mit simulierter Sendungsverfolgung, gerechnet ab dem Bestelltag.",
+        cs: "Objednávka s předstíraným sledováním doručení, počítaným ode dne objednání.",
+        hu: "Egy rendelés szimulált kiszállításkövetéssel, a rendelés napjától számítva.",
+      },
+    },
+    {
       src: "/images/projects/fakeshop/product.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Product page with a large photo, price, stock and add to cart button",
         sk: "Stránka produktu s veľkou fotkou, cenou, dostupnosťou a tlačidlom do košíka",
@@ -228,8 +268,8 @@ export const fakeshop: Project = {
     },
     {
       src: "/images/projects/fakeshop/compare.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Three beauty products compared side by side",
         sk: "Tri kozmetické produkty porovnané vedľa seba",
@@ -247,8 +287,8 @@ export const fakeshop: Project = {
     },
     {
       src: "/images/projects/fakeshop/cart.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Cart with two items, a promo code field and the order summary",
         sk: "Košík s dvoma položkami, políčkom na zľavový kód a súhrnom objednávky",
@@ -266,8 +306,8 @@ export const fakeshop: Project = {
     },
     {
       src: "/images/projects/fakeshop/quick-find-dark.webp",
-      width: 1280,
-      height: 800,
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Quick find dialog in the dark theme with results for “phone”",
         sk: "Dialóg rýchleho hľadania v tmavom režime s výsledkami pre „phone“",
