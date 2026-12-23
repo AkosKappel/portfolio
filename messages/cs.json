@@ -213,7 +213,7 @@
     "stackLead": "Jaké technologie jsem používal v jednotlivých pracích. Vyberte jednu a uvidíte, kde se objevila.",
     "stackFilter": "Technologie",
     "stackAll": "Všechny",
-    "stackMore": "+{count} dalších",
+    "stackMore": "+{count} {count, plural, one {další} few {další} other {dalších}}",
     "team": "Velikost týmu: {count}",
     "caseStudy": "Přečíst případovou studii",
     "contributions": "Co jsem dělal",

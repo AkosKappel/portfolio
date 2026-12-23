@@ -99,7 +99,9 @@ export default async function AssistantPage({ params }: PageProps<"/[locale]/ass
                       <div className="flex items-baseline justify-between gap-4 text-base">
                         <span className="font-medium">{modelLabel(result.model)}</span>
                         <span className="tabular-nums">
-                          {rate === undefined ? "–" : `${rate} %`}
+                          {rate === undefined
+                            ? "–"
+                            : format.number(rate / 100, { style: "percent" })}
                         </span>
                       </div>
                       {/* The bar repeats the number next to it, so it is hidden from screen readers. */}

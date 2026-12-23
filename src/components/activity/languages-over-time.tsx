@@ -7,7 +7,6 @@ import { HoverTip } from "./hover-tip";
 type LanguageRow = ReturnType<typeof languageYears>["rows"][number];
 
 const seriesColor = (index: number) => `var(--series-${index + 1})`;
-const percent = (share: number) => `${Math.round(share * 100)} %`;
 
 /** Each year's languages as a stacked bar, by commits or by changed lines. */
 export function LanguagesOverTime({
@@ -24,6 +23,7 @@ export function LanguagesOverTime({
   const [measure, setMeasure] = useState<LanguageMeasure>("commits");
   const { languages, rows } = languageYears(data, sourceIds, measure);
   const number = new Intl.NumberFormat(locale);
+  const percent = new Intl.NumberFormat(locale, { style: "percent" }).format;
   const compact = new Intl.NumberFormat(locale, { notation: "compact" });
   const totals = rows.reduce(
     (sum, row) => ({

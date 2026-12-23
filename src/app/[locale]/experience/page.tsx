@@ -43,6 +43,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ex
   // The page is static, so the axis ends at the build month; the weekly activity commit redeploys it.
   const timeline = stackTimeline(jobs, new Date().toISOString().slice(0, 7));
   const tech = (name: string) => ({ name, logo: logoRef(name) });
+  const longestStack = Math.max(...timeline.jobs.map((job) => job.stack.length));
 
   return (
     <Page>
@@ -73,7 +74,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ex
           labels={{
             filter: t("stackFilter"),
             all: t("stackAll"),
-            more: t.raw("stackMore") as string,
+            more: Array.from({ length: longestStack + 1 }, (_, count) => t("stackMore", { count })),
           }}
         />
       </section>

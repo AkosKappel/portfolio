@@ -19,7 +19,7 @@ export const glaucomaSegmentation: Project = {
       hu: "A glaukóma diagnózisa részben az excavatio és a látóidegfő arányán alapul. A diplomamunkámban két hálózati architektúrát terveztem, valósítottam meg és értékeltem ki a megtalálásukra: egy kaszkádot, amelyben egy második hálózat az első által talált látóidegfőn belül keresi az excavatiót, és egy kétdekóderes hálózatot közös enkóderrel.",
     },
     {
-      en: "The models were trained on the ORIGA dataset and tested on DRISHTI-GS. The best one reached a Dice score of 96.8 % for the disc and 89.7 % for the cup.",
+      en: "The models were trained on the ORIGA dataset and tested on DRISHTI-GS. The best one reached a Dice score of 96.8% for the disc and 89.7% for the cup.",
       sk: "Modely som trénoval na dátach ORIGA a testoval na DRISHTI-GS. Najlepší dosiahol Dice skóre 96,8 % pre disk a 89,7 % pre jamku.",
       de: "Die Modelle wurden auf dem ORIGA-Datensatz trainiert und auf DRISHTI-GS getestet. Das beste erreichte einen Dice-Score von 96,8 % für die Papille und 89,7 % für die Exkavation.",
       cs: "Modely jsem trénoval na datech ORIGA a testoval na DRISHTI-GS. Nejlepší dosáhl Dice skóre 96,8 % pro disk a 89,7 % pro jamku.",
@@ -203,7 +203,7 @@ export const glaucomaSegmentation: Project = {
         hu: "Két egymás utáni U-Net modell ábrája: az első a látóidegfő maszkját adja, amely kivágja a második bemenetét, a második pedig az excavatio maszkját adja",
       },
       caption: {
-        en: "Cascade architecture: a first U-Net segments the optic disc, its mask crops the image, and a second U-Net finds the cup inside it. It reached a Dice score of 96.8 % for the disc and 87.1 % for the cup.",
+        en: "Cascade architecture: a first U-Net segments the optic disc, its mask crops the image, and a second U-Net finds the cup inside it. It reached a Dice score of 96.8% for the disc and 87.1% for the cup.",
         sk: "Kaskádová architektúra: prvý U-Net segmentuje optický disk, jeho maska oreže obrázok a druhý U-Net v ňom nájde jamku. Dosiahla Dice skóre 96,8 % pre disk a 87,1 % pre jamku.",
         de: "Kaskadenarchitektur: ein erstes U-Net segmentiert die Papille, ihre Maske schneidet das Bild zu, und ein zweites U-Net findet darin die Exkavation. Sie erreichte einen Dice-Score von 96,8 % für die Papille und 87,1 % für die Exkavation.",
         cs: "Kaskádová architektura: první U-Net segmentuje optický disk, jeho maska ořízne obrázek a druhý U-Net v něm najde jamku. Dosáhla Dice skóre 96,8 % pro disk a 87,1 % pro jamku.",
@@ -222,7 +222,7 @@ export const glaucomaSegmentation: Project = {
         hu: "Egy közös enkóderrel és két dekóderrel (egy a látóidegfőhöz, egy az excavatióhoz) felépített hálózat ábrája",
       },
       caption: {
-        en: "Dual-decoder architecture: one shared encoder, a decoder for the optic disc and one for the cup. It reached a Dice score of 96.8 % for the disc and 89.7 % for the cup.",
+        en: "Dual-decoder architecture: one shared encoder, a decoder for the optic disc and one for the cup. It reached a Dice score of 96.8% for the disc and 89.7% for the cup.",
         sk: "Architektúra s dvoma dekodérmi: jeden spoločný enkodér, dekodér pre optický disk a dekodér pre jamku. Dosiahla Dice skóre 96,8 % pre disk a 89,7 % pre jamku.",
         de: "Dual-Decoder-Architektur: ein gemeinsamer Encoder, ein Decoder für die Papille und einer für die Exkavation. Sie erreichte einen Dice-Score von 96,8 % für die Papille und 89,7 % für die Exkavation.",
         cs: "Architektura se dvěma dekodéry: jeden společný enkodér, dekodér pro optický disk a dekodér pro jamku. Dosáhla Dice skóre 96,8 % pro disk a 89,7 % pro jamku.",

@@ -178,13 +178,6 @@ test("the terminal answers commands and opens pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/projects\/budget-master$/);
 });
 
-test("the terminal has a filesystem, history and hidden extras", async ({ page }) => {
-  await page.goto("/terminal");
-  const input = page.getByRole("textbox", { name: "Command" });
-  const log = page.getByRole("log");
-  await input.fill("cd projects");
-  await input.press("Enter");
-  await input.fill("pwd");
 test("the keyboard can leave the terminal prompt", async ({ page }) => {
   // Skips the boot log, which gives focus back to the prompt when a key ends it.
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -199,6 +192,13 @@ test("the keyboard can leave the terminal prompt", async ({ page }) => {
   await expect(input).not.toBeFocused();
 });
 
+test("the terminal has a filesystem, history and hidden extras", async ({ page }) => {
+  await page.goto("/terminal");
+  const input = page.getByRole("textbox", { name: "Command" });
+  const log = page.getByRole("log");
+  await input.fill("cd projects");
+  await input.press("Enter");
+  await input.fill("pwd");
   await input.press("Enter");
   await expect(log).toContainText("/home/guest/projects");
   await input.fill("lss");
@@ -496,7 +496,7 @@ test("pages send security headers and load without CSP errors", async ({ page })
   const headers = response?.headers() ?? {};
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
   expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["set-cookie"]).toBeUndefined();
   await page.waitForLoadState("networkidle");
   expect(errors).toEqual([]);
 });
-  expect(headers["set-cookie"]).toBeUndefined();

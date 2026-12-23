@@ -16,7 +16,12 @@ export type StackTimelineProps = {
   }[];
   years: { year: number; offset: number }[];
   filter: Tech[];
-  labels: { filter: string; all: string; more: string };
+  labels: {
+    filter: string;
+    all: string;
+    /** "+3 more" for every possible number, since the plural form depends on it. */
+    more: string[];
+  };
 };
 
 const visible = 8;
@@ -113,9 +118,7 @@ export function StackTimeline({ jobs, years, filter, labels }: StackTimelineProp
                     </li>
                   ))}
                   {hidden > 0 ? (
-                    <li className="self-center text-xs text-muted">
-                      {labels.more.replace("{count}", String(hidden))}
-                    </li>
+                    <li className="self-center text-xs text-muted">{labels.more[hidden]}</li>
                   ) : null}
                 </ul>
               </div>

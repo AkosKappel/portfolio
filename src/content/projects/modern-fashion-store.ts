@@ -388,7 +388,7 @@ export const modernFashionStore: Project = {
       width: 1600,
       height: 1000,
       alt: {
-        en: "Product details of a trench coat in a side drawer over the inventory, with a 20 % discount and stock per size",
+        en: "Product details of a trench coat in a side drawer over the inventory, with a 20% discount and stock per size",
         sk: "Detail trenčkotu v bočnom paneli nad skladom, so zľavou 20 % a zásobami podľa veľkostí",
         de: "Produktdetails eines Trenchcoats in einem Seitenpanel über dem Lager, mit 20 % Rabatt und Bestand pro Größe",
         cs: "Detail trenčkotu v bočním panelu nad skladem, se slevou 20 % a zásobami podle velikostí",
