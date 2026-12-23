@@ -41,13 +41,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const url = (locale: (typeof routing.locales)[number], href: string) =>
     new URL(getPathname({ locale, href }), site.url).toString();
 
-  const translated = [...pages, ...projects].map(({ href, files }) => ({
-    url: url(routing.defaultLocale, href),
-    lastModified: files.length ? lastModified(...files) : undefined,
-    alternates: {
-      languages: Object.fromEntries(routing.locales.map((locale) => [locale, url(locale, href)])),
-    },
-  }));
+  // Search engines want an entry per language version, each listing all of them.
+  const translated = [...pages, ...projects].flatMap(({ href, files }) => {
+    const shared = {
+      lastModified: files.length ? lastModified(...files) : undefined,
+      alternates: {
+        languages: Object.fromEntries(routing.locales.map((locale) => [locale, url(locale, href)])),
+      },
+    };
+    return routing.locales.map((locale) => ({ url: url(locale, href), ...shared }));
+  });
   // Notes are in English only; their other language versions point here as canonical.
   const noteEntries = notes.map((note) => ({
     url: url(routing.defaultLocale, `/notes/${note.slug}`),

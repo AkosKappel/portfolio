@@ -22,13 +22,21 @@ export const site = {
     cs: "Bratislava, Slovensko",
     hu: "Pozsony, Szlovákia",
   } satisfies Text,
-  /** Also the meta description. Keep the years in step with `experienceYears` (tested). */
+  /** Keep the years in step with `experienceYears` (tested). */
   intro: {
     en: "Full-stack software engineer with 3+ years of experience building web and mobile products: React and TypeScript frontends, Node.js, Python and Kotlin backends, and Kotlin Multiplatform apps for Android and iOS. I take projects from planning through implementation and testing to deployment, and I care about fast, accessible interfaces and code that is easy to extend. I work with AI coding agents in a planned, test-backed workflow, which lets me deliver faster while I review and own every change.",
     sk: "Full-stack vývojár s viac ako 3 rokmi praxe vo vývoji webových a mobilných produktov: frontendy v Reacte a TypeScripte, backendy v Node.js, Pythone a Kotline a aplikácie pre Android a iOS v Kotlin Multiplatform. Projekty dotiahnem od plánovania cez implementáciu a testovanie až po nasadenie a záleží mi na rýchlych, prístupných rozhraniach a kóde, ktorý sa dá ľahko rozširovať. Pracujem s AI agentmi v naplánovanom procese podloženom testami, vďaka čomu dodávam rýchlejšie, no každú zmenu kontrolujem a zodpovedám za ňu.",
     de: "Full-Stack-Entwickler mit über 3 Jahren Erfahrung in der Entwicklung von Web- und Mobile-Produkten: Frontends mit React und TypeScript, Backends mit Node.js, Python und Kotlin sowie Apps für Android und iOS mit Kotlin Multiplatform. Ich begleite Projekte von der Planung über Umsetzung und Tests bis zum Deployment und lege Wert auf schnelle, barrierefreie Oberflächen und Code, der sich leicht erweitern lässt. Ich arbeite mit KI-Coding-Agenten in einem geplanten, durch Tests abgesicherten Ablauf. So liefere ich schneller, und jede Änderung prüfe und verantworte ich selbst.",
     cs: "Full-stack vývojář s více než 3 lety praxe ve vývoji webových a mobilních produktů: frontendy v Reactu a TypeScriptu, backendy v Node.js, Pythonu a Kotlinu a aplikace pro Android a iOS v Kotlin Multiplatform. Projekty dotáhnu od plánování přes implementaci a testování až po nasazení a záleží mi na rychlých, přístupných rozhraních a kódu, který se dá snadno rozšiřovat. Pracuji s AI agenty v naplánovaném procesu podloženém testy, díky čemuž dodávám rychleji, ale každou změnu kontroluji a odpovídám za ni.",
     hu: "Full-stack fejlesztő, több mint 3 év tapasztalattal webes és mobilos termékek fejlesztésében: React és TypeScript frontendek, Node.js, Python és Kotlin backendek, valamint Android- és iOS-alkalmazások Kotlin Multiplatformban. A projekteket a tervezéstől a megvalósításon és a tesztelésen át az élesítésig viszem végig, és fontosak számomra a gyors, akadálymentes felületek és a könnyen bővíthető kód. AI kódoló ágensekkel dolgozom egy megtervezett, tesztekkel alátámasztott folyamatban, így gyorsabban szállítok, de minden változtatást átnézek, és vállalom érte a felelősséget.",
+  } satisfies Text,
+  /** For search results, which cut off after about 160 characters. */
+  metaDescription: {
+    en: "Full-stack software engineer in Bratislava. I build web and mobile products with React, TypeScript, Node.js, Python and Kotlin. See my projects, experience and CV.",
+    sk: "Full-stack vývojár z Bratislavy. Vyvíjam webové a mobilné produkty v Reacte, TypeScripte, Node.js, Pythone a Kotline. Pozrite si moje projekty, skúsenosti a životopis.",
+    de: "Full-Stack-Entwickler in Bratislava. Ich entwickle Web- und Mobile-Produkte mit React, TypeScript, Node.js, Python und Kotlin. Projekte, Berufserfahrung und Lebenslauf.",
+    cs: "Full-stack vývojář z Bratislavy. Vyvíjím webové a mobilní produkty v Reactu, TypeScriptu, Node.js, Pythonu a Kotlinu. Podívejte se na mé projekty, zkušenosti a životopis.",
+    hu: "Full-stack fejlesztő Pozsonyból. Webes és mobilos termékeket fejlesztek React, TypeScript, Node.js, Python és Kotlin használatával. Projektek, tapasztalat és önéletrajz.",
   } satisfies Text,
   timezone: {
     en: "CET (UTC+1)",

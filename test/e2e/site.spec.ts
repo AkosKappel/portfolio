@@ -71,6 +71,13 @@ test("English lives at the root and /en redirects there", async ({ page }) => {
   );
 });
 
+test("the sitemap has an entry for every language version", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const path of ["/projects", "/sk/projects", "/hu/projects/core3"]) {
+    expect(sitemap).toMatch(new RegExp(`<loc>[^<]+[^/]${path}</loc>`));
+  }
+});
+
 test("language switcher keeps the current page", async ({ page }) => {
   await page.goto("/projects/fakeshop");
   await page

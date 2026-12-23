@@ -16,7 +16,8 @@ export async function generateMetadata({
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: "cvPdf" });
   return {
-    title: t("title"),
+    // The web version of the CV has the same title.
+    title: `${t("title")} (PDF)`,
     description: t("description"),
     alternates: alternates(locale, "/cv/pdf"),
   };

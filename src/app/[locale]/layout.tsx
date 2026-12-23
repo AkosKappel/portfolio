@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       default: `${site.name}, ${site.headline}`,
       template: `%s | ${site.name}`,
     },
-    description: pick(site.intro, locale),
+    description: pick(site.metaDescription, locale),
     authors: [{ name: site.name, url: site.url }],
     creator: site.name,
     openGraph: {
