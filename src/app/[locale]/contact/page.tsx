@@ -50,7 +50,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           </NextIntlClientProvider>
         </section>
         <div className="grid content-start gap-12">
-          <section aria-label="Email">
+          <section aria-label={t("form.email")}>
             <EmailLink className="inline-flex items-center gap-3 font-display text-xl font-semibold break-all hover:text-accent sm:text-2xl">
               <Mail aria-hidden className="size-6 shrink-0" />
             </EmailLink>

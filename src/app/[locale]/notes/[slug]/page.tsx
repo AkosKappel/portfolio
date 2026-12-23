@@ -60,12 +60,12 @@ export default async function NotePage({ params }: PageProps<"/[locale]/notes/[s
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="pt-10 print:hidden">
+      <div className="pt-10 print:hidden">
         <Link href="/notes" className="inline-flex items-center gap-1.5 text-muted hover:text-ink">
           <ArrowLeft aria-hidden size={16} />
           {t("allNotes")}
         </Link>
-      </nav>
+      </div>
       <article className="max-w-3xl pb-10">
         <header className="pt-8 pb-8">
           <h1 lang="en" className="text-4xl font-semibold sm:text-5xl">

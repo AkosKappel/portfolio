@@ -133,7 +133,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="pt-10 print:hidden">
+      <div className="pt-10 print:hidden">
         <Link
           href="/projects"
           className="inline-flex items-center gap-1.5 text-muted hover:text-ink"
@@ -141,7 +141,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           <ArrowLeft aria-hidden size={16} />
           {t("back")}
         </Link>
-      </nav>
+      </div>
 
       <article>
         <header className="grid gap-6 pt-8 pb-10 lg:grid-cols-[2fr_1fr] lg:items-end">
