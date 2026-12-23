@@ -28,13 +28,13 @@ function loadTurnstile(): Promise<TurnstileApi> {
     const script = document.createElement("script");
     script.src = SCRIPT_URL;
     script.async = true;
-    script.onload = () =>
-      window.turnstile ? resolve(window.turnstile) : reject(new Error("Turnstile is missing"));
-    script.onerror = () => {
+    const fail = () => {
       scriptLoading = undefined;
       script.remove();
       reject(new Error("Turnstile failed to load"));
     };
+    script.onload = () => (window.turnstile ? resolve(window.turnstile) : fail());
+    script.onerror = fail;
     document.head.append(script);
   });
   return scriptLoading;
@@ -50,15 +50,16 @@ export function useTurnstile(
   container: RefObject<HTMLDivElement | null>,
   language: string,
 ) {
-  const ready = useRef<Promise<Widget> | undefined>(undefined);
+  const loadWidget = useRef<(() => Promise<Widget>) | undefined>(undefined);
   const pending = useRef<{ resolve: (token: string) => void; reject: (error: Error) => void }>(
     undefined,
   );
 
   useEffect(() => {
     let rendered: Widget | undefined;
+    let loading: Promise<Widget> | undefined;
     let cancelled = false;
-    ready.current = loadTurnstile().then((api) => {
+    const render = (api: TurnstileApi) => {
       if (cancelled || !container.current) throw new Error("The chat was closed");
       const id = api.render(container.current, {
         sitekey: siteKey,
@@ -71,8 +72,18 @@ export function useTurnstile(
       });
       rendered = { api, id };
       return rendered;
-    });
-    ready.current.catch(() => {});
+    };
+    // A failed load is forgotten, so the next message tries again.
+    loadWidget.current = () => {
+      loading ??= loadTurnstile()
+        .then(render)
+        .catch((error) => {
+          loading = undefined;
+          throw error;
+        });
+      return loading;
+    };
+    loadWidget.current().catch(() => {});
     return () => {
       cancelled = true;
       if (rendered) rendered.api.remove(rendered.id);
@@ -80,8 +91,8 @@ export function useTurnstile(
   }, [siteKey, container, language]);
 
   return useCallback(async (): Promise<string> => {
-    if (!ready.current) throw new Error("Turnstile has not started");
-    const { api, id } = await ready.current;
+    if (!loadWidget.current) throw new Error("Turnstile has not started");
+    const { api, id } = await loadWidget.current();
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error("Turnstile timed out")), TOKEN_TIMEOUT_MS);
       pending.current = {

@@ -421,3 +421,38 @@ test("the chat page keeps previous chats in this browser", async ({ page }) => {
   await showHistory();
   await expect(history.getByRole("listitem")).toHaveCount(1);
 });
+
+test("the chat recovers when the bot check did not load the first time", async ({ page }) => {
+  await stubTurnstile(page);
+  await stubWorker(page, { status: 200, body: "He works at IGT." });
+  let blocked = true;
+  await page.route("https://challenges.cloudflare.com/turnstile/v0/api.js*", (route) =>
+    blocked ? route.abort() : route.fallback(),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ask about me" }).click();
+  const chat = page.getByRole("dialog", { name: "Ask about Ákos" });
+  await chat.getByRole("button", { name: "Where does he work now?" }).click();
+  const retry = chat.getByRole("button", { name: "Try again" });
+  await expect(retry).toBeVisible();
+
+  blocked = false;
+  await retry.click();
+  await expect(chat.getByRole("list").getByText("He works at IGT.")).toBeVisible();
+});
+
+test("a question can be stopped while the bot check is still running", async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/turnstile/v0/api.js*", (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      body: `window.turnstile = { render: () => "widget", execute() {}, reset() {}, remove() {} };`,
+    }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ask about me" }).click();
+  const chat = page.getByRole("dialog", { name: "Ask about Ákos" });
+  await chat.getByRole("button", { name: "Where does he work now?" }).click();
+  await chat.getByRole("button", { name: "Stop the answer" }).click();
+  await expect(chat.getByRole("button", { name: "Send" })).toBeVisible();
+  await expect(chat.getByText("Something went wrong")).toHaveCount(0);
+});

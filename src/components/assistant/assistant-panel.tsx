@@ -163,6 +163,10 @@ export default function AssistantPanel({
         : { messages: trimHistory(history) };
     const controller = new AbortController();
     request.current = controller;
+    // The bot check can take a while, and stopping has to work during it too.
+    const stopped = new Promise<never>((_, reject) => {
+      controller.signal.addEventListener("abort", () => reject(controller.signal.reason));
+    });
 
     try {
       const response = await fetch(`${url}/chat`, {
@@ -172,7 +176,7 @@ export default function AssistantPanel({
           ...conversation,
           locale,
           page: pathname,
-          turnstileToken: await getToken(),
+          turnstileToken: await Promise.race([getToken(), stopped]),
         }),
         signal: controller.signal,
       });
@@ -548,7 +552,8 @@ export default function AssistantPanel({
             }
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.shiftKey) {
+              // Enter also confirms a word in input methods such as Japanese.
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
                 submit(draft);
               }
