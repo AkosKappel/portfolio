@@ -177,6 +177,18 @@ export const fakeshop: Project = {
   ],
   repoUrl: "https://github.com/AkosKappel/FakeShop",
   liveUrl: "https://fakeshop.akoskappel.dev",
+  before: {
+    src: "/images/projects/fakeshop/before.webp",
+    width: 1600,
+    height: 1000,
+    alt: {
+      en: "First version of the FakeShop home page with a banner and rows of products",
+      sk: "Prvá verzia úvodnej stránky FakeShopu s bannerom a radmi produktov",
+      de: "Erste Version der FakeShop-Startseite mit Banner und Produktreihen",
+      cs: "První verze úvodní stránky FakeShopu s bannerem a řadami produktů",
+      hu: "A FakeShop kezdőlapjának első változata bannerrel és terméksorokkal",
+    },
+  },
   image: {
     src: "/images/projects/eshop-2026.webp",
     width: 1600,

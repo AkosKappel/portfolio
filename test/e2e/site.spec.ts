@@ -338,6 +338,18 @@ test("CV viewer shows the PDF, or page images on touch screens", async ({ page, 
   }
 });
 
+test("comparison slider moves the split with the keyboard", async ({ page }) => {
+  await page.goto("/projects/pokedex");
+  const comparison = page.getByRole("region", { name: "Before and after" });
+  const slider = comparison.getByRole("slider");
+  const old = comparison.getByRole("img", { name: /^First version/ }).locator("..");
+  await expect(old).toHaveCSS("clip-path", /50%/);
+  await slider.press("End");
+  await expect(old).toHaveCSS("clip-path", / 0% /);
+  await slider.press("Home");
+  await expect(old).toHaveCSS("clip-path", /100%/);
+});
+
 test("gallery opens a lightbox with keyboard, swipe and zoom", async ({ page }) => {
   await page.goto("/projects/glaucoma-segmentation");
   // Before hydration the links open the plain image, which is the no-JavaScript fallback.

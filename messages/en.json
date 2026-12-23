@@ -190,6 +190,8 @@
     "changelog": "Changelog",
     "versions": "Versions",
     "gallery": "Gallery",
+    "comparison": "Before and after",
+    "compare": "Compare the old and new version",
     "architecture": "Architecture",
     "lightbox": {
       "close": "Close",

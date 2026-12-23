@@ -62,6 +62,15 @@ export type Project = {
   /** Public uptime page of what the project runs. */
   statusUrl?: string;
   image?: { src: string; width: number; height: number; alt: Text };
+  /** 16:10 screenshot from before the rebuild, compared with the current one in a slider. */
+  before?: {
+    src: string;
+    width: number;
+    height: number;
+    alt: Text;
+    /** `src` of the gallery screenshot of the same page, when the cover shows another one. */
+    comparedTo?: string;
+  };
   /** Request path from the visitor to the data, drawn as a chain of boxes. */
   architecture?: { name: Text; detail: Text }[];
   /** More screenshots, diagrams and results for the project page. */

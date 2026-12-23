@@ -226,6 +226,19 @@ export const budgetMaster: Project = {
   repoUrl: "https://github.com/AkosKappel/BudgetMaster",
   liveUrl: "https://budgetmaster.akoskappel.dev",
   selfHosted: true,
+  before: {
+    src: "/images/projects/budget-master/before.webp",
+    width: 1600,
+    height: 1000,
+    alt: {
+      en: "First version of BudgetMaster: transaction history as a timeline with category filters",
+      sk: "Prvá verzia BudgetMaster: história transakcií na časovej osi s filtrami kategórií",
+      de: "Erste Version von BudgetMaster: Transaktionsverlauf als Zeitleiste mit Kategoriefiltern",
+      cs: "První verze BudgetMaster: historie transakcí na časové ose s filtry kategorií",
+      hu: "A BudgetMaster első változata: tranzakciók idővonalon, kategóriaszűrőkkel",
+    },
+    comparedTo: "/images/projects/budget-master/activity.webp",
+  },
   image: {
     src: "/images/projects/budget-master-cover-2026.webp",
     width: 1600,

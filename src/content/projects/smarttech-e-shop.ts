@@ -255,6 +255,18 @@ export const smarttechEShop: Project = {
   repoUrl: "https://github.com/AkosKappel/WTECH-Laravel",
   liveUrl: "https://wtech.akoskappel.dev",
   selfHosted: true,
+  before: {
+    src: "/images/projects/smarttech-e-shop/before.webp",
+    width: 1600,
+    height: 1000,
+    alt: {
+      en: "First version of the smartphone catalog in Slovak, with a filter panel",
+      sk: "Prvá verzia katalógu smartfónov s panelom filtrov",
+      de: "Erste Version des Smartphone-Katalogs auf Slowakisch, mit Filterleiste",
+      cs: "První verze katalogu smartphonů ve slovenštině, s panelem filtrů",
+      hu: "Az okostelefon-katalógus első változata szlovák nyelven, szűrőpanellel",
+    },
+  },
   image: {
     src: "/images/projects/wtech-2026.webp",
     width: 1600,

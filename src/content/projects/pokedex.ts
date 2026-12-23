@@ -159,6 +159,18 @@ export const pokedex: Project = {
   stack: ["Vue", "TypeScript", "Vite", "PWA", "Vitest", "Playwright", "ESLint", "GitHub Pages"],
   repoUrl: "https://github.com/AkosKappel/Pokedex",
   liveUrl: "https://pokedex.akoskappel.dev",
+  before: {
+    src: "/images/projects/pokedex/before.webp",
+    width: 1213,
+    height: 758,
+    alt: {
+      en: "First version of the Pokédex: a simple paged grid of Pokémon cards",
+      sk: "Prvá verzia Pokédexu: jednoduchá stránkovaná mriežka kariet Pokémonov",
+      de: "Erste Version des Pokédex: ein einfaches Raster aus Pokémon-Karten mit Seitenwechsel",
+      cs: "První verze Pokédexu: jednoduchá stránkovaná mřížka karet Pokémonů",
+      hu: "A Pokédex első változata: egyszerű, lapozható rács Pokémon-kártyákkal",
+    },
+  },
   image: {
     src: "/images/projects/pokedex-2026.webp",
     width: 1600,

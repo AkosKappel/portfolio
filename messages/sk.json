@@ -190,6 +190,8 @@
     "changelog": "Zoznam zmien",
     "versions": "Verzie",
     "gallery": "Galéria",
+    "comparison": "Pred a po",
+    "compare": "Porovnať starú a novú verziu",
     "architecture": "Architektúra",
     "lightbox": {
       "close": "Zavrieť",

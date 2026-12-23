@@ -2,6 +2,7 @@ import {
   Activity,
   ArrowLeft,
   ArrowRight,
+  Columns2,
   ExternalLink,
   FileText,
   Globe,
@@ -17,6 +18,7 @@ import {
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CompareSlider } from "@/components/projects/compare-slider";
 import { DemoStatus } from "@/components/projects/demo-status";
 import {
   Architecture,
@@ -73,6 +75,10 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
   const tWork = await getTranslations("experience");
   // Work projects also have a case study: the job, my part in it and its own sections.
   const work = getCaseStudy(project.slug);
+
+  const current = project.before?.comparedTo
+    ? project.gallery?.find((figure) => figure.src === project.before?.comparedTo)
+    : project.image;
 
   const index = allProjects.indexOf(project);
   const previous = allProjects[index - 1];
@@ -310,6 +316,29 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             </Fact>
           </dl>
         </div>
+        {project.before && current ? (
+          <DetailSection
+            id="comparison"
+            title={t("comparison")}
+            Icon={Columns2}
+            anchor={tCommon("anchor")}
+            className="mt-16"
+          >
+            <CompareSlider
+              before={{
+                src: project.before.src,
+                alt: pick(project.before.alt, locale),
+                label: tWork("before"),
+              }}
+              after={{
+                src: current.src,
+                alt: pick(current.alt, locale),
+                label: tWork("after"),
+              }}
+              label={t("compare")}
+            />
+          </DetailSection>
+        ) : null}
         {project.gallery?.length ? (
           <DetailSection
             id="gallery"

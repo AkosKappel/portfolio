@@ -169,6 +169,18 @@ export const feastFinder: Project = {
   ],
   repoUrl: "https://github.com/AkosKappel/FeastFinder",
   liveUrl: "https://feastfinder.akoskappel.dev",
+  before: {
+    src: "/images/projects/feast-finder/before.webp",
+    width: 1600,
+    height: 1000,
+    alt: {
+      en: "First version of the Feast Finder home page with rows of meals, categories and ingredients",
+      sk: "Prvá verzia úvodnej stránky Feast Finder s radmi jedál, kategórií a ingrediencií",
+      de: "Erste Version der Feast-Finder-Startseite mit Reihen von Gerichten, Kategorien und Zutaten",
+      cs: "První verze úvodní stránky Feast Finder s řadami jídel, kategorií a ingrediencí",
+      hu: "A Feast Finder kezdőlapjának első változata ételek, kategóriák és hozzávalók soraival",
+    },
+  },
   image: {
     src: "/images/projects/feast-finder-2026.webp",
     width: 1600,

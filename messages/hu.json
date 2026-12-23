@@ -190,6 +190,8 @@
     "changelog": "Változásnapló",
     "versions": "Verziók",
     "gallery": "Galéria",
+    "comparison": "Előtte és utána",
+    "compare": "A régi és az új változat összehasonlítása",
     "architecture": "Architektúra",
     "lightbox": {
       "close": "Bezárás",

@@ -36,13 +36,23 @@ describe("projects", () => {
 
   it("point to images that exist", () => {
     for (const project of projects) {
-      for (const image of [project.image, ...(project.gallery ?? [])]) {
+      for (const image of [project.image, project.before, ...(project.gallery ?? [])]) {
         if (image) expect(existsSync(join(publicDir, image.src)), image.src).toBe(true);
       }
       for (const figure of project.gallery ?? []) {
         if (figure.video)
           expect(existsSync(join(publicDir, figure.video)), figure.video).toBe(true);
       }
+    }
+  });
+
+  it("compare the old version with a screenshot the project shows", () => {
+    for (const { slug, before, image, gallery = [] } of projects) {
+      if (!before) continue;
+      const shown = before.comparedTo
+        ? gallery.some((figure) => figure.src === before.comparedTo)
+        : Boolean(image);
+      expect(shown, slug).toBe(true);
     }
   });
 
@@ -68,6 +78,7 @@ describe("projects", () => {
         ...project.description,
         ...(project.highlights ?? []),
         ...figures,
+        ...(project.before ? [project.before.alt] : []),
       ]) {
         for (const locale of routing.locales) expect(text[locale], project.slug).toBeTruthy();
       }
