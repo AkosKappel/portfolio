@@ -296,6 +296,8 @@ test("contact form explains invalid fields and clears fixed ones", async ({ page
     "true",
   );
 
+  await expect(page.getByRole("textbox", { name: "Name" })).toBeFocused();
+
   await page.getByRole("textbox", { name: "Email" }).fill("jane@example.com");
   await expect(form.getByText("Please enter a valid email address.")).toBeHidden();
 });

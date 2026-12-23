@@ -21,6 +21,11 @@ export function ContactForm() {
     defaultValues: { name: "", email: "", message: "", website: "" },
     // Validating on every change lets errors clear as soon as a field is fixed.
     validators: { onChange: contactSchema },
+    onSubmitInvalid: ({ formApi }) => {
+      const errors = formApi.state.errorMap.onChange;
+      const first = fields.find(({ name }) => errors?.[name]);
+      if (first) document.getElementById(`contact-${first.name}`)?.focus();
+    },
     onSubmit: async ({ value, formApi }) => {
       try {
         const result = await sendMessage(value);
@@ -35,6 +40,8 @@ export function ContactForm() {
   return (
     <form
       noValidate
+      // Submitting before the scripts load must not put the message in the URL.
+      method="post"
       className="grid gap-5"
       onSubmit={(event) => {
         event.preventDefault();
