@@ -338,6 +338,20 @@ test("CV viewer shows the PDF, or page images on touch screens", async ({ page, 
   }
 });
 
+test("project pages link to each of their sections", async ({ page }) => {
+  for (const path of ["/projects/pokedex", "/projects/core3"]) {
+    await page.goto(path);
+    const links = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
+    const linked = await links.evaluateAll((items) =>
+      items.map((item) => item.getAttribute("href")),
+    );
+    const headings = await page
+      .locator("article section > h2[id]")
+      .evaluateAll((items) => items.map((item) => `#${item.id}`));
+    expect(linked, path).toEqual(headings);
+  }
+});
+
 test("comparison slider moves the split with the keyboard", async ({ page }) => {
   await page.goto("/projects/pokedex");
   const comparison = page.getByRole("region", { name: "Before and after" });

@@ -170,6 +170,38 @@ export const pokedex: Project = {
       cs: "První verze Pokédexu: jednoduchá stránkovaná mřížka karet Pokémonů",
       hu: "A Pokédex első változata: egyszerű, lapozható rács Pokémon-kártyákkal",
     },
+    improvements: [
+      {
+        area: "ux",
+        text: {
+          en: "The first version could only be paged through. Now a Pokémon can be found by name or number from any page, filtered by type and stats, and the result shared as a link.",
+          sk: "Prvá verzia sa dala len listovať po stránkach. Teraz sa Pokémon dá nájsť podľa mena alebo čísla z každej stránky, filtrovať podľa typu a štatistík a výsledok zdieľať odkazom.",
+          de: "In der ersten Version konnte man nur blättern. Jetzt lässt sich ein Pokémon von jeder Seite aus über Name oder Nummer finden, nach Typ und Werten filtern und das Ergebnis als Link teilen.",
+          cs: "První verze se dala jen listovat po stránkách. Teď lze Pokémona najít podle jména nebo čísla z každé stránky, filtrovat podle typu a statistik a výsledek sdílet odkazem.",
+          hu: "Az első változatban csak lapozni lehetett. Most bármelyik oldalról kereshető egy Pokémon név vagy szám alapján, szűrhető típus és értékek szerint, az eredmény pedig linkként megosztható.",
+        },
+      },
+      {
+        area: "speed",
+        text: {
+          en: "Search and filters use data bundled with the app, so they answer without a network request. Artwork comes as WebP images of about 10 kB instead of large PNG files.",
+          sk: "Vyhľadávanie a filtre používajú dáta pribalené k aplikácii, takže odpovedajú bez sieťovej požiadavky. Obrázky sú vo formáte WebP a majú približne 10 kB namiesto veľkých súborov PNG.",
+          de: "Suche und Filter nutzen Daten, die mit der App ausgeliefert werden, und antworten ohne Netzwerkanfrage. Die Bilder sind WebP-Dateien mit etwa 10 kB statt großer PNG-Dateien.",
+          cs: "Vyhledávání a filtry používají data přibalená k aplikaci, takže odpovídají bez síťového požadavku. Obrázky jsou ve formátu WebP a mají přibližně 10 kB místo velkých souborů PNG.",
+          hu: "A keresés és a szűrők az alkalmazással együtt szállított adatokból dolgoznak, így hálózati kérés nélkül válaszolnak. A képek nagy PNG fájlok helyett körülbelül 10 kB-os WebP képek.",
+        },
+      },
+      {
+        area: "seo",
+        text: {
+          en: "All pages used to share one title. Now each Pokémon, move and ability has a prerendered page with its own title, description and link preview, listed in a sitemap.",
+          sk: "Všetky stránky mali kedysi rovnaký titulok. Teraz má každý Pokémon, útok aj schopnosť predrenderovanú stránku s vlastným titulkom, popisom a náhľadom odkazu, uvedenú v mape stránok.",
+          de: "Früher hatten alle Seiten denselben Titel. Jetzt hat jedes Pokémon, jede Attacke und jede Fähigkeit eine vorgerenderte Seite mit eigenem Titel, Beschreibung und Linkvorschau, die in der Sitemap steht.",
+          cs: "Všechny stránky měly dříve stejný titulek. Teď má každý Pokémon, útok i schopnost předrenderovanou stránku s vlastním titulkem, popisem a náhledem odkazu, uvedenou v mapě stránek.",
+          hu: "Korábban minden oldal ugyanazt a címet viselte. Most minden Pokémonnak, támadásnak és képességnek saját, előre renderelt oldala van címmel, leírással és linkelőnézettel, és szerepel az oldaltérképen.",
+        },
+      },
+    ],
   },
   image: {
     src: "/images/projects/pokedex-2026.webp",

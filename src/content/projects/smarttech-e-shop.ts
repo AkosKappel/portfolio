@@ -266,6 +266,38 @@ export const smarttechEShop: Project = {
       cs: "První verze katalogu smartphonů ve slovenštině, s panelem filtrů",
       hu: "Az okostelefon-katalógus első változata szlovák nyelven, szűrőpanellel",
     },
+    improvements: [
+      {
+        area: "ux",
+        text: {
+          en: "Filters show how many phones match and update the list without a page reload. Search forgives typos, and the shop, once only in Slovak, now also speaks English and German.",
+          sk: "Filtre ukazujú, koľko telefónov vyhovuje, a zoznam sa mení bez načítania stránky. Vyhľadávanie si poradí s preklepmi a obchod, pôvodne len v slovenčine, je teraz aj v angličtine a nemčine.",
+          de: "Filter zeigen, wie viele Handys passen, und aktualisieren die Liste ohne Neuladen der Seite. Die Suche verzeiht Tippfehler, und der Shop, früher nur auf Slowakisch, ist jetzt auch auf Englisch und Deutsch verfügbar.",
+          cs: "Filtry ukazují, kolik telefonů vyhovuje, a seznam se mění bez načtení stránky. Vyhledávání si poradí s překlepy a obchod, původně jen ve slovenštině, je teď i v angličtině a němčině.",
+          hu: "A szűrők mutatják, hány telefon felel meg, és az oldal újratöltése nélkül frissítik a listát. A kereső elnézi az elgépeléseket, a korábban csak szlovák nyelvű bolt pedig már angolul és németül is elérhető.",
+        },
+      },
+      {
+        area: "accessibility",
+        text: {
+          en: "A skip link leads straight to the content, the current section is marked in the navigation, quantity buttons have labels and announce the new total, and small counts have more contrast.",
+          sk: "Odkaz na preskočenie navigácie vedie priamo k obsahu, aktuálna sekcia je v navigácii označená, tlačidlá množstva majú popisy a oznámia novú sumu a malé počty majú vyšší kontrast.",
+          de: "Ein Sprunglink führt direkt zum Inhalt, der aktuelle Bereich ist in der Navigation markiert, die Mengentasten sind beschriftet und sagen die neue Summe an, und kleine Zahlen haben mehr Kontrast.",
+          cs: "Odkaz pro přeskočení navigace vede přímo k obsahu, aktuální sekce je v navigaci označená, tlačítka množství mají popisky a oznámí novou částku a malé počty mají vyšší kontrast.",
+          hu: "Az ugrólink egyenesen a tartalomhoz visz, a navigáció jelöli az aktuális részt, a mennyiségi gomboknak feliratuk van és bejelentik az új összeget, a kis számok pedig kontrasztosabbak.",
+        },
+      },
+      {
+        area: "seo",
+        text: {
+          en: "Products have readable addresses and structured data, each language has its own URL, and a sitemap and canonical links keep filtered copies of the catalog out of search results.",
+          sk: "Produkty majú čitateľné adresy a štruktúrované dáta, každý jazyk má vlastnú URL a mapa stránok s kanonickými odkazmi pomáha držať filtrované kópie katalógu mimo výsledkov vyhľadávania.",
+          de: "Produkte haben lesbare Adressen und strukturierte Daten, jede Sprache hat eine eigene URL, und Sitemap und kanonische Links halten gefilterte Kopien des Katalogs aus den Suchergebnissen heraus.",
+          cs: "Produkty mají čitelné adresy a strukturovaná data, každý jazyk má vlastní URL a mapa stránek s kanonickými odkazy pomáhá držet filtrované kopie katalogu mimo výsledky vyhledávání.",
+          hu: "A termékeknek olvasható címük és strukturált adataik vannak, minden nyelvnek saját URL-je van, az oldaltérkép és a kanonikus linkek pedig segítenek, hogy a katalógus szűrt másolatai ne kerüljenek a keresési találatok közé.",
+        },
+      },
+    ],
   },
   image: {
     src: "/images/projects/wtech-2026.webp",

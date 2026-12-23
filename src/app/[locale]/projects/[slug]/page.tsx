@@ -80,6 +80,27 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
     ? project.gallery?.find((figure) => figure.src === project.before?.comparedTo)
     : project.image;
 
+  // The sections below in page order; links appear only for those this project has.
+  const sections = [
+    { id: "about", title: t("about"), shown: true },
+    { id: "modules", title: tWork("modules"), shown: work?.study.modules?.length },
+    {
+      id: "contributions",
+      title: tWork("contributions"),
+      shown: work?.study.contributions?.length,
+    },
+    { id: "decisions", title: t("decisions"), shown: project.decisions?.length },
+    { id: "features", title: t("features"), shown: project.features?.length },
+    { id: "highlights", title: t("highlights"), shown: project.highlights?.length },
+    { id: "technical", title: t("technical"), shown: project.technical?.length },
+    { id: "architecture", title: t("architecture"), shown: project.architecture?.length },
+    { id: "measured", title: tWork("measured"), shown: work?.study.measurements },
+    { id: "lessons", title: t("lessons"), shown: project.lessons?.length },
+    { id: "changelog", title: t("changelog"), shown: project.changelog?.length },
+    { id: "comparison", title: t("comparison"), shown: project.before && current },
+    { id: "gallery", title: t("gallery"), shown: project.gallery?.length },
+  ].filter((section) => section.shown);
+
   const index = allProjects.indexOf(project);
   const previous = allProjects[index - 1];
   const next = allProjects[index + 1];
@@ -195,6 +216,18 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             ) : null}
           </div>
         </header>
+
+        <nav aria-label={t("onThisPage")} className="-mt-2 mb-10 flex flex-wrap gap-2 print:hidden">
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              className="hover-lift rounded-full border border-line bg-surface px-4 py-1.5 text-sm"
+            >
+              {section.title}
+            </a>
+          ))}
+        </nav>
 
         {/* Cards keep their placeholder; a page without a screenshot goes straight to the text. */}
         {project.image ? (
@@ -337,6 +370,14 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               }}
               label={t("compare")}
             />
+            <ul className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
+              {project.before.improvements.map(({ area, text }) => (
+                <li key={area} className="border-t-2 border-accent pt-4">
+                  <h3 className="text-lg font-semibold">{t(`improvements.${area}`)}</h3>
+                  <p className="mt-2 text-muted">{pick(text, locale)}</p>
+                </li>
+              ))}
+            </ul>
           </DetailSection>
         ) : null}
         {project.gallery?.length ? (

@@ -70,6 +70,8 @@ export type Project = {
     alt: Text;
     /** `src` of the gallery screenshot of the same page, when the cover shows another one. */
     comparedTo?: string;
+    /** What the rebuild made better for visitors, shown below the slider. */
+    improvements: { area: "ux" | "accessibility" | "seo" | "speed"; text: Text }[];
   };
   /** Request path from the visitor to the data, drawn as a chain of boxes. */
   architecture?: { name: Text; detail: Text }[];

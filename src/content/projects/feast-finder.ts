@@ -180,6 +180,38 @@ export const feastFinder: Project = {
       cs: "První verze úvodní stránky Feast Finder s řadami jídel, kategorií a ingrediencí",
       hu: "A Feast Finder kezdőlapjának első változata ételek, kategóriák és hozzávalók soraival",
     },
+    improvements: [
+      {
+        area: "ux",
+        text: {
+          en: "Search works on phones too and suggests meals and ingredients as you type. The page leads with one question and four ways to answer it, instead of three rows of cards.",
+          sk: "Vyhľadávanie funguje aj v mobile a počas písania navrhuje jedlá a ingrediencie. Stránka sa začína jednou otázkou a štyrmi spôsobmi, ako na ňu odpovedať, namiesto troch radov kariet.",
+          de: "Die Suche funktioniert auch auf dem Handy und schlägt beim Tippen Gerichte und Zutaten vor. Die Seite beginnt mit einer Frage und vier Wegen zur Antwort statt mit drei Kartenreihen.",
+          cs: "Vyhledávání funguje i v mobilu a při psaní navrhuje jídla a ingredience. Stránka začíná jednou otázkou a čtyřmi způsoby, jak na ni odpovědět, místo tří řad karet.",
+          hu: "A keresés telefonon is működik, és gépelés közben ételeket és hozzávalókat javasol. Az oldal egy kérdéssel és négy lehetséges úttal indul három kártyasor helyett.",
+        },
+      },
+      {
+        area: "accessibility",
+        text: {
+          en: "Orange buttons now have enough contrast, every page has one main heading and a skip link, and the ingredient picker works from the keyboard. Automated accessibility checks run on every change.",
+          sk: "Oranžové tlačidlá majú dostatočný kontrast, každá stránka má jeden hlavný nadpis a odkaz na preskočenie navigácie a výber ingrediencií sa dá ovládať klávesnicou. Pri každej zmene bežia automatické kontroly prístupnosti.",
+          de: "Orange Schaltflächen haben jetzt genug Kontrast, jede Seite hat eine Hauptüberschrift und einen Sprunglink, und die Zutatenauswahl lässt sich mit der Tastatur bedienen. Bei jeder Änderung laufen automatische Prüfungen der Barrierefreiheit.",
+          cs: "Oranžová tlačítka mají dostatečný kontrast, každá stránka má jeden hlavní nadpis a odkaz pro přeskočení navigace a výběr ingrediencí se dá ovládat klávesnicí. Při každé změně běží automatické kontroly přístupnosti.",
+          hu: "A narancssárga gombok kontrasztja már megfelelő, minden oldalnak egy főcíme és ugrólinkje van, a hozzávaló-választó pedig billentyűzetről is használható. Minden módosításnál automatikus akadálymentességi ellenőrzés fut.",
+        },
+      },
+      {
+        area: "seo",
+        text: {
+          en: "Links to meals, categories and cuisines open directly instead of returning 404. They have their own titles, canonical links and recipe structured data, and a sitemap lists them.",
+          sk: "Odkazy na jedlá, kategórie a kuchyne sa otvoria priamo a nevracajú chybu 404. Majú vlastné titulky, kanonické odkazy a štruktúrované dáta receptov a sú v mape stránok.",
+          de: "Links zu Gerichten, Kategorien und Küchen öffnen sich direkt, statt mit 404 zu antworten. Sie haben eigene Titel, kanonische Links und strukturierte Rezeptdaten und stehen in einer Sitemap.",
+          cs: "Odkazy na jídla, kategorie a kuchyně se otevřou přímo a nevracejí chybu 404. Mají vlastní titulky, kanonické odkazy a strukturovaná data receptů a jsou v mapě stránek.",
+          hu: "Az ételek, kategóriák és konyhák linkjei közvetlenül megnyílnak, nem 404-es hibát adnak. Saját címük, kanonikus linkjük és strukturált receptadataik vannak, és szerepelnek az oldaltérképen.",
+        },
+      },
+    ],
   },
   image: {
     src: "/images/projects/feast-finder-2026.webp",
