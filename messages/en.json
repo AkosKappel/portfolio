@@ -219,6 +219,7 @@
     "before": "Before",
     "after": "After",
     "change": "{before} → {after}",
+    "replay": "Replay at real speed",
     "company": "Company",
     "role": "Role",
     "teamLabel": "Team size",

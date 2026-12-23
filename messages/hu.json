@@ -219,6 +219,7 @@
     "before": "Előtte",
     "after": "Utána",
     "change": "{before} → {after}",
+    "replay": "Lejátszás valós időben",
     "company": "Cég",
     "role": "Szerep",
     "teamLabel": "Csapatméret",

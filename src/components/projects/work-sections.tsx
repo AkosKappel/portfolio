@@ -4,6 +4,7 @@ import { formatDay } from "@/components/activity/format";
 import { type CaseStudy, type ModulePart, pick } from "@/content/types";
 import type { Locale } from "@/i18n/routing";
 import { DetailSection } from "./detail-sections";
+import { ReplayBars } from "./replay-bars";
 
 /** Sections only work projects have, shown on their project page. */
 
@@ -99,33 +100,40 @@ export async function Measurements({
                 {formatDay(locale, `${step.date}-01`, { month: "long", year: "numeric" })}
               </p>
               <p className="mt-3">{pick(step.text, locale)}</p>
-              <ul className="mt-4 grid gap-4">
-                {step.rows.map((row) => (
-                  <li key={row.label.en}>
-                    <p className="flex flex-wrap justify-between gap-x-4">
-                      <span className="font-medium">{pick(row.label, locale)}</span>
-                      <span className="text-muted tabular-nums">
-                        {t("change", { before: duration(row.ms[0]), after: duration(row.ms[1]) })}
-                      </span>
-                    </p>
-                    <div aria-hidden className="mt-1.5 grid gap-1">
-                      {row.ms.map((ms, i) => (
-                        <div
-                          key={i === 0 ? "before" : "after"}
-                          className={`h-2.5 rounded-full ${i === 0 ? "bg-muted/40" : "bg-accent"}`}
-                          style={{ width: `${(ms / slowest) * 100}%` }}
-                        />
-                      ))}
-                    </div>
-                    <p className="mt-1 text-sm text-muted tabular-nums">
-                      {t("queriesChange", {
-                        before: number.format(row.queries[0]),
-                        count: row.queries[1],
-                      })}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+              <ReplayBars label={t("replay")}>
+                <ul className="mt-4 grid gap-4">
+                  {step.rows.map((row) => (
+                    <li key={row.label.en}>
+                      <p className="flex flex-wrap justify-between gap-x-4">
+                        <span className="font-medium">{pick(row.label, locale)}</span>
+                        <span className="text-muted tabular-nums">
+                          {t("change", { before: duration(row.ms[0]), after: duration(row.ms[1]) })}
+                        </span>
+                      </p>
+                      <div aria-hidden className="mt-1.5 grid gap-1">
+                        {row.ms.map((ms, i) => (
+                          <div
+                            key={i === 0 ? "before" : "after"}
+                            className="rounded-full bg-muted/15"
+                            style={{ width: `${(ms / slowest) * 100}%` }}
+                          >
+                            <div
+                              data-ms={ms}
+                              className={`h-2.5 rounded-full ${i === 0 ? "bg-muted/40" : "bg-accent"}`}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      <p className="mt-1 text-sm text-muted tabular-nums">
+                        {t("queriesChange", {
+                          before: number.format(row.queries[0]),
+                          count: row.queries[1],
+                        })}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </ReplayBars>
             </li>
           );
         })}

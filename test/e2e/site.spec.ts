@@ -350,6 +350,31 @@ test("comparison slider moves the split with the keyboard", async ({ page }) => 
   await expect(old).toHaveCSS("clip-path", /100%/);
 });
 
+test("measured bars replay at their real speed", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/projects/core3");
+  const measured = page.getByRole("region", { name: "Optimized step by step" });
+  const replay = measured.getByRole("button", { name: "Replay at real speed" }).first();
+  await replay.click();
+  const durations = await measured
+    .locator("[data-ms]")
+    .evaluateAll((bars) =>
+      bars.flatMap((bar) =>
+        bar
+          .getAnimations()
+          .map((run) => [
+            Number((bar as HTMLElement).dataset.ms),
+            run.effect?.getTiming().duration,
+          ]),
+      ),
+    );
+  expect(durations.length).toBeGreaterThan(0);
+  for (const [measuredMs, duration] of durations) expect(duration).toBe(measuredMs);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(replay).toBeHidden();
+});
+
 test("gallery opens a lightbox with keyboard, swipe and zoom", async ({ page }) => {
   await page.goto("/projects/glaucoma-segmentation");
   // Before hydration the links open the plain image, which is the no-JavaScript fallback.

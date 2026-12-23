@@ -219,6 +219,7 @@
     "before": "Vorher",
     "after": "Nachher",
     "change": "{before} → {after}",
+    "replay": "In Echtzeit abspielen",
     "company": "Firma",
     "role": "Rolle",
     "teamLabel": "Teamgröße",

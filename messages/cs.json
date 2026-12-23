@@ -219,6 +219,7 @@
     "before": "Před",
     "after": "Po",
     "change": "{before} → {after}",
+    "replay": "Přehrát v reálném čase",
     "company": "Firma",
     "role": "Role",
     "teamLabel": "Velikost týmu",
