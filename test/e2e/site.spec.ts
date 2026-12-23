@@ -490,3 +490,4 @@ test("pages send security headers and load without CSP errors", async ({ page })
   await page.waitForLoadState("networkidle");
   expect(errors).toEqual([]);
 });
+  expect(headers["set-cookie"]).toBeUndefined();

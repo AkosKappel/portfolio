@@ -7,6 +7,8 @@ export const routing = defineRouting({
   localePrefix: "as-needed",
   // Keep URLs predictable for visitors and search engines: no redirect by browser language.
   localeDetection: false,
+  // Nothing reads the cookie without detection, and the site promises to work without cookies.
+  localeCookie: false,
   // hreflang links come from page metadata with the real site URL, not from response headers.
   alternateLinks: false,
 });

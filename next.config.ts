@@ -29,6 +29,7 @@ const contentSecurityPolicy = [
 const movedCaseStudies = "core3|wydo|cleaneeg";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   async redirects() {
     return [
       {
