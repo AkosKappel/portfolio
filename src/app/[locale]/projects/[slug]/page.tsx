@@ -81,10 +81,6 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
   // Work projects also have a case study: the job, my part in it and its own sections.
   const work = getCaseStudy(project.slug);
 
-  const current = project.before?.comparedTo
-    ? project.gallery?.find((figure) => figure.src === project.before?.comparedTo)
-    : project.image;
-
   // The sections below in page order; links appear only for those this project has.
   const sections = [
     { id: "about", title: t("about"), Icon: Info, shown: true },
@@ -113,7 +109,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
     { id: "measured", title: tWork("measured"), Icon: Gauge, shown: work?.study.measurements },
     { id: "lessons", title: t("lessons"), Icon: Lightbulb, shown: project.lessons?.length },
     { id: "changelog", title: t("changelog"), Icon: RefreshCw, shown: project.changelog?.length },
-    { id: "comparison", title: t("comparison"), Icon: Columns2, shown: project.before && current },
+    { id: "comparison", title: t("comparison"), Icon: Columns2, shown: project.comparison },
     { id: "gallery", title: t("gallery"), Icon: Images, shown: project.gallery?.length },
   ].filter((section) => section.shown);
 
@@ -355,7 +351,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             </Fact>
           </dl>
         </div>
-        {project.before && current ? (
+        {project.comparison ? (
           <DetailSection
             id="comparison"
             title={t("comparison")}
@@ -365,19 +361,19 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           >
             <CompareSlider
               before={{
-                src: project.before.src,
-                alt: pick(project.before.alt, locale),
+                src: project.comparison.before.src,
+                alt: pick(project.comparison.before.alt, locale),
                 label: tWork("before"),
               }}
               after={{
-                src: current.src,
-                alt: pick(current.alt, locale),
+                src: project.comparison.after.src,
+                alt: pick(project.comparison.after.alt, locale),
                 label: tWork("after"),
               }}
               label={t("compare")}
             />
             <div className="mt-8 max-w-2xl space-y-4 text-lg">
-              {project.before.explanation.map((paragraph) => (
+              {project.comparison.explanation.map((paragraph) => (
                 <p key={paragraph.en}>{pick(paragraph, locale)}</p>
               ))}
             </div>

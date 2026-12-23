@@ -22,6 +22,8 @@ export type Figure = {
   caption: Text;
 };
 
+type Screenshot = { src: string; width: number; height: number; alt: Text };
+
 export type Project = {
   slug: string;
   title: string;
@@ -61,15 +63,11 @@ export type Project = {
   websiteUrl?: string;
   /** Public uptime page of what the project runs. */
   statusUrl?: string;
-  image?: { src: string; width: number; height: number; alt: Text };
-  /** 16:10 screenshot from before the rebuild, compared with the current one in a slider. */
-  before?: {
-    src: string;
-    width: number;
-    height: number;
-    alt: Text;
-    /** `src` of the gallery screenshot of the same page, when the cover shows another one. */
-    comparedTo?: string;
+  image?: Screenshot;
+  /** 16:10 screenshots from before and after the rebuild, compared in a slider. */
+  comparison?: {
+    before: Screenshot;
+    after: Screenshot;
     /** What did not work in the old design and how the new one solves it, below the slider. */
     explanation: Text[];
   };

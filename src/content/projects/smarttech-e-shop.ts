@@ -255,16 +255,30 @@ export const smarttechEShop: Project = {
   repoUrl: "https://github.com/AkosKappel/WTECH-Laravel",
   liveUrl: "https://wtech.akoskappel.dev",
   selfHosted: true,
-  before: {
-    src: "/images/projects/smarttech-e-shop/before.webp",
-    width: 1600,
-    height: 1000,
-    alt: {
-      en: "First version of the smartphone catalog in Slovak, with a filter panel",
-      sk: "Prvá verzia katalógu smartfónov s panelom filtrov",
-      de: "Erste Version des Smartphone-Katalogs auf Slowakisch, mit Filterleiste",
-      cs: "První verze katalogu smartphonů ve slovenštině, s panelem filtrů",
-      hu: "Az okostelefon-katalógus első változata szlovák nyelven, szűrőpanellel",
+  comparison: {
+    before: {
+      src: "/images/projects/smarttech-e-shop/before.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "First version of the smartphone catalog in Slovak, with a filter panel",
+        sk: "Prvá verzia katalógu smartfónov s panelom filtrov",
+        de: "Erste Version des Smartphone-Katalogs auf Slowakisch, mit Filterleiste",
+        cs: "První verze katalogu smartphonů ve slovenštině, s panelem filtrů",
+        hu: "Az okostelefon-katalógus első változata szlovák nyelven, szűrőpanellel",
+      },
+    },
+    after: {
+      src: "/images/projects/wtech-2026.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Smartphone catalog with filters",
+        sk: "Katalóg smartfónov s filtrami",
+        de: "Smartphone-Katalog mit Filtern",
+        cs: "Katalog smartphonů s filtry",
+        hu: "Okostelefon-katalógus szűrőkkel",
+      },
     },
     explanation: [
       {
@@ -284,15 +298,15 @@ export const smarttechEShop: Project = {
     ],
   },
   image: {
-    src: "/images/projects/wtech-2026.webp",
+    src: "/images/projects/smarttech-e-shop/cover.webp",
     width: 1600,
     height: 1000,
     alt: {
-      en: "Smartphone catalog with filters",
-      sk: "Katalóg smartfónov s filtrami",
-      de: "Smartphone-Katalog mit Filtern",
-      cs: "Katalog smartphonů s filtry",
-      hu: "Okostelefon-katalógus szűrőkkel",
+      en: "Home page of the SmartTech shop with a phone and three reasons to buy",
+      sk: "Úvodná stránka obchodu SmartTech s telefónom a tromi dôvodmi na nákup",
+      de: "Startseite des SmartTech-Shops mit einem Handy und drei Gründen zum Kaufen",
+      cs: "Úvodní stránka obchodu SmartTech s telefonem a třemi důvody k nákupu",
+      hu: "A SmartTech webáruház kezdőlapja egy telefonnal és három érvvel a vásárlás mellett",
     },
   },
   architecture: [
@@ -378,25 +392,6 @@ export const smarttechEShop: Project = {
     },
   ],
   gallery: [
-    {
-      src: "/images/projects/smarttech-e-shop/home.webp",
-      width: 1600,
-      height: 1000,
-      alt: {
-        en: "Home page of the SmartTech shop with a phone and three reasons to buy",
-        sk: "Úvodná stránka obchodu SmartTech s telefónom a tromi dôvodmi na nákup",
-        de: "Startseite des SmartTech-Shops mit einem Handy und drei Gründen zum Kaufen",
-        cs: "Úvodní stránka obchodu SmartTech s telefonem a třemi důvody k nákupu",
-        hu: "A SmartTech webáruház kezdőlapja egy telefonnal és három érvvel a vásárlás mellett",
-      },
-      caption: {
-        en: "Home page with the demo banner, search and language switcher.",
-        sk: "Úvodná stránka s bannerom dema, vyhľadávaním a prepínačom jazyka.",
-        de: "Startseite mit Demo-Banner, Suche und Sprachumschalter.",
-        cs: "Úvodní stránka s bannerem dema, vyhledáváním a přepínačem jazyka.",
-        hu: "Kezdőlap a demó szalaggal, a keresővel és a nyelvváltóval.",
-      },
-    },
     {
       src: "/images/projects/smarttech-e-shop/product.webp",
       width: 1600,

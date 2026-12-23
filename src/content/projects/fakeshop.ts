@@ -177,16 +177,30 @@ export const fakeshop: Project = {
   ],
   repoUrl: "https://github.com/AkosKappel/FakeShop",
   liveUrl: "https://fakeshop.akoskappel.dev",
-  before: {
-    src: "/images/projects/fakeshop/before.webp",
-    width: 1600,
-    height: 1000,
-    alt: {
-      en: "First version of the FakeShop home page with a banner and rows of products",
-      sk: "Prvá verzia úvodnej stránky FakeShopu s bannerom a radmi produktov",
-      de: "Erste Version der FakeShop-Startseite mit Banner und Produktreihen",
-      cs: "První verze úvodní stránky FakeShopu s bannerem a řadami produktů",
-      hu: "A FakeShop kezdőlapjának első változata bannerrel és terméksorokkal",
+  comparison: {
+    before: {
+      src: "/images/projects/fakeshop/before.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "First version of the FakeShop home page with a banner and rows of products",
+        sk: "Prvá verzia úvodnej stránky FakeShopu s bannerom a radmi produktov",
+        de: "Erste Version der FakeShop-Startseite mit Banner und Produktreihen",
+        cs: "První verze úvodní stránky FakeShopu s bannerem a řadami produktů",
+        hu: "A FakeShop kezdőlapjának első változata bannerrel és terméksorokkal",
+      },
+    },
+    after: {
+      src: "/images/projects/eshop-2026.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "FakeShop home page with product cards",
+        sk: "Úvodná stránka FakeShopu s produktmi",
+        de: "FakeShop-Startseite mit Produktkarten",
+        cs: "Úvodní stránka FakeShopu s produkty",
+        hu: "A FakeShop kezdőlapja termékkártyákkal",
+      },
     },
     explanation: [
       {
@@ -206,15 +220,15 @@ export const fakeshop: Project = {
     ],
   },
   image: {
-    src: "/images/projects/eshop-2026.webp",
+    src: "/images/projects/fakeshop/watches.webp",
     width: 1600,
     height: 1000,
     alt: {
-      en: "FakeShop home page with product cards",
-      sk: "Úvodná stránka FakeShopu s produktmi",
-      de: "FakeShop-Startseite mit Produktkarten",
-      cs: "Úvodní stránka FakeShopu s produkty",
-      hu: "A FakeShop kezdőlapja termékkártyákkal",
+      en: "Men's watches in FakeShop with filters, ratings and prices",
+      sk: "Pánske hodinky vo FakeShope s filtrami, hodnoteniami a cenami",
+      de: "Herrenuhren im FakeShop mit Filtern, Bewertungen und Preisen",
+      cs: "Pánské hodinky ve FakeShopu s filtry, hodnoceními a cenami",
+      hu: "Férfi órák a FakeShopban szűrőkkel, értékelésekkel és árakkal",
     },
   },
   gallery: [

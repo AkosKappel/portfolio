@@ -36,7 +36,8 @@ describe("projects", () => {
 
   it("point to images that exist", () => {
     for (const project of projects) {
-      for (const image of [project.image, project.before, ...(project.gallery ?? [])]) {
+      const { before, after } = project.comparison ?? {};
+      for (const image of [project.image, before, after, ...(project.gallery ?? [])]) {
         if (image) expect(existsSync(join(publicDir, image.src)), image.src).toBe(true);
       }
       for (const figure of project.gallery ?? []) {
@@ -46,13 +47,9 @@ describe("projects", () => {
     }
   });
 
-  it("compare the old version with a screenshot the project shows", () => {
-    for (const { slug, before, image, gallery = [] } of projects) {
-      if (!before) continue;
-      const shown = before.comparedTo
-        ? gallery.some((figure) => figure.src === before.comparedTo)
-        : Boolean(image);
-      expect(shown, slug).toBe(true);
+  it("do not repeat the main image in the comparison", () => {
+    for (const { slug, comparison, image } of projects) {
+      if (comparison) expect(comparison.after.src, slug).not.toBe(image?.src);
     }
   });
 
@@ -78,7 +75,13 @@ describe("projects", () => {
         ...project.description,
         ...(project.highlights ?? []),
         ...figures,
-        ...(project.before ? [project.before.alt, ...project.before.explanation] : []),
+        ...(project.comparison
+          ? [
+              project.comparison.before.alt,
+              project.comparison.after.alt,
+              ...project.comparison.explanation,
+            ]
+          : []),
       ]) {
         for (const locale of routing.locales) expect(text[locale], project.slug).toBeTruthy();
       }

@@ -169,16 +169,30 @@ export const feastFinder: Project = {
   ],
   repoUrl: "https://github.com/AkosKappel/FeastFinder",
   liveUrl: "https://feastfinder.akoskappel.dev",
-  before: {
-    src: "/images/projects/feast-finder/before.webp",
-    width: 1600,
-    height: 1000,
-    alt: {
-      en: "First version of the Feast Finder home page with rows of meals, categories and ingredients",
-      sk: "Prvá verzia úvodnej stránky Feast Finder s radmi jedál, kategórií a ingrediencií",
-      de: "Erste Version der Feast-Finder-Startseite mit Reihen von Gerichten, Kategorien und Zutaten",
-      cs: "První verze úvodní stránky Feast Finder s řadami jídel, kategorií a ingrediencí",
-      hu: "A Feast Finder kezdőlapjának első változata ételek, kategóriák és hozzávalók soraival",
+  comparison: {
+    before: {
+      src: "/images/projects/feast-finder/before.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "First version of the Feast Finder home page with rows of meals, categories and ingredients",
+        sk: "Prvá verzia úvodnej stránky Feast Finder s radmi jedál, kategórií a ingrediencií",
+        de: "Erste Version der Feast-Finder-Startseite mit Reihen von Gerichten, Kategorien und Zutaten",
+        cs: "První verze úvodní stránky Feast Finder s řadami jídel, kategorií a ingrediencí",
+        hu: "A Feast Finder kezdőlapjának első változata ételek, kategóriák és hozzávalók soraival",
+      },
+    },
+    after: {
+      src: "/images/projects/feast-finder/italian-meals.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Italian meals as a grid of large photos with names and tags",
+        sk: "Talianske jedlá v mriežke veľkých fotografií s názvami a značkami",
+        de: "Italienische Gerichte als Raster aus großen Fotos mit Namen und Tags",
+        cs: "Italská jídla v mřížce velkých fotografií s názvy a štítky",
+        hu: "Olasz ételek nagy fotókból álló rácsban, névvel és címkékkel",
+      },
     },
     explanation: [
       {
@@ -189,11 +203,11 @@ export const feastFinder: Project = {
         hu: "A régi kezdőlap mindent egyszerre mutatott: három sor hasonló kártyát, mindegyiken egy-egy feltűnő narancssárga gombbal. Semmi sem segítette az éhes látogatót abban, hogy hol kezdje.",
       },
       {
-        en: "The new one opens with the question people actually come with and offers a few clear ways to answer it, from browsing to checking what is in the fridge. Orange is kept for the main action, the photos do the persuading, and suggestions wait below for those who are still undecided.",
-        sk: "Nová sa začína otázkou, s ktorou ľudia naozaj prichádzajú, a ponúka niekoľko jasných ciest k odpovedi, od prezerania jedál až po to, čo je v chladničke. Oranžová patrí hlavnej akcii, chuť robia fotografie a nerozhodnutí nájdu návrhy hneď pod nimi.",
-        de: "Die neue beginnt mit der Frage, mit der Menschen wirklich kommen, und bietet ein paar klare Wege zur Antwort, vom Stöbern bis zum Blick in den Kühlschrank. Orange bleibt der wichtigsten Aktion vorbehalten, die Fotos machen Appetit, und wer noch unentschlossen ist, findet darunter Vorschläge.",
-        cs: "Nová začíná otázkou, se kterou lidé opravdu přicházejí, a nabízí několik jasných cest k odpovědi, od procházení jídel až po to, co je v lednici. Oranžová patří hlavní akci, chuť dělají fotografie a nerozhodnutí najdou návrhy hned pod nimi.",
-        hu: "Az új azzal a kérdéssel nyit, amellyel az emberek valóban érkeznek, és néhány világos utat kínál a válaszhoz, a böngészéstől a hűtő tartalmáig. A narancssárga a fő műveleté, az étvágyat a fotók hozzák meg, a bizonytalanok pedig lejjebb javaslatokat találnak.",
+        en: "Now each page has one job. The home page asks what you feel like cooking, and a cuisine page like this one lets the food do the talking: large photos, a short name and the tags that help you decide. The repeated buttons are gone because the whole card opens the recipe, and a heart saves a meal for later.",
+        sk: "Teraz má každá stránka jednu úlohu. Úvodná sa pýta, na čo máte chuť, a stránka kuchyne ako táto necháva hovoriť jedlo: veľké fotografie, krátky názov a značky, ktoré pomôžu s výberom. Opakované tlačidlá zmizli, pretože recept otvorí celá karta, a srdiečkom si jedlo uložíte na neskôr.",
+        de: "Jetzt hat jede Seite eine Aufgabe. Die Startseite fragt, worauf Sie Lust haben, und eine Küchenseite wie diese lässt das Essen sprechen: große Fotos, ein kurzer Name und Tags, die bei der Auswahl helfen. Die wiederholten Schaltflächen sind weg, weil die ganze Karte das Rezept öffnet, und mit dem Herz merken Sie sich ein Gericht für später.",
+        cs: "Teď má každá stránka jeden úkol. Úvodní se ptá, na co máte chuť, a stránka kuchyně jako tato nechává mluvit jídlo: velké fotografie, krátký název a štítky, které pomohou s výběrem. Opakovaná tlačítka zmizela, protože recept otevře celá karta, a srdíčkem si jídlo uložíte na později.",
+        hu: "Most minden oldalnak egy feladata van. A kezdőlap azt kérdezi, mihez van kedve, egy ilyen konyhaoldalon pedig az étel beszél magáért: nagy fotók, rövid név és a választást segítő címkék. Az ismétlődő gombok eltűntek, mert az egész kártya megnyitja a receptet, a szívvel pedig későbbre menthető egy étel.",
       },
     ],
   },

@@ -226,18 +226,31 @@ export const budgetMaster: Project = {
   repoUrl: "https://github.com/AkosKappel/BudgetMaster",
   liveUrl: "https://budgetmaster.akoskappel.dev",
   selfHosted: true,
-  before: {
-    src: "/images/projects/budget-master/before.webp",
-    width: 1600,
-    height: 1000,
-    alt: {
-      en: "First version of BudgetMaster: transaction history as a timeline with category filters",
-      sk: "Prvá verzia BudgetMaster: história transakcií na časovej osi s filtrami kategórií",
-      de: "Erste Version von BudgetMaster: Transaktionsverlauf als Zeitleiste mit Kategoriefiltern",
-      cs: "První verze BudgetMaster: historie transakcí na časové ose s filtry kategorií",
-      hu: "A BudgetMaster első változata: tranzakciók idővonalon, kategóriaszűrőkkel",
+  comparison: {
+    before: {
+      src: "/images/projects/budget-master/before.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "First version of BudgetMaster: transaction history as a timeline with category filters",
+        sk: "Prvá verzia BudgetMaster: história transakcií na časovej osi s filtrami kategórií",
+        de: "Erste Version von BudgetMaster: Transaktionsverlauf als Zeitleiste mit Kategoriefiltern",
+        cs: "První verze BudgetMaster: historie transakcí na časové ose s filtry kategorií",
+        hu: "A BudgetMaster első változata: tranzakciók idővonalon, kategóriaszűrőkkel",
+      },
     },
-    comparedTo: "/images/projects/budget-master/activity.webp",
+    after: {
+      src: "/images/projects/budget-master/activity.webp",
+      width: 1280,
+      height: 800,
+      alt: {
+        en: "Activity list grouped by day with search and filters",
+        sk: "Zoznam pohybov zoskupený podľa dní s vyhľadávaním a filtrami",
+        de: "Liste der Buchungen nach Tagen gruppiert, mit Suche und Filtern",
+        cs: "Seznam pohybů seskupený podle dnů s vyhledáváním a filtry",
+        hu: "Napok szerint csoportosított tranzakciólista kereséssel és szűrőkkel",
+      },
+    },
     explanation: [
       {
         en: "In the first version, a wall of category buttons took up the top of the page, and the transactions zigzagged below in large coloured boxes. Finding one payment or adding up a day meant jumping from side to side.",

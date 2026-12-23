@@ -159,16 +159,30 @@ export const pokedex: Project = {
   stack: ["Vue", "TypeScript", "Vite", "PWA", "Vitest", "Playwright", "ESLint", "GitHub Pages"],
   repoUrl: "https://github.com/AkosKappel/Pokedex",
   liveUrl: "https://pokedex.akoskappel.dev",
-  before: {
-    src: "/images/projects/pokedex/before.webp",
-    width: 1213,
-    height: 758,
-    alt: {
-      en: "First version of the Pokédex: a simple paged grid of Pokémon cards",
-      sk: "Prvá verzia Pokédexu: jednoduchá stránkovaná mriežka kariet Pokémonov",
-      de: "Erste Version des Pokédex: ein einfaches Raster aus Pokémon-Karten mit Seitenwechsel",
-      cs: "První verze Pokédexu: jednoduchá stránkovaná mřížka karet Pokémonů",
-      hu: "A Pokédex első változata: egyszerű, lapozható rács Pokémon-kártyákkal",
+  comparison: {
+    before: {
+      src: "/images/projects/pokedex/before.webp",
+      width: 1213,
+      height: 758,
+      alt: {
+        en: "First version of the Pokédex: a simple paged grid of Pokémon cards",
+        sk: "Prvá verzia Pokédexu: jednoduchá stránkovaná mriežka kariet Pokémonov",
+        de: "Erste Version des Pokédex: ein einfaches Raster aus Pokémon-Karten mit Seitenwechsel",
+        cs: "První verze Pokédexu: jednoduchá stránkovaná mřížka karet Pokémonů",
+        hu: "A Pokédex első változata: egyszerű, lapozható rács Pokémon-kártyákkal",
+      },
+    },
+    after: {
+      src: "/images/projects/pokedex/kanto.webp",
+      width: 1600,
+      height: 1000,
+      alt: {
+        en: "Pokémon from Kanto in a grid of cards coloured by type, starting with Bulbasaur, Charmander and Squirtle",
+        sk: "Pokémoni z regiónu Kanto v mriežke kariet zafarbených podľa typu, na začiatku Bulbasaur, Charmander a Squirtle",
+        de: "Pokémon aus Kanto in einem Raster aus Karten in der Farbe ihres Typs, beginnend mit Bulbasaur, Charmander und Squirtle",
+        cs: "Pokémoni z regionu Kanto v mřížce karet obarvených podle typu, na začátku Bulbasaur, Charmander a Squirtle",
+        hu: "Kantói Pokémonok típusuk szerint színezett kártyák rácsában, az elején Bulbasaur, Charmander és Squirtle",
+      },
     },
     explanation: [
       {
@@ -179,11 +193,11 @@ export const pokedex: Project = {
         hu: "Az első változat egy lista volt, és szinte semmi más. Aki a kedvencét kereste, annak nagyjából tudnia kellett, hol van, és oldalról oldalra kellett kattintgatnia.",
       },
       {
-        en: "Now the page supports both kinds of visitors. Those who know what they want have a search field on every page, and those who are just curious can start from a type, a surprise pick or the Pokémon of the day. Each type keeps its own colour, so it is easy to recognise across the whole app.",
-        sk: "Teraz stránka myslí na oba typy návštevníkov. Kto vie, čo hľadá, má vyhľadávanie na každej stránke, a kto je len zvedavý, môže začať typom, náhodným výberom alebo Pokémonom dňa. Každý typ má svoju farbu, takže ho v celej aplikácii ľahko spoznáte.",
-        de: "Jetzt ist die Seite für beide Arten von Besuchern da. Wer weiß, was er sucht, hat auf jeder Seite ein Suchfeld, und wer nur neugierig ist, startet mit einem Typ, einer Zufallswahl oder dem Pokémon des Tages. Jeder Typ behält seine Farbe und ist so in der ganzen App leicht zu erkennen.",
-        cs: "Teď stránka myslí na oba typy návštěvníků. Kdo ví, co hledá, má vyhledávání na každé stránce, a kdo je jen zvědavý, může začít typem, náhodným výběrem nebo Pokémonem dne. Každý typ má svou barvu, takže ho v celé aplikaci snadno poznáte.",
-        hu: "Most az oldal mindkétféle látogatóra gondol. Aki tudja, mit keres, annak minden oldalon ott a kereső, aki csak kíváncsi, az indulhat egy típussal, egy véletlen választással vagy a nap Pokémonjával. Minden típusnak saját színe van, így az egész alkalmazásban könnyű felismerni.",
+        en: "The new list is built for finding. Smaller cards put twice as many Pokémon in a row, and each card takes the colour of its type, so you can tell Fire from Water before reading a word. Filters for type, region and stats narrow the list down, search is available on every page, and a heart keeps favourites close.",
+        sk: "Nový zoznam je stavaný na hľadanie. Vďaka menším kartám je v rade dvakrát toľko Pokémonov a každá karta má farbu svojho typu, takže ohnivého od vodného rozoznáte skôr, než niečo prečítate. Filtre podľa typu, regiónu a štatistík zoznam zúžia, vyhľadávanie je na každej stránke a srdiečko drží obľúbených poruke.",
+        de: "Die neue Liste ist zum Finden gemacht. Kleinere Karten bringen doppelt so viele Pokémon in eine Reihe, und jede Karte trägt die Farbe ihres Typs, sodass man Feuer von Wasser unterscheidet, bevor man ein Wort liest. Filter für Typ, Region und Werte grenzen die Liste ein, die Suche ist auf jeder Seite da, und ein Herz hält Favoriten griffbereit.",
+        cs: "Nový seznam je stavěný na hledání. Díky menším kartám je v řadě dvakrát tolik Pokémonů a každá karta má barvu svého typu, takže ohnivého od vodního rozeznáte dřív, než něco přečtete. Filtry podle typu, regionu a statistik seznam zúží, vyhledávání je na každé stránce a srdíčko drží oblíbené po ruce.",
+        hu: "Az új lista a keresésre készült. A kisebb kártyákkal kétszer annyi Pokémon fér egy sorba, és minden kártya a típusa színét viseli, így a tűz és a víz már olvasás nélkül is megkülönböztethető. A lista típus, régió és értékek szerint szűkíthető, a kereső minden oldalon elérhető, a szív pedig kéznél tartja a kedvenceket.",
       },
     ],
   },

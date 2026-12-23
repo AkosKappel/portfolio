@@ -94,7 +94,7 @@ export function buildProjectMarkdown(project: Project) {
 
 > ${t(project.summary)}
 
-${facts.map((fact) => `- ${fact}`).join("\n")}${section("About", paragraphs(project.description))}${section("Highlights", list(project.highlights))}${section("Features", list(project.features))}${section("Technical details", list(project.technical))}${section("Architecture", chain(project.architecture))}${section("Decisions", decisions(project.decisions))}${section("Lessons", list(project.lessons))}${section("Changelog", list(project.changelog))}${section("Before and after", project.before ? paragraphs(project.before.explanation) : "")}
+${facts.map((fact) => `- ${fact}`).join("\n")}${section("About", paragraphs(project.description))}${section("Highlights", list(project.highlights))}${section("Features", list(project.features))}${section("Technical details", list(project.technical))}${section("Architecture", chain(project.architecture))}${section("Decisions", decisions(project.decisions))}${section("Lessons", list(project.lessons))}${section("Changelog", list(project.changelog))}${section("Before and after", project.comparison ? paragraphs(project.comparison.explanation) : "")}
 `;
 }
 
