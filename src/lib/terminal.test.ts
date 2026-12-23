@@ -133,3 +133,9 @@ describe("cowsay", () => {
     expect(lines[1].length).toBe(lines[2].length);
   });
 });
+
+it("finds no file for names on the object prototype", () => {
+  for (const name of ["constructor", "__proto__", "toString"]) {
+    expect(lookup(root, HOME, name).node).toBeUndefined();
+  }
+});

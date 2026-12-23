@@ -91,7 +91,11 @@ export function resolve(cwd: string[], path: string): string[] {
 function nodeAt(root: FsDir, segments: string[]): FsNode | undefined {
   let node: FsNode | undefined = root;
   for (const segment of segments) {
-    node = node?.kind === "dir" ? node.children[segment] : undefined;
+    // Object.hasOwn keeps names like "constructor" from reaching the object's prototype.
+    node =
+      node?.kind === "dir" && Object.hasOwn(node.children, segment)
+        ? node.children[segment]
+        : undefined;
   }
   return node;
 }

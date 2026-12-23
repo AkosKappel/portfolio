@@ -178,6 +178,20 @@ test("the terminal has a filesystem, history and hidden extras", async ({ page }
   await input.fill("cd projects");
   await input.press("Enter");
   await input.fill("pwd");
+test("the keyboard can leave the terminal prompt", async ({ page }) => {
+  // Skips the boot log, which gives focus back to the prompt when a key ends it.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/terminal");
+  const input = page.getByRole("textbox", { name: "Command" });
+  await input.fill("ls proj");
+  await input.press("Shift+Tab");
+  await expect(input).not.toBeFocused();
+  await expect(input).toHaveValue("ls proj");
+  await input.fill("");
+  await input.press("Tab");
+  await expect(input).not.toBeFocused();
+});
+
   await input.press("Enter");
   await expect(log).toContainText("/home/guest/projects");
   await input.fill("lss");

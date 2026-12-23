@@ -327,6 +327,8 @@ export function Terminal({ data }: { data: TerminalData }) {
       return;
     }
     if (mode === "vim") return;
+    // Tab completes a command, but the keyboard must be able to leave the prompt (WCAG 2.1.2).
+    if (key === "Tab" && (event.shiftKey || !value)) return;
     if (ctrl && key === "l") {
       event.preventDefault();
       setEntries([]);
