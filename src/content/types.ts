@@ -68,8 +68,8 @@ export type Project = {
   comparison?: {
     before: Screenshot;
     after: Screenshot;
-    /** What did not work in the old design and how the new one solves it, below the slider. */
-    explanation: Text[];
+    /** Design issues of the old version and how the new one solves each, below the slider. */
+    issues: { title: Text; problem: Text; solution: Text }[];
   };
   /** Request path from the visitor to the data, drawn as a chain of boxes. */
   architecture?: { name: Text; detail: Text }[];

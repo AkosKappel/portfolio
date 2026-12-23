@@ -79,7 +79,11 @@ describe("projects", () => {
           ? [
               project.comparison.before.alt,
               project.comparison.after.alt,
-              ...project.comparison.explanation,
+              ...project.comparison.issues.flatMap(({ title, problem, solution }) => [
+                title,
+                problem,
+                solution,
+              ]),
             ]
           : []),
       ]) {

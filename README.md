@@ -20,7 +20,7 @@ Personal website of Ákos Kappel, full-stack software engineer: projects and wor
 ## Features
 
 - Every page statically generated in English, Slovak, German, Czech and Hungarian, with `hreflang`, a localized sitemap, structured data and a generated link preview per page
-- Case studies with key decisions and lessons learned, architecture diagrams, galleries in an accessible lightbox, what changed in each rebuild and a slider that compares the old and new version, with the design reasoning behind the change
+- Case studies with key decisions and lessons learned, architecture diagrams, galleries in an accessible lightbox, what changed in each rebuild and a slider that compares the old and new version, with the design issues each rebuild solved
 - Work case studies at `/projects/<id>` for selected jobs, listed on the projects page under a Work filter: quick facts, a module map or architecture chain, measured timings that replay at real speed, and key decisions, written without internal names or client data
 - Projects archive with fuzzy search, filters, sorting, grid and table views, all kept in the URL
 - Command palette (Ctrl+K or ⌘K, or the search button) to jump to any page, project or section, switch theme or language and copy the e-mail; it loads on first use

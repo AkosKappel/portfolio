@@ -72,6 +72,10 @@ const chain = (steps: { name: Text; detail: Text }[] | undefined) =>
   steps?.length
     ? steps.map((step) => `- ${t(step.name)}: ${t(step.detail)}`).join("\n")
     : undefined;
+const issues = (items: { title: Text; problem: Text; solution: Text }[] | undefined) =>
+  items
+    ?.map((i) => `### ${t(i.title)}\n\nProblem: ${t(i.problem)}\n\nSolution: ${t(i.solution)}`)
+    .join("\n\n");
 const decisions = (items: { title: Text; text: Text }[] | undefined) =>
   items?.length ? items.map((d) => `### ${t(d.title)}\n\n${t(d.text)}`).join("\n\n") : undefined;
 
@@ -94,7 +98,7 @@ export function buildProjectMarkdown(project: Project) {
 
 > ${t(project.summary)}
 
-${facts.map((fact) => `- ${fact}`).join("\n")}${section("About", paragraphs(project.description))}${section("Highlights", list(project.highlights))}${section("Features", list(project.features))}${section("Technical details", list(project.technical))}${section("Architecture", chain(project.architecture))}${section("Decisions", decisions(project.decisions))}${section("Lessons", list(project.lessons))}${section("Changelog", list(project.changelog))}${section("Before and after", project.comparison ? paragraphs(project.comparison.explanation) : "")}
+${facts.map((fact) => `- ${fact}`).join("\n")}${section("About", paragraphs(project.description))}${section("Highlights", list(project.highlights))}${section("Features", list(project.features))}${section("Technical details", list(project.technical))}${section("Architecture", chain(project.architecture))}${section("Decisions", decisions(project.decisions))}${section("Lessons", list(project.lessons))}${section("Changelog", list(project.changelog))}${section("Before and after", issues(project.comparison?.issues))}
 `;
 }
 

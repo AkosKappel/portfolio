@@ -372,11 +372,24 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               }}
               label={t("compare")}
             />
-            <div className="mt-8 max-w-2xl space-y-4 text-lg">
-              {project.comparison.explanation.map((paragraph) => (
-                <p key={paragraph.en}>{pick(paragraph, locale)}</p>
+            <ul className="mt-8 border-b border-line">
+              {project.comparison.issues.map((issue) => (
+                <li
+                  key={issue.title.en}
+                  className="grid gap-x-10 gap-y-4 border-t border-line py-6 md:grid-cols-[2fr_3fr_3fr]"
+                >
+                  <h3 className="text-xl font-semibold">{pick(issue.title, locale)}</h3>
+                  <div>
+                    <p className="text-sm font-medium text-muted">{t("problem")}</p>
+                    <p className="mt-1">{pick(issue.problem, locale)}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-accent">{t("solution")}</p>
+                    <p className="mt-1">{pick(issue.solution, locale)}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </DetailSection>
         ) : null}
         {project.gallery?.length ? (
