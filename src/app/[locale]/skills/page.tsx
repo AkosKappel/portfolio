@@ -1,10 +1,24 @@
-import { ExternalLink } from "lucide-react";
+import {
+  AppWindow,
+  Bot,
+  Compass,
+  Container,
+  Database,
+  ExternalLink,
+  ListChecks,
+  type LucideIcon,
+  Route,
+  Server,
+  Smartphone,
+  Wrench,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { workflowIcons } from "@/components/home/workflow-icons";
 import { PrincipleCards } from "@/components/skills/principle-cards";
 import { AnchorHeading } from "@/components/ui/anchor-heading";
 import { Page, PageHeader } from "@/components/ui/page";
+import { SectionNav } from "@/components/ui/section-nav";
 import { TechLogo } from "@/components/ui/tech-badge";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -15,6 +29,16 @@ import type { Locale } from "@/i18n/routing";
 import { alternates } from "@/lib/metadata";
 import { techUrl } from "@/lib/tech-icons";
 import { usesTech } from "@/lib/tech-match";
+
+/** Icons of the skill groups in the section links, by group id. */
+const groupIcons: Record<string, LucideIcon> = {
+  frontend: AppWindow,
+  backend: Server,
+  mobile: Smartphone,
+  data: Database,
+  ai: Bot,
+  devops: Container,
+};
 
 export async function generateMetadata({
   params,
@@ -86,22 +110,20 @@ export default async function SkillsPage({ params }: PageProps<"/[locale]/skills
   return (
     <Page>
       <PageHeader title={t("title")} lead={t("lead")} />
-      <nav aria-label={t("title")} className="-mt-4 mb-12 flex flex-wrap gap-2">
-        {[
-          ...skillGroups.map((group) => ({ id: group.id, name: pick(group.name, locale) })),
-          { id: "workflow", name: t("workflow") },
-          { id: "practices", name: t("practices") },
-          { id: "how-i-work", name: t("howIWork") },
-        ].map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className="hover-lift rounded-full border border-line bg-surface px-4 py-1.5 text-sm"
-          >
-            {section.name}
-          </a>
-        ))}
-      </nav>
+      <SectionNav
+        label={t("title")}
+        sections={[
+          ...skillGroups.map((group) => ({
+            id: group.id,
+            title: pick(group.name, locale),
+            Icon: groupIcons[group.id] ?? Wrench,
+          })),
+          { id: "workflow", title: t("workflow"), Icon: Route },
+          { id: "practices", title: t("practices"), Icon: ListChecks },
+          { id: "how-i-work", title: t("howIWork"), Icon: Compass },
+        ]}
+        className="-mt-4 mb-12"
+      />
       <div className="grid gap-x-12 gap-y-14 md:grid-cols-2">
         {skillGroups.map((group) => (
           <section key={group.id} aria-labelledby={group.id} className="reveal">

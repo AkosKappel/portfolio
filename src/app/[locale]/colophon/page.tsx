@@ -1,3 +1,14 @@
+import {
+  Accessibility,
+  Bot,
+  FlaskConical,
+  Info,
+  Layers,
+  type LucideIcon,
+  Network,
+  Palette,
+  Server,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AgentHarness, type AgentHarnessText } from "@/components/colophon/agent-harness";
@@ -5,12 +16,24 @@ import { SiteDiagram, type SiteDiagramText } from "@/components/colophon/site-di
 import { AnchorHeading } from "@/components/ui/anchor-heading";
 import { EmailLink } from "@/components/ui/email-link";
 import { Page, PageHeader } from "@/components/ui/page";
+import { SectionNav } from "@/components/ui/section-nav";
 import { site } from "@/content/site";
 import type { Locale } from "@/i18n/routing";
 import { assistantEnabled } from "@/lib/assistant";
 import { alternates } from "@/lib/metadata";
 
 type Section = { id: string; title: string; paragraphs: string[] };
+
+/** Icons of the section links, by section id. */
+const sectionIcons: Record<string, LucideIcon> = {
+  stack: Layers,
+  architecture: Network,
+  design: Palette,
+  quality: FlaskConical,
+  agents: Bot,
+  hosting: Server,
+  accessibility: Accessibility,
+};
 
 export async function generateMetadata({
   params,
@@ -34,17 +57,14 @@ export default async function ColophonPage({ params }: PageProps<"/[locale]/colo
   return (
     <Page>
       <PageHeader title={t("title")} lead={t("lead")} />
-      <nav aria-label={t("title")} className="-mt-2 mb-10 flex flex-wrap gap-2">
-        {sections.map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className="hover-lift rounded-full border border-line bg-surface px-4 py-1.5 text-sm"
-          >
-            {section.title}
-          </a>
-        ))}
-      </nav>
+      <SectionNav
+        label={t("title")}
+        sections={sections.map((section) => ({
+          ...section,
+          Icon: sectionIcons[section.id] ?? Info,
+        }))}
+        className="-mt-2 mb-10"
+      />
       <div className="grid max-w-3xl gap-12">
         {sections.map((section) => (
           <section key={section.id} aria-labelledby={section.id}>

@@ -192,12 +192,6 @@
     "gallery": "Galerie",
     "comparison": "Před a po",
     "compare": "Porovnat starou a novou verzi",
-    "improvements": {
-      "ux": "Uživatelský zážitek",
-      "accessibility": "Přístupnost",
-      "seo": "Vyhledávače",
-      "speed": "Rychlost"
-    },
     "onThisPage": "Na této stránce",
     "architecture": "Architektura",
     "lightbox": {

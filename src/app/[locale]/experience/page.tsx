@@ -5,6 +5,7 @@ import { StackTimeline } from "@/components/experience/stack-timeline";
 import { AnchorHeading } from "@/components/ui/anchor-heading";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Page, PageHeader } from "@/components/ui/page";
+import { SectionNav } from "@/components/ui/section-nav";
 import { logoRef, StackList } from "@/components/ui/tech-badge";
 import { hasCaseStudy } from "@/content/case-studies";
 import { jobs } from "@/content/experience";
@@ -47,18 +48,11 @@ export default async function ExperiencePage({ params }: PageProps<"/[locale]/ex
     <Page>
       <JsonLd data={workHistory} />
       <PageHeader title={t("title")} lead={t("lead")} />
-      <nav aria-label={t("title")} className="-mt-4 mb-12 flex flex-wrap gap-2">
-        {jobs.map((job) => (
-          <a
-            key={job.id}
-            href={`#${job.id}`}
-            className="hover-lift inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm"
-          >
-            <Briefcase aria-hidden size={15} className="text-muted" />
-            {job.company}
-          </a>
-        ))}
-      </nav>
+      <SectionNav
+        label={t("title")}
+        sections={jobs.map((job) => ({ id: job.id, title: job.company, Icon: Briefcase }))}
+        className="-mt-4 mb-12"
+      />
       <section aria-labelledby="stack-over-time" className="mb-16">
         <AnchorHeading
           id="stack-over-time"

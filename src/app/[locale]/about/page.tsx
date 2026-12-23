@@ -1,4 +1,13 @@
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Bike,
+  Compass,
+  Heart,
+  Info,
+  Languages,
+  type LucideIcon,
+  Milestone,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,12 +16,21 @@ import { CvMenu } from "@/components/ui/cv-menu";
 import { JsonLd } from "@/components/ui/json-ld";
 import { LanguageList } from "@/components/ui/language-list";
 import { Page, PageHeader } from "@/components/ui/page";
+import { SectionNav } from "@/components/ui/section-nav";
 import { site } from "@/content/site";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { absoluteUrl, alternates } from "@/lib/metadata";
 import { person } from "@/lib/structured-data";
+
+/** Icons of the section links, by section id. */
+const sectionIcons: Record<string, LucideIcon> = {
+  "how-i-work": Compass,
+  "what-i-enjoy": Heart,
+  "how-i-got-here": Milestone,
+  "outside-work": Bike,
+};
 
 export async function generateMetadata({
   params,
@@ -41,23 +59,18 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <div className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
         <div>
           <PageHeader title={t("title")} lead={pick(site.intro, locale)} />
-          <nav aria-label={t("title")} className="-mt-2 mb-10 flex flex-wrap gap-2">
-            {[
+          <SectionNav
+            label={t("title")}
+            sections={[
               ...site.about.map((section) => ({
                 id: section.id,
                 title: pick(section.title, locale),
+                Icon: sectionIcons[section.id] ?? Info,
               })),
-              { id: "languages", title: t("languages") },
-            ].map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className="hover-lift rounded-full border border-line bg-surface px-4 py-1.5 text-sm"
-              >
-                {section.title}
-              </a>
-            ))}
-          </nav>
+              { id: "languages", title: t("languages"), Icon: Languages },
+            ]}
+            className="-mt-2 mb-10"
+          />
           <div className="grid max-w-2xl gap-12">
             {site.about.map((section) => (
               <section key={section.id} aria-labelledby={section.id}>

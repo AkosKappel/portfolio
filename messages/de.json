@@ -192,12 +192,6 @@
     "gallery": "Galerie",
     "comparison": "Vorher und nachher",
     "compare": "Alte und neue Version vergleichen",
-    "improvements": {
-      "ux": "Bedienung",
-      "accessibility": "Barrierefreiheit",
-      "seo": "Suchmaschinen",
-      "speed": "Geschwindigkeit"
-    },
     "onThisPage": "Auf dieser Seite",
     "architecture": "Architektur",
     "lightbox": {

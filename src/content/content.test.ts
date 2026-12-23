@@ -78,9 +78,7 @@ describe("projects", () => {
         ...project.description,
         ...(project.highlights ?? []),
         ...figures,
-        ...(project.before
-          ? [project.before.alt, ...project.before.improvements.map(({ text }) => text)]
-          : []),
+        ...(project.before ? [project.before.alt, ...project.before.explanation] : []),
       ]) {
         for (const locale of routing.locales) expect(text[locale], project.slug).toBeTruthy();
       }

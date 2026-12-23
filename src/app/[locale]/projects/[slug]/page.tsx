@@ -2,16 +2,20 @@ import {
   Activity,
   ArrowLeft,
   ArrowRight,
+  Blocks,
   Columns2,
   ExternalLink,
   FileText,
+  Gauge,
   Globe,
   Images,
   Info,
   Lightbulb,
   ListChecks,
   MousePointerClick,
+  Network,
   RefreshCw,
+  Scale,
   Sparkles,
   Wrench,
 } from "lucide-react";
@@ -34,6 +38,7 @@ import { ReadingProgress } from "@/components/ui/back-to-top";
 import { GitHubIcon, GitLabIcon } from "@/components/ui/brand-icons";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Page } from "@/components/ui/page";
+import { SectionNav } from "@/components/ui/section-nav";
 import { StackList, TechLink, TechLogo } from "@/components/ui/tech-badge";
 import { getCaseStudy } from "@/content/case-studies";
 import { allProjects, getProject } from "@/content/projects";
@@ -82,23 +87,34 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
 
   // The sections below in page order; links appear only for those this project has.
   const sections = [
-    { id: "about", title: t("about"), shown: true },
-    { id: "modules", title: tWork("modules"), shown: work?.study.modules?.length },
+    { id: "about", title: t("about"), Icon: Info, shown: true },
+    { id: "modules", title: tWork("modules"), Icon: Blocks, shown: work?.study.modules?.length },
     {
       id: "contributions",
       title: tWork("contributions"),
+      Icon: ListChecks,
       shown: work?.study.contributions?.length,
     },
-    { id: "decisions", title: t("decisions"), shown: project.decisions?.length },
-    { id: "features", title: t("features"), shown: project.features?.length },
-    { id: "highlights", title: t("highlights"), shown: project.highlights?.length },
-    { id: "technical", title: t("technical"), shown: project.technical?.length },
-    { id: "architecture", title: t("architecture"), shown: project.architecture?.length },
-    { id: "measured", title: tWork("measured"), shown: work?.study.measurements },
-    { id: "lessons", title: t("lessons"), shown: project.lessons?.length },
-    { id: "changelog", title: t("changelog"), shown: project.changelog?.length },
-    { id: "comparison", title: t("comparison"), shown: project.before && current },
-    { id: "gallery", title: t("gallery"), shown: project.gallery?.length },
+    { id: "decisions", title: t("decisions"), Icon: Scale, shown: project.decisions?.length },
+    {
+      id: "features",
+      title: t("features"),
+      Icon: MousePointerClick,
+      shown: project.features?.length,
+    },
+    { id: "highlights", title: t("highlights"), Icon: Sparkles, shown: project.highlights?.length },
+    { id: "technical", title: t("technical"), Icon: Wrench, shown: project.technical?.length },
+    {
+      id: "architecture",
+      title: t("architecture"),
+      Icon: Network,
+      shown: project.architecture?.length,
+    },
+    { id: "measured", title: tWork("measured"), Icon: Gauge, shown: work?.study.measurements },
+    { id: "lessons", title: t("lessons"), Icon: Lightbulb, shown: project.lessons?.length },
+    { id: "changelog", title: t("changelog"), Icon: RefreshCw, shown: project.changelog?.length },
+    { id: "comparison", title: t("comparison"), Icon: Columns2, shown: project.before && current },
+    { id: "gallery", title: t("gallery"), Icon: Images, shown: project.gallery?.length },
   ].filter((section) => section.shown);
 
   const index = allProjects.indexOf(project);
@@ -217,17 +233,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           </div>
         </header>
 
-        <nav aria-label={t("onThisPage")} className="-mt-2 mb-10 flex flex-wrap gap-2 print:hidden">
-          {sections.map((section) => (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              className="hover-lift rounded-full border border-line bg-surface px-4 py-1.5 text-sm"
-            >
-              {section.title}
-            </a>
-          ))}
-        </nav>
+        <SectionNav label={t("onThisPage")} sections={sections} className="-mt-2 mb-10" />
 
         {/* Cards keep their placeholder; a page without a screenshot goes straight to the text. */}
         {project.image ? (
@@ -370,14 +376,11 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               }}
               label={t("compare")}
             />
-            <ul className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
-              {project.before.improvements.map(({ area, text }) => (
-                <li key={area} className="border-t-2 border-accent pt-4">
-                  <h3 className="text-lg font-semibold">{t(`improvements.${area}`)}</h3>
-                  <p className="mt-2 text-muted">{pick(text, locale)}</p>
-                </li>
+            <div className="mt-8 max-w-2xl space-y-4 text-lg">
+              {project.before.explanation.map((paragraph) => (
+                <p key={paragraph.en}>{pick(paragraph, locale)}</p>
               ))}
-            </ul>
+            </div>
           </DetailSection>
         ) : null}
         {project.gallery?.length ? (

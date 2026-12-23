@@ -188,36 +188,20 @@ export const fakeshop: Project = {
       cs: "První verze úvodní stránky FakeShopu s bannerem a řadami produktů",
       hu: "A FakeShop kezdőlapjának első változata bannerrel és terméksorokkal",
     },
-    improvements: [
+    explanation: [
       {
-        area: "ux",
-        text: {
-          en: "Search with suggestions and filters makes a much larger catalog easy to browse, and filters stay in the URL, so a result can be shared. The cart has undo, and checkout checks the card number and shows delivery dates.",
-          sk: "Vyhľadávanie s návrhmi a filtre uľahčujú prechádzanie oveľa väčšieho katalógu a filtre zostávajú v URL, takže výsledok sa dá zdieľať. Košík umožňuje vrátiť zmenu a pokladňa overí číslo karty a ukáže dátumy doručenia.",
-          de: "Suche mit Vorschlägen und Filter machen einen viel größeren Katalog übersichtlich, und die Filter bleiben in der URL, sodass sich ein Ergebnis teilen lässt. Im Warenkorb kann man Schritte rückgängig machen, die Kasse prüft die Kartennummer und zeigt Liefertermine.",
-          cs: "Vyhledávání s návrhy a filtry usnadňují procházení mnohem většího katalogu a filtry zůstávají v URL, takže výsledek lze sdílet. Košík umožňuje vrátit změnu a pokladna ověří číslo karty a ukáže data doručení.",
-          hu: "A javaslatokat adó keresővel és a szűrőkkel egy jóval nagyobb katalógus is átlátható, a szűrők pedig az URL-ben maradnak, így az eredmény megosztható. A kosárban visszavonható a módosítás, a pénztár ellenőrzi a kártyaszámot és mutatja a szállítási napokat.",
-        },
+        en: "The old shop had a generic banner, small product cards and a lot of unused space around them. It looked like an exercise and gave little reason to keep browsing.",
+        sk: "Starý obchod mal všeobecný banner, malé karty produktov a okolo nich veľa nevyužitého miesta. Vyzeral ako cvičenie a nedával veľa dôvodov prezerať si ho ďalej.",
+        de: "Der alte Shop hatte ein allgemeines Banner, kleine Produktkarten und viel ungenutzten Platz darum herum. Er wirkte wie eine Übungsaufgabe und gab wenig Anlass weiterzustöbern.",
+        cs: "Starý obchod měl obecný banner, malé karty produktů a kolem nich hodně nevyužitého místa. Vypadal jako cvičení a nedával moc důvodů prohlížet si ho dál.",
+        hu: "A régi boltnak általános bannere, apró termékkártyái és körülöttük sok kihasználatlan helye volt. Gyakorlófeladatnak tűnt, és kevés okot adott a további nézelődésre.",
       },
       {
-        area: "accessibility",
-        text: {
-          en: "Accessibility checks run on desktop and phone sizes, and a build fails if the Lighthouse accessibility score drops below 100.",
-          sk: "Kontroly prístupnosti bežia vo veľkosti počítača aj mobilu a zostavenie zlyhá, ak skóre prístupnosti v Lighthouse klesne pod 100.",
-          de: "Prüfungen der Barrierefreiheit laufen in Desktop- und Handygröße, und der Build schlägt fehl, wenn der Lighthouse-Wert für Barrierefreiheit unter 100 fällt.",
-          cs: "Kontroly přístupnosti běží ve velikosti počítače i mobilu a sestavení selže, pokud skóre přístupnosti v Lighthouse klesne pod 100.",
-          hu: "Az akadálymentességi ellenőrzések asztali és telefonos méretben is lefutnak, és a build hibát jelez, ha a Lighthouse akadálymentességi pontszáma 100 alá esik.",
-        },
-      },
-      {
-        area: "seo",
-        text: {
-          en: "Every page used to be called “FakeShop”. Now each one is prerendered with its own title and link preview and listed in a sitemap.",
-          sk: "Každá stránka mala kedysi titulok „FakeShop“. Teraz je každá predrenderovaná s vlastným titulkom a náhľadom odkazu a uvedená v mape stránok.",
-          de: "Früher hieß jede Seite „FakeShop“. Jetzt ist jede vorgerendert, hat einen eigenen Titel und eine Linkvorschau und steht in der Sitemap.",
-          cs: "Každá stránka měla dříve titulek „FakeShop“. Teď je každá předrenderovaná s vlastním titulkem a náhledem odkazu a uvedená v mapě stránek.",
-          hu: "Korábban minden oldal címe „FakeShop” volt. Most mindegyik előre renderelt, saját címmel és linkelőnézettel, és szerepel az oldaltérképen.",
-        },
+        en: "The new home page says straight away what the shop is, including that nothing is really for sale, and leads to one main action. Search sits at the top, where shoppers look for it, and delivery, returns and payment are explained before anyone has to ask. One strong colour marks what can be clicked, so the products get the attention.",
+        sk: "Nová úvodná stránka hneď povie, čo je to za obchod, aj to, že sa tu nič naozaj nepredáva, a vedie k jednej hlavnej akcii. Vyhľadávanie je hore, kde ho ľudia čakajú, a doručenie, vrátenie a platba sú vysvetlené skôr, než sa na ne niekto musí pýtať. Jedna výrazná farba označuje, na čo sa dá kliknúť, a pozornosť zostáva na produktoch.",
+        de: "Die neue Startseite sagt sofort, was für ein Shop das ist, auch dass nichts wirklich verkauft wird, und führt zu einer Hauptaktion. Die Suche steht oben, wo man sie erwartet, und Lieferung, Rückgabe und Bezahlung sind erklärt, bevor jemand fragen muss. Eine kräftige Farbe zeigt, was anklickbar ist, und die Aufmerksamkeit bleibt bei den Produkten.",
+        cs: "Nová úvodní stránka hned řekne, co je to za obchod, i to, že se tu nic opravdu neprodává, a vede k jedné hlavní akci. Vyhledávání je nahoře, kde ho lidé čekají, a doručení, vrácení a platba jsou vysvětlené dřív, než se na ně někdo musí ptát. Jedna výrazná barva označuje, na co se dá kliknout, a pozornost zůstává na produktech.",
+        hu: "Az új kezdőlap azonnal elmondja, milyen bolt ez, azt is, hogy valójában semmi sem eladó, és egyetlen fő művelethez vezet. A kereső felül van, ahol a vásárlók várják, a szállításról, a visszaküldésről és a fizetésről pedig még azelőtt szó esik, hogy bárkinek kérdeznie kellene. Egyetlen erős szín jelzi, mire lehet kattintani, így a figyelem a termékeké.",
       },
     ],
   },

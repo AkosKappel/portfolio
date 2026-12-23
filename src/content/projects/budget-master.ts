@@ -238,36 +238,20 @@ export const budgetMaster: Project = {
       hu: "A BudgetMaster első változata: tranzakciók idővonalon, kategóriaszűrőkkel",
     },
     comparedTo: "/images/projects/budget-master/activity.webp",
-    improvements: [
+    explanation: [
       {
-        area: "ux",
-        text: {
-          en: "A wall of category buttons became one search field and a filter button, and the timeline became a compact list by day with daily totals, so more fits on the screen. Search and filters stay in the link.",
-          sk: "Zo steny tlačidiel kategórií zostalo jedno vyhľadávacie pole a tlačidlo filtrov a z časovej osi prehľadný zoznam podľa dní s dennými súčtami, takže sa na obrazovku zmestí viac. Vyhľadávanie a filtre zostávajú v odkaze.",
-          de: "Aus einer Wand von Kategorietasten wurden ein Suchfeld und eine Filtertaste, aus der Zeitleiste eine kompakte Liste nach Tagen mit Tagessummen, sodass mehr auf den Bildschirm passt. Suche und Filter bleiben im Link erhalten.",
-          cs: "Ze stěny tlačítek kategorií zůstalo jedno vyhledávací pole a tlačítko filtrů a z časové osy přehledný seznam podle dnů s denními součty, takže se na obrazovku vejde víc. Vyhledávání a filtry zůstávají v odkazu.",
-          hu: "A kategóriagombok falából egy keresőmező és egy szűrőgomb lett, az idővonalból pedig napok szerinti, tömör lista napi összegekkel, így több fér a képernyőre. A keresés és a szűrők a linkben is megmaradnak.",
-        },
+        en: "In the first version, a wall of category buttons took up the top of the page, and the transactions zigzagged below in large coloured boxes. Finding one payment or adding up a day meant jumping from side to side.",
+        sk: "V prvej verzii zaberala vrch stránky stena tlačidiel s kategóriami a transakcie pod ňou kľučkovali vo veľkých farebných boxoch. Nájsť jednu platbu alebo spočítať deň znamenalo skákať očami zo strany na stranu.",
+        de: "In der ersten Version füllte eine Wand aus Kategorietasten den oberen Teil der Seite, darunter liefen die Buchungen in großen farbigen Kästen im Zickzack. Wer eine Zahlung suchte oder einen Tag zusammenrechnen wollte, musste mit den Augen hin und her springen.",
+        cs: "V první verzi zabírala vršek stránky stěna tlačítek s kategoriemi a transakce pod ní kličkovaly ve velkých barevných boxech. Najít jednu platbu nebo sečíst den znamenalo skákat očima ze strany na stranu.",
+        hu: "Az első változatban kategóriagombok fala foglalta el az oldal tetejét, alatta pedig nagy színes dobozokban cikáztak a tranzakciók. Egy fizetés megkeresése vagy egy nap összeadása oldalról oldalra ugráló tekintettel járt.",
       },
       {
-        area: "accessibility",
-        text: {
-          en: "The app has a skip link and keyboard shortcuts, charts have names for screen readers, and the focus stays in place after deleting an entry. Automated checks also cover open dialogs and narrow screens.",
-          sk: "Aplikácia má odkaz na preskočenie navigácie a klávesové skratky, grafy majú názvy pre čítačky obrazovky a po vymazaní záznamu sa nestratí fokus. Automatické kontroly zahŕňajú aj otvorené dialógy a úzke obrazovky.",
-          de: "Die App hat einen Sprunglink und Tastenkürzel, Diagramme haben Namen für Screenreader, und der Fokus geht nach dem Löschen eines Eintrags nicht verloren. Automatische Prüfungen decken auch offene Dialoge und schmale Bildschirme ab.",
-          cs: "Aplikace má odkaz pro přeskočení navigace a klávesové zkratky, grafy mají názvy pro čtečky obrazovky a po smazání záznamu se neztratí fokus. Automatické kontroly zahrnují i otevřené dialogy a úzké obrazovky.",
-          hu: "Az alkalmazásban ugrólink és billentyűparancsok vannak, a diagramoknak nevük van a képernyőolvasók számára, és egy tétel törlése után sem vész el a fókusz. Az automatikus ellenőrzések a megnyitott párbeszédablakokra és a keskeny képernyőkre is kiterjednek.",
-        },
-      },
-      {
-        area: "seo",
-        text: {
-          en: "Public pages have descriptions, canonical links, structured data and a link preview, while pages with personal finances tell search engines not to index them.",
-          sk: "Verejné stránky majú popisy, kanonické odkazy, štruktúrované dáta a náhľad odkazu, zatiaľ čo stránky s osobnými financiami vyhľadávačom hovoria, aby ich neindexovali.",
-          de: "Öffentliche Seiten haben Beschreibungen, kanonische Links, strukturierte Daten und eine Linkvorschau, während Seiten mit persönlichen Finanzen Suchmaschinen anweisen, sie nicht zu indexieren.",
-          cs: "Veřejné stránky mají popisy, kanonické odkazy, strukturovaná data a náhled odkazu, zatímco stránky s osobními financemi vyhledávačům říkají, aby je neindexovaly.",
-          hu: "A nyilvános oldalaknak leírásuk, kanonikus linkjük, strukturált adataik és linkelőnézetük van, a személyes pénzügyeket tartalmazó oldalak pedig jelzik a keresőknek, hogy ne indexeljék őket.",
-        },
+        en: "The new list reads like a bank statement: one line per payment, grouped by day, with amounts aligned on the right and a total for each day. Filters stay behind one button until you need them, and colour is left to the small category icons, so the numbers stand out.",
+        sk: "Nový zoznam sa číta ako bankový výpis: jeden riadok na platbu, zoskupené podľa dní, sumy zarovnané vpravo a súčet za každý deň. Filtre čakajú za jedným tlačidlom, kým ich nepotrebujete, a farba patrí len malým ikonám kategórií, takže vyniknú čísla.",
+        de: "Die neue Liste liest sich wie ein Kontoauszug: eine Zeile pro Zahlung, nach Tagen gruppiert, Beträge rechts ausgerichtet und eine Summe für jeden Tag. Filter warten hinter einer Schaltfläche, bis man sie braucht, und Farbe tragen nur die kleinen Kategoriesymbole, sodass die Zahlen hervortreten.",
+        cs: "Nový seznam se čte jako bankovní výpis: jeden řádek na platbu, seskupené podle dnů, částky zarovnané vpravo a součet za každý den. Filtry čekají za jedním tlačítkem, dokud je nepotřebujete, a barva patří jen malým ikonám kategorií, takže vyniknou čísla.",
+        hu: "Az új lista úgy olvasható, mint egy bankszámlakivonat: fizetésenként egy sor, napok szerint csoportosítva, jobbra igazított összegekkel és napi végösszeggel. A szűrők egyetlen gomb mögött várnak, amíg szükség nem lesz rájuk, színt pedig csak a kis kategóriaikonok kapnak, így a számok kerülnek előtérbe.",
       },
     ],
   },

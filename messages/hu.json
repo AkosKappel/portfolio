@@ -192,12 +192,6 @@
     "gallery": "Galéria",
     "comparison": "Előtte és utána",
     "compare": "A régi és az új változat összehasonlítása",
-    "improvements": {
-      "ux": "Felhasználói élmény",
-      "accessibility": "Akadálymentesség",
-      "seo": "Keresőoptimalizálás",
-      "speed": "Sebesség"
-    },
     "onThisPage": "Ezen az oldalon",
     "architecture": "Architektúra",
     "lightbox": {

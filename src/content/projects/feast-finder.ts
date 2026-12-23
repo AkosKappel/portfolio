@@ -180,36 +180,20 @@ export const feastFinder: Project = {
       cs: "První verze úvodní stránky Feast Finder s řadami jídel, kategorií a ingrediencí",
       hu: "A Feast Finder kezdőlapjának első változata ételek, kategóriák és hozzávalók soraival",
     },
-    improvements: [
+    explanation: [
       {
-        area: "ux",
-        text: {
-          en: "Search works on phones too and suggests meals and ingredients as you type. The page leads with one question and four ways to answer it, instead of three rows of cards.",
-          sk: "Vyhľadávanie funguje aj v mobile a počas písania navrhuje jedlá a ingrediencie. Stránka sa začína jednou otázkou a štyrmi spôsobmi, ako na ňu odpovedať, namiesto troch radov kariet.",
-          de: "Die Suche funktioniert auch auf dem Handy und schlägt beim Tippen Gerichte und Zutaten vor. Die Seite beginnt mit einer Frage und vier Wegen zur Antwort statt mit drei Kartenreihen.",
-          cs: "Vyhledávání funguje i v mobilu a při psaní navrhuje jídla a ingredience. Stránka začíná jednou otázkou a čtyřmi způsoby, jak na ni odpovědět, místo tří řad karet.",
-          hu: "A keresés telefonon is működik, és gépelés közben ételeket és hozzávalókat javasol. Az oldal egy kérdéssel és négy lehetséges úttal indul három kártyasor helyett.",
-        },
+        en: "The old home page showed everything at once: three rows of similar cards, each with its own bright orange button. Nothing told a hungry visitor where to start.",
+        sk: "Stará úvodná stránka ukazovala všetko naraz: tri rady podobných kariet, každá s vlastným výrazným oranžovým tlačidlom. Hladnému návštevníkovi nič nenapovedalo, kde začať.",
+        de: "Die alte Startseite zeigte alles auf einmal: drei Reihen ähnlicher Karten, jede mit einer eigenen knallorangen Schaltfläche. Nichts zeigte hungrigen Besuchern, wo sie anfangen sollten.",
+        cs: "Stará úvodní stránka ukazovala všechno najednou: tři řady podobných karet, každá s vlastním výrazným oranžovým tlačítkem. Hladovému návštěvníkovi nic nenapovědělo, kde začít.",
+        hu: "A régi kezdőlap mindent egyszerre mutatott: három sor hasonló kártyát, mindegyiken egy-egy feltűnő narancssárga gombbal. Semmi sem segítette az éhes látogatót abban, hogy hol kezdje.",
       },
       {
-        area: "accessibility",
-        text: {
-          en: "Orange buttons now have enough contrast, every page has one main heading and a skip link, and the ingredient picker works from the keyboard. Automated accessibility checks run on every change.",
-          sk: "Oranžové tlačidlá majú dostatočný kontrast, každá stránka má jeden hlavný nadpis a odkaz na preskočenie navigácie a výber ingrediencií sa dá ovládať klávesnicou. Pri každej zmene bežia automatické kontroly prístupnosti.",
-          de: "Orange Schaltflächen haben jetzt genug Kontrast, jede Seite hat eine Hauptüberschrift und einen Sprunglink, und die Zutatenauswahl lässt sich mit der Tastatur bedienen. Bei jeder Änderung laufen automatische Prüfungen der Barrierefreiheit.",
-          cs: "Oranžová tlačítka mají dostatečný kontrast, každá stránka má jeden hlavní nadpis a odkaz pro přeskočení navigace a výběr ingrediencí se dá ovládat klávesnicí. Při každé změně běží automatické kontroly přístupnosti.",
-          hu: "A narancssárga gombok kontrasztja már megfelelő, minden oldalnak egy főcíme és ugrólinkje van, a hozzávaló-választó pedig billentyűzetről is használható. Minden módosításnál automatikus akadálymentességi ellenőrzés fut.",
-        },
-      },
-      {
-        area: "seo",
-        text: {
-          en: "Links to meals, categories and cuisines open directly instead of returning 404. They have their own titles, canonical links and recipe structured data, and a sitemap lists them.",
-          sk: "Odkazy na jedlá, kategórie a kuchyne sa otvoria priamo a nevracajú chybu 404. Majú vlastné titulky, kanonické odkazy a štruktúrované dáta receptov a sú v mape stránok.",
-          de: "Links zu Gerichten, Kategorien und Küchen öffnen sich direkt, statt mit 404 zu antworten. Sie haben eigene Titel, kanonische Links und strukturierte Rezeptdaten und stehen in einer Sitemap.",
-          cs: "Odkazy na jídla, kategorie a kuchyně se otevřou přímo a nevracejí chybu 404. Mají vlastní titulky, kanonické odkazy a strukturovaná data receptů a jsou v mapě stránek.",
-          hu: "Az ételek, kategóriák és konyhák linkjei közvetlenül megnyílnak, nem 404-es hibát adnak. Saját címük, kanonikus linkjük és strukturált receptadataik vannak, és szerepelnek az oldaltérképen.",
-        },
+        en: "The new one opens with the question people actually come with and offers a few clear ways to answer it, from browsing to checking what is in the fridge. Orange is kept for the main action, the photos do the persuading, and suggestions wait below for those who are still undecided.",
+        sk: "Nová sa začína otázkou, s ktorou ľudia naozaj prichádzajú, a ponúka niekoľko jasných ciest k odpovedi, od prezerania jedál až po to, čo je v chladničke. Oranžová patrí hlavnej akcii, chuť robia fotografie a nerozhodnutí nájdu návrhy hneď pod nimi.",
+        de: "Die neue beginnt mit der Frage, mit der Menschen wirklich kommen, und bietet ein paar klare Wege zur Antwort, vom Stöbern bis zum Blick in den Kühlschrank. Orange bleibt der wichtigsten Aktion vorbehalten, die Fotos machen Appetit, und wer noch unentschlossen ist, findet darunter Vorschläge.",
+        cs: "Nová začíná otázkou, se kterou lidé opravdu přicházejí, a nabízí několik jasných cest k odpovědi, od procházení jídel až po to, co je v lednici. Oranžová patří hlavní akci, chuť dělají fotografie a nerozhodnutí najdou návrhy hned pod nimi.",
+        hu: "Az új azzal a kérdéssel nyit, amellyel az emberek valóban érkeznek, és néhány világos utat kínál a válaszhoz, a böngészéstől a hűtő tartalmáig. A narancssárga a fő műveleté, az étvágyat a fotók hozzák meg, a bizonytalanok pedig lejjebb javaslatokat találnak.",
       },
     ],
   },
