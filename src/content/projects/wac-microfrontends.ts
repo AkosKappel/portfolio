@@ -204,7 +204,7 @@ export const wacMicrofrontends: Project = {
     "Cloudflare Tunnel",
     "GitHub Actions",
   ],
-  repoUrl: "https://github.com/AkosKappel/wac",
+  repoUrl: "https://github.com/AkosKappel/ambulance",
   liveUrl: "https://ambulance.akoskappel.dev",
   selfHosted: true,
   image: {

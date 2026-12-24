@@ -266,7 +266,7 @@ export const modernFashionStore: Project = {
     "Cloudflare Tunnel",
     "GitHub Actions",
   ],
-  repoUrl: "https://github.com/AkosKappel/clothing-store",
+  repoUrl: "https://github.com/AkosKappel/tagline",
   liveUrl: "https://tagline.akoskappel.dev",
   selfHosted: true,
   image: {

@@ -252,7 +252,7 @@ export const smarttechEShop: Project = {
     "Cloudflare Tunnel",
     "GitHub Actions",
   ],
-  repoUrl: "https://github.com/AkosKappel/WTECH-Laravel",
+  repoUrl: "https://github.com/AkosKappel/smarttech",
   liveUrl: "https://wtech.akoskappel.dev",
   selfHosted: true,
   comparison: {
