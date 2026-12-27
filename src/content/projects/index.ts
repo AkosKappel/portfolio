@@ -10,6 +10,7 @@ import { glaucomaSegmentation } from "./glaucoma-segmentation";
 import { homeServer } from "./home-server";
 import { iridescent } from "./iridescent";
 import { modernFashionStore } from "./modern-fashion-store";
+import { movieNight } from "./movie-night";
 import { oasis } from "./oasis";
 import { oriel } from "./oriel";
 import { paragraf } from "./paragraf";
@@ -26,6 +27,7 @@ import { wacMicrofrontends } from "./wac-microfrontends";
 /** Order is the "Recommended" order on the projects page. */
 export const projects: Project[] = [
   skysense,
+  movieNight,
   portfolioAssistant,
   portfolioMcp,
   feastFinder,
