@@ -22,12 +22,14 @@ import { sketchbook } from "./sketchbook";
 import { skysense } from "./skysense";
 import { smarttechEShop } from "./smarttech-e-shop";
 import { urly } from "./urly";
+import { vesper } from "./vesper";
 import { wacMicrofrontends } from "./wac-microfrontends";
 
 /** Order is the "Recommended" order on the projects page. */
 export const projects: Project[] = [
   skysense,
   movieNight,
+  vesper,
   portfolioAssistant,
   portfolioMcp,
   feastFinder,
