@@ -412,6 +412,8 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 next: t("lightbox.next"),
                 zoomIn: t("lightbox.zoomIn"),
                 zoomOut: t("lightbox.zoomOut"),
+                original: t("lightbox.original"),
+                all: t("lightbox.all"),
                 counter: t.raw("lightbox.counter"),
               }}
             />

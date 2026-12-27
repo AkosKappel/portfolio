@@ -447,8 +447,16 @@ test("gallery opens a lightbox with keyboard, swipe and zoom", async ({ page }) 
   await page.mouse.click(box.x + 10, box.y + 10);
   await expect(lightbox.getByRole("button", { name: "Zoom in" })).toBeVisible();
 
+  // The strip of thumbnails and the End key jump to any figure.
+  await lightbox.getByRole("button", { name: /^3 of 6/ }).click();
+  await expect(lightbox.getByText("3 of 6", { exact: true })).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(lightbox.getByText("6 of 6", { exact: true })).toBeVisible();
+
+  // Closing leaves the focus on the figure shown last.
   await page.keyboard.press("Escape");
   await expect(lightbox).toBeHidden();
+  await expect(gallery.getByRole("figure").last().getByRole("link")).toBeFocused();
 });
 
 test("mobile menu opens, closes with Escape and navigates", async ({ page, isMobile }) => {

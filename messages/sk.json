@@ -202,6 +202,8 @@
       "next": "Ďalší obrázok",
       "zoomIn": "Priblížiť",
       "zoomOut": "Oddialiť",
+      "original": "Otvoriť originál",
+      "all": "Všetky obrázky",
       "counter": "{current} z {total}"
     }
   },
