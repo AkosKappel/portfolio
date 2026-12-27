@@ -429,6 +429,8 @@ test("gallery opens a lightbox with keyboard, swipe and zoom", async ({ page }) 
   await expect(lightbox.getByText("6 of 6")).toBeVisible();
 
   const image = lightbox.getByRole("img");
+  // Hovering waits until the image has stopped sliding, so the measured place is the final one.
+  await image.hover();
   const box = await image.boundingBox();
   if (!box) throw new Error("lightbox image has no size");
   await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2);
