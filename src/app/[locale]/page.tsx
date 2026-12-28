@@ -98,7 +98,24 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         data={{ "@type": "ProfilePage", url: absoluteUrl(locale, "/"), mainEntity: person }}
       />
       <section className="grid items-center gap-10 pt-12 pb-20 sm:pt-20 md:grid-cols-[1fr_auto] md:gap-16">
-        <div className="order-2 md:order-1">
+        {/*
+          The photo comes first in the HTML as well as on phones: text painted before a photo
+          above it has arrived would jump down. The ring echoes the circle of the AK logo.
+        */}
+        <div className="mx-auto md:col-start-2 md:row-start-1">
+          <div className="rounded-full border-[6px] border-ink p-2 sm:border-8">
+            <Image
+              src="/images/profile.webp"
+              alt={tAbout("portrait")}
+              width={900}
+              height={1350}
+              sizes="(min-width: 768px) 20rem, 14rem"
+              preload
+              className="size-56 rounded-full object-cover object-[50%_22%] sm:size-72 lg:size-80"
+            />
+          </div>
+        </div>
+        <div className="md:col-start-1 md:row-start-1">
           <h1 className="text-5xl font-semibold sm:text-7xl">
             {/* A real space, not a margin, so the text reads "Ing. Ákos Kappel" to crawlers and screen readers. */}
             <span className="text-3xl font-medium text-muted sm:text-5xl">{site.title} </span>
@@ -152,20 +169,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <Mail aria-hidden size={18} />
               {t("contact")}
             </Link>
-          </div>
-        </div>
-        {/* The ring around the photo echoes the circle of the AK logo. */}
-        <div className="order-1 mx-auto md:order-2">
-          <div className="rounded-full border-[6px] border-ink p-2 sm:border-8">
-            <Image
-              src="/images/profile.webp"
-              alt={tAbout("portrait")}
-              width={900}
-              height={1350}
-              sizes="(min-width: 768px) 20rem, 14rem"
-              preload
-              className="size-56 rounded-full object-cover object-[50%_22%] sm:size-72 lg:size-80"
-            />
           </div>
         </div>
       </section>

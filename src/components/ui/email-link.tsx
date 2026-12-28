@@ -17,7 +17,8 @@ function useInBrowser() {
 
 /**
  * A mailto link rendered in the browser only, out of reach of scrapers that read the HTML.
- * Shows `label` when given, otherwise the address itself (nothing until hydration).
+ * Shows `label` when given, otherwise the address itself (until hydration an empty line, so
+ * that nothing below it moves).
  */
 export function EmailLink({
   label,
@@ -31,7 +32,13 @@ export function EmailLink({
   children?: ReactNode;
 }) {
   const inBrowser = useInBrowser();
-  if (!inBrowser && !label) return null;
+  if (!inBrowser && !label) {
+    return (
+      <span aria-hidden className={`${className ?? ""} invisible`}>
+        {children}&nbsp;
+      </span>
+    );
+  }
   const text = label ?? mailbox.address;
   return (
     <a href={inBrowser ? `mailto:${mailbox.address}` : "/contact"} className={className}>
