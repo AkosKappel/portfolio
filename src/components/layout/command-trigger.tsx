@@ -2,7 +2,7 @@
 
 import { Search } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 const loadPalette = () => import("./command-palette");
@@ -14,6 +14,7 @@ const CommandPalette = dynamic(() => loadPalette().then((module) => module.Comma
 /** Header button and the Ctrl+K / ⌘K shortcut for the command palette. */
 export function CommandTrigger() {
   const t = useTranslations("commands");
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [used, setUsed] = useState(false);
 
@@ -29,6 +30,12 @@ export function CommandTrigger() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // Fetches the code and the list when the pointer reaches the button, so the palette opens filled.
+  const preload = () =>
+    loadPalette()
+      .then((module) => module.loadCommands(locale))
+      .catch(() => {});
+
   return (
     <>
       <button
@@ -37,7 +44,7 @@ export function CommandTrigger() {
           setUsed(true);
           setOpen(true);
         }}
-        onPointerEnter={loadPalette}
+        onPointerEnter={preload}
         className="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-ink"
         aria-label={t("open")}
         title={`${t("open")} (Ctrl+K)`}

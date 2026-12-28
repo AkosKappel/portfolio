@@ -1,6 +1,19 @@
 "use client";
 
-import { Check, Search, X } from "lucide-react";
+import {
+  Check,
+  Copy,
+  FileText,
+  FolderGit2,
+  Hash,
+  Languages,
+  type LucideIcon,
+  Palette,
+  Search,
+  Sparkles,
+  SunMoon,
+  X,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
@@ -11,10 +24,22 @@ import { type Command, filterCommands } from "@/lib/commands";
 import { getTheme, setPalette, setTheme, subscribe } from "./appearance";
 import type { Theme } from "./theme-script";
 
+/** By the kind of command, the part of its id before the colon. */
+const icons: Record<string, LucideIcon> = {
+  ask: Sparkles,
+  page: FileText,
+  project: FolderGit2,
+  section: Hash,
+  theme: SunMoon,
+  palette: Palette,
+  locale: Languages,
+  copy: Copy,
+};
+
 const cache = new Map<string, Promise<Command[]>>();
 
 /** The list is a static file per language; a failed request is retried on the next open. */
-function loadCommands(locale: string) {
+export function loadCommands(locale: string) {
   let commands = cache.get(locale);
   if (!commands) {
     commands = fetch(`/commands/${locale}.json`).then((response) => {
@@ -173,26 +198,30 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         tabIndex={-1}
         className="max-h-[min(24rem,55vh)] overflow-y-auto p-1.5 empty:hidden"
       >
-        {results.map((command, index) => (
-          // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/useFocusableInteractive: the combobox input keeps focus and picks options with the keyboard (aria-activedescendant)
-          <div
-            key={command.id}
-            id={optionId(index)}
-            role="option"
-            aria-selected={index === current}
-            onClick={() => run(command)}
-            onPointerMove={() => setActive(index)}
-            className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm aria-selected:bg-accent-soft aria-selected:text-ink"
-          >
-            <span className="flex-1 truncate">
-              {command.action?.type === "copyEmail" && copied ? tCommon("copied") : command.label}
-            </span>
-            {command.action?.type === "copyEmail" && copied ? (
-              <Check aria-hidden size={15} className="text-accent" />
-            ) : null}
-            <span className="shrink-0 text-xs text-muted">{command.group}</span>
-          </div>
-        ))}
+        {results.map((command, index) => {
+          const Icon = icons[command.id.split(":")[0]] ?? Hash;
+          return (
+            // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/useFocusableInteractive: the combobox input keeps focus and picks options with the keyboard (aria-activedescendant)
+            <div
+              key={command.id}
+              id={optionId(index)}
+              role="option"
+              aria-selected={index === current}
+              onClick={() => run(command)}
+              onPointerMove={() => setActive(index)}
+              className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm aria-selected:bg-accent-soft aria-selected:text-ink"
+            >
+              <Icon aria-hidden size={16} className="shrink-0 text-muted" />
+              <span className="flex-1 truncate">
+                {command.action?.type === "copyEmail" && copied ? tCommon("copied") : command.label}
+              </span>
+              {command.action?.type === "copyEmail" && copied ? (
+                <Check aria-hidden size={15} className="text-accent" />
+              ) : null}
+              <span className="shrink-0 text-xs text-muted">{command.group}</span>
+            </div>
+          );
+        })}
       </div>
       <p role="status" className="px-4 py-6 text-center text-sm text-muted empty:hidden">
         {status}
