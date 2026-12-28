@@ -1,11 +1,12 @@
 "use client";
 
 import { Check, Search, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { Modal } from "@/components/ui/modal";
 import { mailbox } from "@/content/email";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { type Command, filterCommands } from "@/lib/commands";
 import { getTheme, setPalette, setTheme, subscribe } from "./appearance";
 import type { Theme } from "./theme-script";
@@ -91,10 +92,11 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       return;
     }
     dialogRef.current?.close();
-    if (href) router.push(href);
+    if (href) router.push(getPathname({ href, locale }));
     else if (action?.type === "theme") setTheme(action.theme);
     else if (action?.type === "palette") setPalette(action.theme, action.palette);
-    else if (action?.type === "locale") router.replace(pathname, { locale: action.locale });
+    else if (action?.type === "locale")
+      router.replace(getPathname({ href: pathname, locale: action.locale }));
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {

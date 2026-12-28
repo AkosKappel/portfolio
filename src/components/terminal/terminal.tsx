@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import {
   type FormEvent,
@@ -12,7 +13,7 @@ import {
   useState,
 } from "react";
 import { PALETTES } from "@/components/layout/theme-script";
-import { useRouter } from "@/i18n/navigation";
+import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
 import {
@@ -284,7 +285,7 @@ export function Terminal({ data }: { data: TerminalData }) {
       },
       settings,
       updateSettings,
-      navigate: (href, target) => router.push(href, target ? { locale: target } : undefined),
+      navigate: (href, target = locale) => router.push(getPathname({ href, locale: target })),
     };
     const output = execute(line, shell);
     append({ command: expanded, cwd: prompt, output });
@@ -449,7 +450,7 @@ export function Terminal({ data }: { data: TerminalData }) {
           <WindowButton
             label={t("window.close")}
             colour="bg-rose-400"
-            onClick={() => router.push("/")}
+            onClick={() => router.push(getPathname({ href: "/", locale }))}
           />
           <WindowButton
             label={t("window.minimize")}
