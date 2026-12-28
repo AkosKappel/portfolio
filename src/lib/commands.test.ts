@@ -4,7 +4,7 @@ import de from "../../messages/de.json";
 import en from "../../messages/en.json";
 import hu from "../../messages/hu.json";
 import sk from "../../messages/sk.json";
-import { projects } from "../content/projects";
+import { allProjects } from "../content/projects";
 import { buildCommandIndex } from "./command-index";
 import { type Command, filterCommands } from "./commands";
 
@@ -66,7 +66,7 @@ describe("buildCommandIndex", () => {
     ] as const) {
       const index = buildCommandIndex(locale, messages);
       expect(new Set(index.map((command) => command.id)).size).toBe(index.length);
-      for (const project of projects) {
+      for (const project of allProjects) {
         expect(index).toContainEqual(
           expect.objectContaining({ href: `/projects/${project.slug}` }),
         );

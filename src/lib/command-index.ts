@@ -3,7 +3,7 @@ import { PALETTES, type Theme } from "../components/layout/theme-script";
 import { degrees } from "../content/education";
 import { jobs } from "../content/experience";
 import { navigation, secondaryNavigation } from "../content/navigation";
-import { projects } from "../content/projects";
+import { allProjects } from "../content/projects";
 import { site } from "../content/site";
 import { skillGroups } from "../content/skills";
 import { pick } from "../content/types";
@@ -36,7 +36,7 @@ export function buildCommandIndex(locale: Locale, m: Messages): Command[] {
     href,
   }));
 
-  const projectCommands: Command[] = projects.map((project) => ({
+  const projectCommands: Command[] = allProjects.map((project) => ({
     id: `project:${project.slug}`,
     group: m.nav.projects,
     label: project.title,
