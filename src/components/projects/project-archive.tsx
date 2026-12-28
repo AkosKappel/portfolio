@@ -36,9 +36,9 @@ import {
   Trophy,
   X,
 } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { type ReactNode, useId, useMemo, useSyncExternalStore } from "react";
+import { type ReactNode, Suspense, useEffect, useId, useMemo, useSyncExternalStore } from "react";
 import { LogoMark, type LogoRef } from "@/components/ui/tech-logo-mark";
 import { type ProjectArea, type ProjectSummary, pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
@@ -127,6 +127,20 @@ function replaceUrl(url: string) {
   for (const listener of searchListeners) listener();
 }
 
+/**
+ * Tells the archive about navigations that change only the query string, such as the Projects
+ * link in the header while filters are on. On its own under Suspense, it leaves the archive in
+ * the static HTML.
+ */
+function SearchWatcher() {
+  const searchParams = useSearchParams();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the effect runs because they changed
+  useEffect(() => {
+    for (const listener of searchListeners) listener();
+  }, [searchParams]);
+  return null;
+}
+
 function toSorting(value: string | null): SortingState {
   const [id, direction] = (value ?? "").split("-");
   return id && direction ? [{ id, desc: direction === "desc" }] : [];
@@ -171,15 +185,18 @@ export function ProjectArchive({
   const view = searchParams.get("view") === "table" ? "table" : "grid";
   const sorting = toSorting(searchParams.get("sort"));
 
-  const setParam = (key: string, value: string) => {
+  const setParams = (changes: Record<string, string>) => {
     const params = new URLSearchParams(searchParams);
-    if (value) params.set(key, value);
-    else params.delete(key);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) params.set(key, value);
+      else params.delete(key);
+    }
     const next = params.toString();
     // Native history updates change the filters without a server round trip.
     replaceUrl(next ? `${pathname}?${next}` : pathname);
   };
 
+  const setParam = (key: string, value: string) => setParams({ [key]: value });
   const table = useTable({
     features,
     columns,
@@ -201,6 +218,9 @@ export function ProjectArchive({
   return (
     <div>
       <div className="grid gap-4 rounded-2xl border border-line bg-surface p-4">
+      <Suspense>
+        <SearchWatcher />
+      </Suspense>
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-0 flex-1 basis-64">
             <label htmlFor={searchId} className="sr-only">
@@ -286,7 +306,7 @@ export function ProjectArchive({
         {filtered ? (
           <button
             type="button"
-            onClick={() => replaceUrl(pathname)}
+            onClick={() => setParams({ q: "", area: "" })}
             className="ml-3 inline-flex items-center gap-1 text-ink hover:text-accent"
           >
             <X aria-hidden size={14} />
