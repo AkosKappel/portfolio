@@ -22,11 +22,11 @@ export const caseStudies: CaseStudy[] = [
       },
     },
     summary: {
-      en: "Business platform with nine modules, from project management to a warehouse. I work mainly on project management, wrote large parts of the ticketing and HR modules and build features across the platform.",
-      sk: "Firemná platforma s deviatimi modulmi, od projektového riadenia po sklad. Hlavne pracujem na projektovom riadení, napísal som veľkú časť modulov ticketingu a HR a robím funkcie naprieč celou platformou.",
-      de: "Unternehmensplattform mit neun Modulen, vom Projektmanagement bis zum Lager. Ich arbeite vor allem am Projektmanagement, habe große Teile der Module Ticketing und HR geschrieben und baue Funktionen in der ganzen Plattform.",
-      cs: "Firemní platforma s devíti moduly, od projektového řízení po sklad. Hlavně pracuji na projektovém řízení, napsal jsem velkou část modulů ticketingu a HR a dělám funkce napříč celou platformou.",
-      hu: "Üzleti platform kilenc modullal, a projektmenedzsmenttől a raktárig. Főleg a projektmenedzsmenten dolgozom, a ticketing és a HR modul nagy részét én írtam, és az egész platformon készítek funkciókat.",
+      en: "Business platform with nine modules. I mainly work on the project management module, and I wrote large parts of the ticketing and HR modules.",
+      sk: "Firemná platforma s deviatimi modulmi. Pracujem hlavne na module projektového riadenia a napísal som veľkú časť modulov ticketingu a HR.",
+      de: "Unternehmensplattform mit neun Modulen. Ich arbeite vor allem am Projektmanagement-Modul und habe große Teile der Module Ticketing und HR geschrieben.",
+      cs: "Firemní platforma s devíti moduly. Pracuji hlavně na modulu projektového řízení a napsal jsem velkou část modulů ticketingu a HR.",
+      hu: "Üzleti platform kilenc modullal. Főleg a projektmenedzsment-modulon dolgozom, és a ticketing és a HR modul nagy részét én írtam.",
     },
     description: [
       {
@@ -37,11 +37,11 @@ export const caseStudies: CaseStudy[] = [
         hu: "A Core3 egy moduláris üzleti platform Elixirben és Phoenix LiveView-ban. A moduljai lefedik a projektmenedzsmentet, a ticketinget, a HR-t, a jelenlétet, a pénzügyeket, a CRM-et, a munkavállalói juttatásokat, a tervezést és a raktárt, egy közös magra építve beállításokkal, kereséssel és jogosultságokkal. Egy 8 fős fejlesztőcsapatban dolgozom rajta.",
       },
       {
-        en: "I joined in February 2025 as an Elixir developer and have worked in every module since. Project management is my main area, I wrote large parts of the ticketing and HR modules, and I also build features for attendance, finance, CRM and the shared core.",
-        sk: "Nastúpil som vo februári 2025 ako vývojár v Elixire a odvtedy som pracoval vo všetkých moduloch. Mojou hlavnou oblasťou je projektové riadenie, napísal som veľkú časť modulov ticketingu a HR a robím aj funkcie pre dochádzku, financie, CRM a spoločné jadro.",
-        de: "Ich bin im Februar 2025 als Elixir-Entwickler eingestiegen und habe seitdem in allen Modulen gearbeitet. Das Projektmanagement ist mein Hauptbereich, große Teile der Module Ticketing und HR habe ich geschrieben, und ich baue auch Funktionen für Anwesenheit, Finanzen, CRM und den gemeinsamen Kern.",
-        cs: "Nastoupil jsem v únoru 2025 jako vývojář v Elixiru a od té doby jsem pracoval ve všech modulech. Mou hlavní oblastí je projektové řízení, napsal jsem velkou část modulů ticketingu a HR a dělám i funkce pro docházku, finance, CRM a společné jádro.",
-        hu: "2025 februárjában kezdtem Elixir-fejlesztőként, és azóta minden modulban dolgoztam. A fő területem a projektmenedzsment, a ticketing és a HR modul nagy részét én írtam, és a jelenléthez, a pénzügyekhez, a CRM-hez és a közös maghoz is készítek funkciókat.",
+        en: "I joined in February 2025 as an Elixir developer and have worked in every module since. The project management module is my main area, I wrote large parts of the ticketing and HR modules, and I also build features for attendance, finance, CRM and the shared core.",
+        sk: "Nastúpil som vo februári 2025 ako vývojár v Elixire a odvtedy som pracoval vo všetkých moduloch. Mojou hlavnou oblasťou je modul projektového riadenia, napísal som veľkú časť modulov ticketingu a HR a robím aj funkcie pre dochádzku, financie, CRM a spoločné jadro.",
+        de: "Ich bin im Februar 2025 als Elixir-Entwickler eingestiegen und habe seitdem in allen Modulen gearbeitet. Das Projektmanagement-Modul ist mein Hauptbereich, große Teile der Module Ticketing und HR habe ich geschrieben, und ich baue auch Funktionen für Anwesenheit, Finanzen, CRM und den gemeinsamen Kern.",
+        cs: "Nastoupil jsem v únoru 2025 jako vývojář v Elixiru a od té doby jsem pracoval ve všech modulech. Mou hlavní oblastí je modul projektového řízení, napsal jsem velkou část modulů ticketingu a HR a dělám i funkce pro docházku, finance, CRM a společné jádro.",
+        hu: "2025 februárjában kezdtem Elixir-fejlesztőként, és azóta minden modulban dolgoztam. A fő területem a projektmenedzsment-modul, a ticketing és a HR modul nagy részét én írtam, és a jelenléthez, a pénzügyekhez, a CRM-hez és a közös maghoz is készítek funkciókat.",
       },
     ],
     facts: [
@@ -57,11 +57,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     contributions: [
       {
-        en: "Project management, my main area, where I am the second largest contributor: kanban boards with drag and drop and status rules, task permissions for creators, assignees and project leads, Scrum and Waterfall workflows, the task detail drawer, project spaces and activity feeds",
-        sk: "Projektové riadenie, moja hlavná oblasť, kde som druhý najväčší prispievateľ: kanban tabule s drag and drop a pravidlami stavov, oprávnenia úloh pre autorov, riešiteľov a vedúcich projektov, workflow Scrum a Waterfall, detail úlohy, projektové priestory a prehľady aktivít",
-        de: "Projektmanagement, mein Hauptbereich, in dem ich der zweitgrößte Beitragende bin: Kanban-Boards mit Drag and Drop und Statusregeln, Aufgabenrechte für Ersteller, Zuständige und Projektleiter, Scrum- und Wasserfall-Abläufe, die Aufgabendetails, Projektbereiche und Aktivitätsfeeds",
-        cs: "Projektové řízení, moje hlavní oblast, kde jsem druhý největší přispěvatel: kanban tabule s drag and drop a pravidly stavů, oprávnění úkolů pro autory, řešitele a vedoucí projektů, workflow Scrum a Waterfall, detail úkolu, projektové prostory a přehledy aktivit",
-        hu: "Projektmenedzsment, a fő területem, ahol a második legtöbbet hozzájáruló fejlesztő vagyok: kanban táblák drag and droppal és státuszszabályokkal, feladatjogosultságok a létrehozónak, a felelősnek és a projektvezetőnek, Scrum és Waterfall munkafolyamatok, a feladat részletei, projektterek és aktivitásfolyamok",
+        en: "Project management module, my main area: kanban boards with drag and drop and status rules, task permissions for creators, assignees and project leads, Scrum and Waterfall workflows, the task detail drawer, project spaces and activity feeds",
+        sk: "Modul projektového riadenia, moja hlavná oblasť: kanban tabule s drag and drop a pravidlami stavov, oprávnenia úloh pre autorov, riešiteľov a vedúcich projektov, workflow Scrum a Waterfall, detail úlohy, projektové priestory a prehľady aktivít",
+        de: "Projektmanagement-Modul, mein Hauptbereich: Kanban-Boards mit Drag and Drop und Statusregeln, Aufgabenrechte für Ersteller, Zuständige und Projektleiter, Scrum- und Wasserfall-Abläufe, die Aufgabendetails, Projektbereiche und Aktivitätsfeeds",
+        cs: "Modul projektového řízení, moje hlavní oblast: kanban tabule s drag and drop a pravidly stavů, oprávnění úkolů pro autory, řešitele a vedoucí projektů, workflow Scrum a Waterfall, detail úkolu, projektové prostory a přehledy aktivit",
+        hu: "Projektmenedzsment-modul, a fő területem: kanban táblák drag and droppal és státuszszabályokkal, feladatjogosultságok a létrehozónak, a felelősnek és a projektvezetőnek, Scrum és Waterfall munkafolyamatok, a feladat részletei, projektterek és aktivitásfolyamok",
       },
       {
         en: "Ticketing, where I wrote the largest share: ticket types and statuses, the service desk, a form for new tickets, assignment, a watchlist and rich-text comments that update live",
@@ -71,11 +71,11 @@ export const caseStudies: CaseStudy[] = [
         hu: "Ticketing, amelynek a legnagyobb részét én írtam: jegytípusok és státuszok, az ügyfélszolgálat, űrlap új jegyekhez, hozzárendelés, figyelőlista és élőben frissülő, formázott szöveges kommentek",
       },
       {
-        en: "HR, where I am the second largest contributor: payroll and time sheet approvals with steps you can go back to, employee funds created from approved payroll, contract validation and end-to-end tests for the approvals",
-        sk: "HR, kde som druhý najväčší prispievateľ: schvaľovanie miezd a výkazov s krokmi, ku ktorým sa dá vrátiť, zamestnanecké fondy vytvárané zo schválených miezd, validácia zmlúv a end-to-end testy schvaľovania",
-        de: "HR, wo ich der zweitgrößte Beitragende bin: Freigaben für Lohnabrechnungen und Stundenzettel mit Schritten, zu denen man zurückkehren kann, Mitarbeiterfonds aus freigegebenen Abrechnungen, Vertragsprüfung und End-to-End-Tests für die Freigaben",
-        cs: "HR, kde jsem druhý největší přispěvatel: schvalování mezd a výkazů s kroky, ke kterým se lze vrátit, zaměstnanecké fondy vytvářené ze schválených mezd, validace smluv a end-to-end testy schvalování",
-        hu: "HR, ahol a második legtöbbet hozzájáruló fejlesztő vagyok: bér- és munkaidő-jóváhagyások visszaléphető lépésekkel, a jóváhagyott bérből létrejövő munkavállalói alapok, szerződésellenőrzés és end-to-end tesztek a jóváhagyásokhoz",
+        en: "HR, where I wrote a large part: payroll and time sheet approvals with steps you can go back to, employee funds created from approved payroll, contract validation and end-to-end tests for the approvals",
+        sk: "HR, kde som napísal veľkú časť: schvaľovanie miezd a výkazov s krokmi, ku ktorým sa dá vrátiť, zamestnanecké fondy vytvárané zo schválených miezd, validácia zmlúv a end-to-end testy schvaľovania",
+        de: "HR, das ich zu großen Teilen geschrieben habe: Freigaben für Lohnabrechnungen und Stundenzettel mit Schritten, zu denen man zurückkehren kann, Mitarbeiterfonds aus freigegebenen Abrechnungen, Vertragsprüfung und End-to-End-Tests für die Freigaben",
+        cs: "HR, kde jsem napsal velkou část: schvalování mezd a výkazů s kroky, ke kterým se lze vrátit, zaměstnanecké fondy vytvářené ze schválených mezd, validace smluv a end-to-end testy schvalování",
+        hu: "HR, amelynek nagy részét én írtam: bér- és munkaidő-jóváhagyások visszaléphető lépésekkel, a jóváhagyott bérből létrejövő munkavállalói alapok, szerződésellenőrzés és end-to-end tesztek a jóváhagyásokhoz",
       },
       {
         en: "Attendance, finance and CRM: home office planning by month and team, invoice filters kept in the URL, drag-and-drop attachments, and links between customers, projects and cost centres",
@@ -404,11 +404,11 @@ export const caseStudies: CaseStudy[] = [
           hu: "Projektoldal a Core3-ban: projektadatok, feladatstatisztikák és egy Scrum sprint a feladataival",
         },
         caption: {
-          en: "Project management, my main area: a project's details and task statistics above its sprints, which load their tasks when opened.",
-          sk: "Projektové riadenie, moja hlavná oblasť: detaily projektu a štatistiky úloh nad šprintami, ktoré načítajú úlohy až po otvorení.",
-          de: "Projektmanagement, mein Hauptbereich: Projektdetails und Aufgabenstatistik über den Sprints, die ihre Aufgaben erst beim Öffnen laden.",
-          cs: "Projektové řízení, moje hlavní oblast: detaily projektu a statistiky úkolů nad sprinty, které načtou úkoly až po otevření.",
-          hu: "Projektmenedzsment, a fő területem: a projekt adatai és feladatstatisztikái a sprintek fölött, amelyek csak kinyitáskor töltik be a feladataikat.",
+          en: "Project management module, my main area: a project's details and task statistics above its sprints, which load their tasks when opened.",
+          sk: "Modul projektového riadenia, moja hlavná oblasť: detaily projektu a štatistiky úloh nad šprintami, ktoré načítajú úlohy až po otvorení.",
+          de: "Projektmanagement-Modul, mein Hauptbereich: Projektdetails und Aufgabenstatistik über den Sprints, die ihre Aufgaben erst beim Öffnen laden.",
+          cs: "Modul projektového řízení, moje hlavní oblast: detaily projektu a statistiky úkolů nad sprinty, které načtou úkoly až po otevření.",
+          hu: "Projektmenedzsment-modul, a fő területem: a projekt adatai és feladatstatisztikái a sprintek fölött, amelyek csak kinyitáskor töltik be a feladataikat.",
         },
       },
       {
@@ -1585,11 +1585,11 @@ export const caseStudies: CaseStudy[] = [
     year: 2024,
     until: 2025,
     summary: {
-      en: "API for the new back-office system of an international direct-sales company. I wrote most of it and its automated tests, on top of the business logic already in the company's SQL Server database.",
-      sk: "API pre nový back-office systém medzinárodnej firmy s priamym predajom. Napísal som väčšinu z neho aj jeho automatizované testy, nad biznis logikou, ktorá už bola v databáze SQL Server.",
-      de: "API für das neue Back-Office-System eines internationalen Direktvertriebsunternehmens. Ich habe den Großteil davon und die automatisierten Tests geschrieben, aufbauend auf der Geschäftslogik, die bereits in der SQL-Server-Datenbank lag.",
-      cs: "API pro nový back-office systém mezinárodní firmy s přímým prodejem. Napsal jsem většinu z něj i jeho automatizované testy, nad byznys logikou, která už byla v databázi SQL Server.",
-      hu: "API egy nemzetközi direktértékesítő cég új back-office rendszeréhez. Nagy részét és az automatizált tesztjeit én írtam, a cég SQL Server-adatbázisában már meglévő üzleti logikára építve.",
+      en: "API for the new back-office system of an international direct-sales company. I wrote most of it and its tests, on top of logic already in SQL Server.",
+      sk: "API pre nový back-office systém medzinárodnej firmy s priamym predajom. Napísal som väčšinu z neho aj z jeho testov, nad logikou, ktorá už bola v SQL Serveri.",
+      de: "API für das neue Back-Office-System eines internationalen Direktvertriebs. Ich habe den Großteil davon und der Tests geschrieben, auf Basis der Logik im SQL Server.",
+      cs: "API pro nový back-office systém mezinárodní firmy s přímým prodejem. Napsal jsem většinu z něj i z jeho testů, nad logikou, která už byla v SQL Serveru.",
+      hu: "API egy nemzetközi közvetlen értékesítő cég új back-office rendszeréhez. A nagy részét és a tesztjeit én írtam, az SQL Serverben már meglévő logikára építve.",
     },
     description: [
       {
@@ -1872,11 +1872,11 @@ export const caseStudies: CaseStudy[] = [
     year: 2023,
     until: 2024,
     summary: {
-      en: "Daily feeds that bring products, prices and stock from suppliers into a large online retailer's data warehouse, and scripts that place the retailer's orders on supplier portals. I built feeds and ordering scripts for both.",
-      sk: "Denné feedy, ktoré prenášajú produkty, ceny a zásoby od dodávateľov do dátového skladu veľkého e-shopu, a skripty, ktoré zadávajú objednávky e-shopu na portáloch dodávateľov. Robil som feedy aj objednávacie skripty.",
-      de: "Tägliche Feeds, die Produkte, Preise und Bestände von Lieferanten in das Data Warehouse eines großen Onlinehändlers bringen, und Skripte, die die Bestellungen des Händlers in Lieferantenportalen aufgeben. Ich habe Feeds und Bestellskripte gebaut.",
-      cs: "Denní feedy, které přenášejí produkty, ceny a zásoby od dodavatelů do datového skladu velkého e-shopu, a skripty, které zadávají objednávky e-shopu na portálech dodavatelů. Dělal jsem feedy i objednávací skripty.",
-      hu: "Napi feedek, amelyek a beszállítók termékeit, árait és készleteit egy nagy webáruház adattárházába hozzák, és szkriptek, amelyek a webáruház rendeléseit leadják a beszállítói portálokon. Feedeket és rendelési szkripteket is készítettem.",
+      en: "Daily feeds that bring products, prices and stock from suppliers into a large online retailer's data warehouse, and scripts that order from suppliers.",
+      sk: "Denné feedy, ktoré prenášajú produkty, ceny a zásoby od dodávateľov do dátového skladu veľkého e-shopu, a skripty, ktoré u dodávateľov objednávajú.",
+      de: "Tägliche Feeds, die Produkte, Preise und Bestände von Lieferanten ins Data Warehouse eines großen Onlinehändlers bringen, und Skripte für Bestellungen.",
+      cs: "Denní feedy, které přenášejí produkty, ceny a zásoby od dodavatelů do datového skladu velkého e-shopu, a skripty, které u dodavatelů objednávají.",
+      hu: "Napi feedek, amelyek a beszállítók termékeit, árait és készleteit egy nagy webáruház adattárházába hozzák, és szkriptek, amelyek a beszállítóktól rendelnek.",
     },
     description: [
       {

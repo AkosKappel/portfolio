@@ -44,17 +44,17 @@ export const jobs: Job[] = [
           hu: "Céges platform projektekhez, jelenléti nyilvántartáshoz, HR-hez, CRM-hez és hibajegykezeléshez",
         },
         role: {
-          en: "Own project management, wrote large parts of the ticketing and HR modules and fixed the slow pages users had complained about",
-          sk: "Zodpovedá za projektové riadenie, napísal veľkú časť modulov ticketingu a HR a opravil pomalé stránky, na ktoré sa sťažovali používatelia",
-          de: "Verantwortlich für das Projektmanagement, große Teile der Module Ticketing und HR geschrieben, die von Nutzern beanstandeten langsamen Seiten beschleunigt",
-          cs: "Zodpovídá za projektové řízení, napsal velkou část modulů ticketingu a HR a opravil pomalé stránky, na které si stěžovali uživatelé",
-          hu: "A projektmenedzsment felelőse vagyok, a ticketing és a HR modul nagy részét én írtam, és felgyorsítottam a lassú oldalakat, amelyekre a felhasználók panaszkodtak",
+          en: "Responsible for the project management module, wrote large parts of the ticketing and HR modules and sped up the slow pages users had complained about",
+          sk: "Zodpovedá za modul projektového riadenia, napísal veľkú časť modulov ticketingu a HR a opravil pomalé stránky, na ktoré sa sťažovali používatelia",
+          de: "Verantwortlich für das Projektmanagement-Modul, große Teile der Module Ticketing und HR geschrieben, die von Nutzern beanstandeten langsamen Seiten beschleunigt",
+          cs: "Zodpovídá za modul projektového řízení, napsal velkou část modulů ticketingu a HR a opravil pomalé stránky, na které si stěžovali uživatelé",
+          hu: "A projektmenedzsment-modul felelőse vagyok, a ticketing és a HR modul nagy részét én írtam, és felgyorsítottam a lassú oldalakat, amelyekre a felhasználók panaszkodtak",
         },
         team: 8,
         highlights: [
           {
             en: "Responsible for the project management module: kanban boards with drag and drop, task permissions for creators, assignees and project leads, and Scrum and Waterfall workflows",
-            sk: "Zodpovedný za modul projektového manažmentu: kanban s drag and drop, oprávnenia k úlohám pre autorov, riešiteľov a vedúcich projektov, postupy Scrum a Waterfall",
+            sk: "Zodpovedný za modul projektového riadenia: kanban s drag and drop, oprávnenia k úlohám pre autorov, riešiteľov a vedúcich projektov, postupy Scrum a Waterfall",
             de: "Verantwortlich für das Projektmanagement-Modul: Kanban-Boards mit Drag and Drop, Aufgabenberechtigungen für Ersteller, Bearbeiter und Projektleiter sowie Scrum- und Waterfall-Workflows",
             cs: "Zodpovědný za modul projektového řízení: kanban s drag and drop, oprávnění k úkolům pro autory, řešitele a vedoucí projektů, postupy Scrum a Waterfall",
             hu: "A projektmenedzsment-modul felelőse: kanban táblák drag and droppal, feladatjogosultságok a létrehozóknak, felelősöknek és projektvezetőknek, valamint Scrum és Waterfall munkafolyamatok",
@@ -68,9 +68,9 @@ export const jobs: Job[] = [
           },
           {
             en: "Optimized the slowest pages after user complaints. Flame graphs showed that opening a project took over 2 seconds and 300+ database queries, mostly asset labels loaded one by one. Fixed the N+1 queries in PostgreSQL and MongoDB and added caching with proper invalidation. In a benchmark on generated data, a list of projects now loads in 1.3 s instead of 11.8 s",
-            sk: "Optimalizoval najpomalšie stránky po sťažnostiach používateľov. Flame grafy ukázali, že otvorenie projektu trvalo vyše 2 sekúnd a 300+ dopytov do databázy, väčšinou kvôli štítkom assetov načítavaným po jednom. Opravil som N+1 dopyty v PostgreSQL a MongoDB a pridal cache so správnou invalidáciou. V benchmarku na vygenerovaných dátach sa zoznam projektov načíta za 1,3 s namiesto 11,8 s",
+            sk: "Optimalizoval najpomalšie stránky po sťažnostiach používateľov. Flame grafy ukázali, že otvorenie projektu trvalo vyše 2 sekúnd a 300+ dopytov do databázy, väčšinou kvôli štítkom assetov načítavaným po jednom. Opravil N+1 dopyty v PostgreSQL a MongoDB a pridal cache so správnou invalidáciou. V benchmarku na vygenerovaných dátach sa zoznam projektov načíta za 1,3 s namiesto 11,8 s",
             de: "Die langsamsten Seiten nach Beschwerden von Nutzern optimiert. Flame Graphs zeigten, dass das Öffnen eines Projekts über 2 Sekunden und 300+ Datenbankabfragen brauchte, meist für einzeln geladene Asset-Labels. N+1-Abfragen in PostgreSQL und MongoDB behoben und Caching mit sauberer Invalidierung ergänzt. In einem Benchmark mit generierten Daten lädt eine Projektliste jetzt in 1,3 s statt 11,8 s",
-            cs: "Optimalizoval nejpomalejší stránky po stížnostech uživatelů. Flame grafy ukázaly, že otevření projektu trvalo přes 2 sekundy a 300+ dotazů do databáze, většinou kvůli štítkům assetů načítaným po jednom. Opravil jsem N+1 dotazy v PostgreSQL a MongoDB a přidal cache se správnou invalidací. V benchmarku na vygenerovaných datech se seznam projektů načte za 1,3 s místo 11,8 s",
+            cs: "Optimalizoval nejpomalejší stránky po stížnostech uživatelů. Flame grafy ukázaly, že otevření projektu trvalo přes 2 sekundy a 300+ dotazů do databáze, většinou kvůli štítkům assetů načítaným po jednom. Opravil N+1 dotazy v PostgreSQL a MongoDB a přidal cache se správnou invalidací. V benchmarku na vygenerovaných datech se seznam projektů načte za 1,3 s místo 11,8 s",
             hu: "Felhasználói panaszok után optimalizáltam a leglassabb oldalakat. A flame graphok megmutatták, hogy egy projekt megnyitása több mint 2 másodpercig tartott és 300+ adatbázis-lekérdezést futtatott, főleg az egyenként betöltött asset-címkék miatt. Kijavítottam az N+1 lekérdezéseket PostgreSQL-ben és MongoDB-ben, és gyorsítótárazást vezettem be megfelelő invalidálással. Egy generált adatokon futtatott mérésben a projektlista 11,8 s helyett 1,3 s alatt töltődik be",
           },
           {
@@ -189,20 +189,13 @@ export const jobs: Job[] = [
           hu: "White-label hűségprogram-platform tagoknak szóló alkalmazással és partnerportállal",
         },
         role: {
-          en: "Took over the member app and the partner portal from a colleague and now maintains both",
+          en: "Took over the member app and the partner portal from a colleague and am now their main maintainer",
           sk: "Prevzal aplikáciu pre členov a partnerský portál od kolegu a stal sa ich hlavným správcom",
           de: "Mitglieder-App und Partnerportal von einem Kollegen übernommen, heute hauptverantwortlich für beide",
           cs: "Převzal aplikaci pro členy a partnerský portál od kolegy a stal se jejich hlavním správcem",
           hu: "Egy kollégától vettem át a tagi alkalmazást és a partnerportált, ma én vagyok a fő karbantartójuk",
         },
         highlights: [
-          {
-            en: "Took over the project from a colleague as its main maintainer",
-            sk: "Prevzal projekt po kolegovi ako jeho hlavný správca",
-            de: "Das Projekt von einem Kollegen übernommen und seitdem hauptverantwortlich weitergeführt",
-            cs: "Převzal projekt po kolegovi jako jeho hlavní správce",
-            hu: "Egy kollégától vettem át a projektet, azóta én vagyok a fő karbantartója",
-          },
           {
             en: "Member app in Kotlin Multiplatform: an offer catalogue filtered by partner, tag and place, and favourite offers",
             sk: "Aplikácia pre členov v Kotlin Multiplatform: katalóg ponúk s filtrami podľa partnera, štítku a miesta a obľúbené ponuky",
@@ -331,11 +324,11 @@ export const jobs: Job[] = [
           hu: "Belső dashboard egy nagyvállalati ügyfél adatfolyamatainak monitorozására",
         },
         role: {
-          en: "Built the frontend so that a new data section is just a new route",
-          sk: "Postavil frontend tak, aby nová dátová sekcia bola len nová routa",
-          de: "Das Frontend so gebaut, dass ein neuer Datenbereich nur eine neue Route ist",
-          cs: "Postavil frontend tak, aby nová datová sekce byla jen nová routa",
-          hu: "Úgy építettem fel a frontendet, hogy egy új adatszekció csak egy új route legyen",
+          en: "Built the frontend, from the data grid to the monitoring of pipeline runs",
+          sk: "Vytvoril frontend, od dátovej tabuľky až po monitorovanie behov pipeline",
+          de: "Das Frontend gebaut, von der Datentabelle bis zur Überwachung der Pipeline-Läufe",
+          cs: "Vytvořil frontend, od datové tabulky až po monitorování běhů pipeline",
+          hu: "Én készítettem a frontendet, az adattáblától a pipeline-futások felügyeletéig",
         },
         team: 3,
         highlights: [
@@ -404,11 +397,11 @@ export const jobs: Job[] = [
           hu: "TypeScript, Node.js és Express",
         },
         role: {
-          en: "Wrote most of the new API and its 200+ automated tests",
-          sk: "Napísal väčšinu nového API a jeho 200+ automatizovaných testov",
-          de: "Den Großteil der neuen API und ihre über 200 automatisierten Tests geschrieben",
-          cs: "Napsal většinu nového API a jeho 200+ automatizovaných testů",
-          hu: "Az új API nagy részét és a több mint 200 automatizált tesztjét én írtam",
+          en: "Wrote most of the new API and its automated tests",
+          sk: "Napísal väčšinu nového API a jeho automatizovaných testov",
+          de: "Den Großteil der neuen API und ihrer automatisierten Tests geschrieben",
+          cs: "Napsal většinu nového API a jeho automatizovaných testů",
+          hu: "Az új API és az automatizált tesztjei nagy részét én írtam",
         },
         highlights: [
           {
