@@ -42,7 +42,7 @@ import { SectionNav } from "@/components/ui/section-nav";
 import { StackList, TechLink, TechLogo } from "@/components/ui/tech-badge";
 import { getCaseStudy } from "@/content/case-studies";
 import { allProjects, getProject } from "@/content/projects";
-import { pick } from "@/content/types";
+import { type Project, pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { absoluteUrl, alternates } from "@/lib/metadata";
@@ -426,30 +426,44 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
         className="mt-20 grid gap-4 border-t border-line pt-8 sm:grid-cols-2 print:hidden"
       >
         {previous ? (
-          <Link href={`/projects/${previous.slug}`} className="group">
-            <span className="inline-flex items-center gap-1 text-sm text-muted">
-              <ArrowLeft aria-hidden size={14} />
-              {t("previous")}
-            </span>
-            <span className="block font-display text-2xl font-semibold group-hover:text-accent">
-              {previous.title}
-            </span>
-          </Link>
+          <PagerLink project={previous} label={t("previous")} />
         ) : (
-          <span />
+          <span className="max-sm:hidden" />
         )}
-        {next ? (
-          <Link href={`/projects/${next.slug}`} className="group sm:text-right">
-            <span className="inline-flex items-center gap-1 text-sm text-muted">
-              {t("next")}
-              <ArrowRight aria-hidden size={14} />
-            </span>
-            <span className="block font-display text-2xl font-semibold group-hover:text-accent">
-              {next.title}
-            </span>
-          </Link>
-        ) : null}
+        {next ? <PagerLink project={next} label={t("next")} isNext /> : null}
       </nav>
     </Page>
+  );
+}
+
+/** The neighbouring project with its picture, which grows into the main one when followed. */
+function PagerLink({
+  project,
+  label,
+  isNext = false,
+}: {
+  project: Project;
+  label: string;
+  isNext?: boolean;
+}) {
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      className={`group flex items-center gap-4 ${isNext ? "sm:flex-row-reverse sm:text-right" : ""}`}
+    >
+      <div className="w-28 shrink-0 sm:w-36">
+        <ProjectMedia project={project} sizes="9rem" />
+      </div>
+      <span className="min-w-0">
+        <span className="inline-flex items-center gap-1 text-sm text-muted">
+          {isNext ? null : <ArrowLeft aria-hidden size={14} />}
+          {label}
+          {isNext ? <ArrowRight aria-hidden size={14} /> : null}
+        </span>
+        <span className="block font-display text-xl font-semibold group-hover:text-accent sm:text-2xl">
+          {project.title}
+        </span>
+      </span>
+    </Link>
   );
 }
