@@ -53,7 +53,7 @@ export function NavLinks({
               onClick={onNavigate}
               prefetch={menu ? false : undefined}
               aria-current={active ? "page" : undefined}
-              className="relative flex items-center gap-3 whitespace-nowrap rounded-md px-3 py-2 lg:px-2 xl:px-3 text-[0.95rem] text-muted transition-colors hover:bg-accent-soft hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-ink"
+              className="relative flex items-center gap-3 whitespace-nowrap rounded-md px-3 py-2 text-[0.95rem] lg:px-1.5 lg:text-sm xl:px-2.5 xl:text-[0.95rem] text-muted transition-colors hover:bg-accent-soft hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-ink"
             >
               {menu ? <Icon aria-hidden size={18} className="shrink-0" /> : null}
               {t(item.key)}
@@ -61,7 +61,7 @@ export function NavLinks({
                 // A named view transition element, so the underline slides between pages.
                 <span
                   aria-hidden
-                  className="absolute inset-x-3 -bottom-[13px] lg:inset-x-2 xl:inset-x-3 hidden h-0.5 bg-accent [view-transition-name:nav-indicator] lg:block"
+                  className="absolute inset-x-1.5 -bottom-[14px] hidden xl:inset-x-2.5 xl:-bottom-[13px] h-0.5 bg-accent [view-transition-name:nav-indicator] lg:block"
                 />
               ) : null}
             </Link>
