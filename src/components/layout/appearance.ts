@@ -57,10 +57,19 @@ function savedTheme(): Theme {
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+/** Colours the browser's own bar on phones like the page, whichever theme is chosen. */
+function syncBrowserBar() {
+  const { backgroundColor } = getComputedStyle(document.body);
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+    meta.content = backgroundColor;
+  }
+}
+
 function apply(theme: Theme, palette: Palette, animate: boolean) {
   const update = () => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.palette = palette;
+    syncBrowserBar();
     for (const listener of listeners) listener();
   };
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -89,7 +98,10 @@ export function setPalette(theme: Theme, palette: Palette) {
  * attributes the head script set on the first load. Puts them back before paint.
  */
 export function restoreAppearance() {
-  if (document.documentElement.dataset.theme) return;
+  if (document.documentElement.dataset.theme) {
+    syncBrowserBar();
+    return;
+  }
   const theme = savedTheme();
   apply(theme, savedPalette(theme), false);
 }
