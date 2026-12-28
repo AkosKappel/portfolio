@@ -163,6 +163,7 @@ export function ProjectArchive({
   logos: Record<string, LogoRef>;
 }) {
   const t = useTranslations("projects");
+  const tCommon = useTranslations("common");
   const locale = useLocale();
   // The real browser path (with the locale prefix), for history updates.
   const pathname = usePathname();
@@ -195,8 +196,8 @@ export function ProjectArchive({
     // Native history updates change the filters without a server round trip.
     replaceUrl(next ? `${pathname}?${next}` : pathname);
   };
-
   const setParam = (key: string, value: string) => setParams({ [key]: value });
+
   const table = useTable({
     features,
     columns,
@@ -217,10 +218,10 @@ export function ProjectArchive({
 
   return (
     <div>
-      <div className="grid gap-4 rounded-2xl border border-line bg-surface p-4">
       <Suspense>
         <SearchWatcher />
       </Suspense>
+      <div className="grid gap-4 rounded-2xl border border-line bg-surface p-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-0 flex-1 basis-64">
             <label htmlFor={searchId} className="sr-only">
@@ -386,7 +387,7 @@ export function ProjectArchive({
                     </Link>
                   </th>
                   <td className="py-3 pr-4 whitespace-nowrap text-muted">
-                    {projectYears(project)}
+                    {projectYears(project, tCommon("present"))}
                   </td>
                   <td className="py-3 pr-4 text-muted">
                     {project.areas.map((value) => t(`areas.${value}`)).join(", ")}

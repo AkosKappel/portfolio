@@ -1,14 +1,15 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, ViewTransition } from "react";
 import { type ProjectSummary, pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { yearRange } from "@/lib/format";
 import { ProjectPlaceholder } from "./project-placeholder";
 
-export function projectYears(project: ProjectSummary) {
-  return yearRange(project.year, project.until);
+/** "2024", "2024 – 2026", or "2025 – now" with the translated word for now. */
+export function projectYears(project: ProjectSummary, now: string) {
+  return yearRange(project.year, project.ongoing ? now : project.until);
 }
 
 export function ProjectMedia({
@@ -70,6 +71,7 @@ export function ProjectCard({
   sizes?: string;
 }) {
   const locale = useLocale();
+  const t = useTranslations("common");
   const Heading = headingLevel;
   return (
     <article className="group relative flex flex-col">
@@ -88,7 +90,7 @@ export function ProjectCard({
             />
           </Link>
         </Heading>
-        <p className="shrink-0 text-sm text-muted">{projectYears(project)}</p>
+        <p className="shrink-0 text-sm text-muted">{projectYears(project, t("present"))}</p>
       </div>
       <p className="mt-1.5 text-muted">{pick(project.summary, locale)}</p>
       {stack}

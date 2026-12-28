@@ -31,7 +31,9 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
     <Page>
       <PageHeader title={t("title")} lead={t("lead")} />
       {/* Only this page needs these messages on the client. */}
-      <NextIntlClientProvider messages={{ projects: messages.projects }}>
+      <NextIntlClientProvider
+        messages={{ projects: messages.projects, common: { present: messages.common.present } }}
+      >
         <ProjectArchive
           projects={allProjects.map(toSummary)}
           logos={Object.fromEntries(

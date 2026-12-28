@@ -57,6 +57,6 @@ export function formatDuration(
     .join(" ");
 }
 
-export function yearRange(start: number, end?: number) {
+export function yearRange(start: number, end?: number | string) {
   return end && end !== start ? `${start} – ${end}` : `${start}`;
 }

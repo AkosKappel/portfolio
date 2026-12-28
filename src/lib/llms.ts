@@ -83,7 +83,7 @@ const decisions = (items: { title: Text; text: Text }[] | undefined) =>
 export function buildProjectMarkdown(project: Project) {
   const facts = [
     `Page: ${projectUrl(project)}`,
-    `When: ${yearRange(project.year, project.until)}, ${project.kind} project`,
+    `When: ${yearRange(project.year, project.ongoing ? "now" : project.until)}, ${project.kind} project`,
     project.role && `Role: ${t(project.role)}`,
     `Stack: ${project.stack.join(", ")}`,
     project.versions?.length && `Versions: ${project.versions.join(", ")}`,
@@ -186,7 +186,7 @@ export function buildLlmsFullTxt() {
     ].filter(Boolean);
     // Some roles already end with a period ("…, PhD.").
     const role = project.role ? ` Role: ${t(project.role).replace(/\.$/, "")}.` : "";
-    return `### ${project.title} (${yearRange(project.year, project.until)}, ${project.kind})\n\n${t(project.summary)}${role}\n\nStack: ${project.stack.join(", ")}\n\n${links.join("\n")}`;
+    return `### ${project.title} (${yearRange(project.year, project.ongoing ? "now" : project.until)}, ${project.kind})\n\n${t(project.summary)}${role}\n\nStack: ${project.stack.join(", ")}\n\n${links.join("\n")}`;
   });
 
   // "How I got here" retells the Experience and Education sections below, and the file has to

@@ -51,6 +51,8 @@ export type Project = {
   year: number;
   /** Last year of work, when the project ran over several years or was rebuilt. */
   until?: number;
+  /** Still in progress, shown as "2025 – now". */
+  ongoing?: boolean;
   role?: Text;
   stack: string[];
   repoUrl?: string;
@@ -81,7 +83,7 @@ export type Project = {
 /** The fields cards and the archive need; keeps the client payload small. */
 export type ProjectSummary = Pick<
   Project,
-  "slug" | "title" | "summary" | "kind" | "areas" | "year" | "until" | "stack" | "image"
+  "slug" | "title" | "summary" | "kind" | "areas" | "year" | "until" | "ongoing" | "stack" | "image"
 >;
 
 export function toSummary({
@@ -92,10 +94,11 @@ export function toSummary({
   areas,
   year,
   until,
+  ongoing,
   stack,
   image,
 }: Project): ProjectSummary {
-  return { slug, title, summary, kind, areas, year, until, stack, image };
+  return { slug, title, summary, kind, areas, year, until, ongoing, stack, image };
 }
 
 export type WorkItem = {
@@ -134,7 +137,7 @@ export type CaseStudy = {
   title?: string;
   /** Filters on the projects page besides "work"; "web" when left out. */
   areas?: ProjectArea[];
-  /** First and last year of work, for the projects page; no `until` while it continues. */
+  /** First and last year of work, for the projects page. */
   year: number;
   until?: number;
   /** Card image on the projects page. */

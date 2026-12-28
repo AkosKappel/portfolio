@@ -1583,6 +1583,7 @@ export const caseStudies: CaseStudy[] = [
       },
     },
     year: 2024,
+    until: 2025,
     summary: {
       en: "API for the new back-office system of an international direct-sales company. I wrote most of it and its automated tests, on top of the business logic already in the company's SQL Server database.",
       sk: "API pre nový back-office systém medzinárodnej firmy s priamym predajom. Napísal som väčšinu z neho aj jeho automatizované testy, nad biznis logikou, ktorá už bola v databáze SQL Server.",
@@ -2161,7 +2162,7 @@ export function getCaseStudy(id: string) {
  * The project page adds the parts only a case study has (facts, modules, contributions, measurements).
  */
 export const workProjects: Project[] = caseStudies.map((study) => {
-  const { item } = getCaseStudy(study.id) as NonNullable<ReturnType<typeof getCaseStudy>>;
+  const { item, job } = getCaseStudy(study.id) as NonNullable<ReturnType<typeof getCaseStudy>>;
   return {
     slug: study.id,
     title: study.title ?? item.name.en,
@@ -2176,6 +2177,7 @@ export const workProjects: Project[] = caseStudies.map((study) => {
     areas: ["work", ...(study.areas ?? ["web"])],
     year: study.year,
     until: study.until,
+    ongoing: !study.until && !job.end,
     role: item.role,
     stack: item.stack,
     websiteUrl: item.url,

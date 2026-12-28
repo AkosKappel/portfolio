@@ -317,8 +317,8 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               anchor={tCommon("anchor")}
             />
           </div>
-          <dl className="grid content-start gap-5 border-t border-line pt-5 lg:sticky lg:top-24 lg:self-start lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-            <Fact label={t("when")}>{projectYears(project)}</Fact>
+          <dl className="grid content-start gap-5 border-t border-line pt-5 lg:sticky lg:top-36 lg:self-start lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            <Fact label={t("when")}>{projectYears(project, tCommon("present"))}</Fact>
             <Fact label={t("type")}>{t(`kinds.${project.kind}`)}</Fact>
             {work ? <Fact label={tWork("company")}>{work.job.company}</Fact> : null}
             {project.role ? (
