@@ -27,6 +27,8 @@ export function ContactForm() {
       if (first) document.getElementById(`contact-${first.name}`)?.focus();
     },
     onSubmit: async ({ value, formApi }) => {
+      // Cleared first, so that a second failure is announced again.
+      setStatus(null);
       try {
         const result = await sendMessage(value);
         setStatus(result);
