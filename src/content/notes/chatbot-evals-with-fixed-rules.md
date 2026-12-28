@@ -3,6 +3,7 @@ title: Grading my portfolio chatbot with fixed rules instead of an AI judge
 summary: How a weekly eval suite of plain regular expressions checks a chat that runs on free model tiers, including attacks, languages and rate limits.
 date: 2026-12-14
 tags: AI, evals, LLM, testing
+project: portfolio-assistant
 draft: false
 ---
 

@@ -3,6 +3,7 @@ title: Why we kept Kotlin Multiplatform for mobile but rewrote the web app in Re
 summary: Compose Multiplatform shared one codebase across Android, iOS and the web, and the web version is the one we moved to React. What did not work in the browser, and what replaced it.
 date: 2026-12-14
 tags: Kotlin Multiplatform, Compose Multiplatform, React, TanStack
+project: wydo
 draft: false
 ---
 

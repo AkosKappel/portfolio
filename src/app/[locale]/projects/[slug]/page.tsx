@@ -14,6 +14,7 @@ import {
   ListChecks,
   MousePointerClick,
   Network,
+  NotebookPen,
   RefreshCw,
   Scale,
   Sparkles,
@@ -46,6 +47,7 @@ import { type Project, pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { absoluteUrl, alternates } from "@/lib/metadata";
+import { notes } from "@/lib/notes";
 import { breadcrumbs, projectData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
@@ -80,6 +82,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
   const tWork = await getTranslations("experience");
   // Work projects also have a case study: the job, my part in it and its own sections.
   const work = getCaseStudy(project.slug);
+  const projectNotes = notes.filter((note) => note.project === project.slug);
 
   // The sections below in page order; links appear only for those this project has.
   const sections = [
@@ -109,6 +112,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
     { id: "measured", title: tWork("measured"), Icon: Gauge, shown: work?.study.measurements },
     { id: "lessons", title: t("lessons"), Icon: Lightbulb, shown: project.lessons?.length },
     { id: "changelog", title: t("changelog"), Icon: RefreshCw, shown: project.changelog?.length },
+    { id: "notes", title: tNav("notes"), Icon: NotebookPen, shown: projectNotes.length },
     { id: "comparison", title: t("comparison"), Icon: Columns2, shown: project.comparison },
     { id: "gallery", title: t("gallery"), Icon: Images, shown: project.gallery?.length },
   ].filter((section) => section.shown);
@@ -316,6 +320,30 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               Icon={RefreshCw}
               anchor={tCommon("anchor")}
             />
+            {projectNotes.length ? (
+              <DetailSection
+                id="notes"
+                title={tNav("notes")}
+                Icon={NotebookPen}
+                anchor={tCommon("anchor")}
+              >
+                <ul className="mt-4 grid gap-4">
+                  {projectNotes.map((note) => (
+                    <li key={note.slug} lang="en">
+                      <Link
+                        href={`/notes/${note.slug}`}
+                        className="hover-lift block rounded-xl border border-line bg-surface p-5"
+                      >
+                        <span className="block font-display text-xl font-semibold">
+                          {note.title}
+                        </span>
+                        <span className="mt-2 block text-muted">{note.summary}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </DetailSection>
+            ) : null}
           </div>
           <dl className="grid content-start gap-5 border-t border-line pt-5 lg:sticky lg:top-36 lg:self-start lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             <Fact label={t("when")}>{projectYears(project, tCommon("present"))}</Fact>

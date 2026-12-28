@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ReadingProgress } from "@/components/ui/back-to-top";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Page } from "@/components/ui/page";
+import { getProject } from "@/content/projects";
 import { getPathname, Link } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { lastModified } from "@/lib/last-modified";
@@ -43,6 +44,8 @@ export default async function NotePage({ params }: PageProps<"/[locale]/notes/[s
   if (!note) notFound();
   const t = await getTranslations("notes");
   const tNav = await getTranslations("nav");
+  const tProjects = await getTranslations("projects");
+  const project = note.project ? getProject(note.project) : undefined;
   const url = absoluteUrl(routing.defaultLocale, `/notes/${slug}`);
 
   return (
@@ -77,6 +80,15 @@ export default async function NotePage({ params }: PageProps<"/[locale]/notes/[s
           <p className="mt-4 text-sm text-muted">
             {t("published")} <time dateTime={note.date}>{formatNoteDate(note.date)}</time>
             {note.draft ? ` · ${t("draft")}` : null}
+            {project ? (
+              <>
+                {" · "}
+                {tProjects("columns.title")}:{" "}
+                <Link href={`/projects/${project.slug}`} className="link">
+                  {project.title}
+                </Link>
+              </>
+            ) : null}
           </p>
         </header>
         <div

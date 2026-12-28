@@ -3,6 +3,7 @@ title: Moving my self-hosted apps from Tailscale Funnel to Cloudflare Tunnels
 summary: Why one Tailscale sidecar per app worked until I wanted my own domain, how one Cloudflare Tunnel per app replaced it, and what the move cost my users.
 date: 2026-12-14
 tags: self-hosting, Docker, Cloudflare, Tailscale
+project: home-server
 draft: false
 ---
 

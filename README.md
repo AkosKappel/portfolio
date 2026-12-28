@@ -218,7 +218,7 @@ Add an entry to `src/content/case-studies.ts` whose `id` matches a work item in 
 
 ### Adding a note
 
-Create `src/content/notes/<slug>.md` with a front matter block (`title`, a one-sentence `summary`, `date` as `YYYY-MM-DD`, comma-separated `tags` and `draft: true`) and the body in Markdown, starting at `##`. Raw HTML in a note is shown as text. Drafts appear in development and on preview deployments with a "Draft" mark; set `draft: false` to publish one on https://akoskappel.dev. The list, the page, the feed at `/notes/rss.xml`, the sitemap entry, the `llms.txt` line and the Markdown version at `/notes/<slug>.md` follow from the file. Notes are written in English only: the page exists in every language with translated interface text, and its canonical URL is the English one.
+Create `src/content/notes/<slug>.md` with a front matter block (`title`, a one-sentence `summary`, `date` as `YYYY-MM-DD`, comma-separated `tags`, `draft: true` and optionally `project` with the slug of the project it is about, so the two pages link to each other) and the body in Markdown, starting at `##`. Raw HTML in a note is shown as text. Drafts appear in development and on preview deployments with a "Draft" mark; set `draft: false` to publish one on https://akoskappel.dev. The list, the page, the feed at `/notes/rss.xml`, the sitemap entry, the `llms.txt` line and the Markdown version at `/notes/<slug>.md` follow from the file. Notes are written in English only: the page exists in every language with translated interface text, and its canonical URL is the English one.
 
 ## CV
 

@@ -410,8 +410,19 @@ test("CV viewer shows the PDF, or page images on touch screens", async ({ page, 
   }
 });
 
+test("a project and the note about it link to each other", async ({ page }) => {
+  await page.goto("/sk/projects/core3");
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: /^Profile, fix, measure again/ })
+    .click();
+  await expect(page).toHaveURL(/\/sk\/notes\/profile-fix-measure-again$/);
+  await page.getByRole("main").getByRole("link", { name: "Core3", exact: true }).click();
+  await expect(page).toHaveURL(/\/sk\/projects\/core3$/);
+});
+
 test("project pages link to each of their sections", async ({ page }) => {
-  for (const path of ["/projects/pokedex", "/projects/core3"]) {
+  for (const path of ["/projects/pokedex", "/projects/core3", "/projects/home-server"]) {
     await page.goto(path);
     const links = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
     const linked = await links.evaluateAll((items) =>

@@ -10,6 +10,8 @@ export type Note = {
   /** `YYYY-MM-DD` it was published. */
   date: string;
   tags: string[];
+  /** Slug of the project it is about, which links back to it. */
+  project?: string;
   /** Shown in development and on preview deployments only, until the owner has reviewed it. */
   draft: boolean;
   markdown: string;
@@ -41,6 +43,7 @@ export function parseNote(slug: string, source: string): Note {
       .split(",")
       .map((tag: string) => tag.trim())
       .filter(Boolean),
+    project: fields.project,
     draft: fields.draft === "true",
     markdown: match[2].trim(),
   };

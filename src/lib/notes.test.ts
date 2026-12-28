@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { allProjects } from "../content/projects";
 import { formatNoteDate, notes, parseNote, renderNote } from "./notes";
 
 const source = `---
@@ -53,6 +54,11 @@ describe("renderNote", () => {
 });
 
 describe("notes", () => {
+  it("name an existing project, so its page can link them", () => {
+    const slugs = allProjects.map((project) => project.slug);
+    for (const note of notes) if (note.project) expect(slugs, note.slug).toContain(note.project);
+  });
+
   it("are sorted newest first with unique slugs", () => {
     expect(notes.map((note) => note.date)).toEqual(
       [...notes.map((note) => note.date)].sort().reverse(),

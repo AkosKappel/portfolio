@@ -3,6 +3,7 @@ title: Profile, fix, measure again: speeding up slow pages in a Phoenix LiveView
 summary: How flame graphs, batched queries and a benchmark rerun on old commits made the slowest screens of a business platform several times faster, and showed what got slower.
 date: 2026-12-14
 tags: Elixir, Phoenix, performance, PostgreSQL, MongoDB
+project: core3
 draft: false
 ---
 
