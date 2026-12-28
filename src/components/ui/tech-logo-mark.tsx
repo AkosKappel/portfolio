@@ -1,5 +1,6 @@
 /** A resolved logo without its path data, small enough to pass to client components. */
-export type LogoRef = { kind: "path"; id: string; color?: string } | { kind: "image"; src: string };
+export type LogoRef =
+  { kind: "path"; href: string; color?: string } | { kind: "image"; src: string };
 
 export function LogoMark({ logo, className = "size-3.5" }: { logo: LogoRef; className?: string }) {
   if (logo.kind === "image") {
@@ -14,7 +15,7 @@ export function LogoMark({ logo, className = "size-3.5" }: { logo: LogoRef; clas
       style={{ fill: logo.color ?? "currentColor" }}
       aria-hidden
     >
-      <use href={`/tech-icons.svg#${logo.id}`} />
+      <use href={logo.href} />
     </svg>
   );
 }

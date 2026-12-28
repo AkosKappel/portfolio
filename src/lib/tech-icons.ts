@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { type TechIcon, techIcons, techLinks } from "./tech-icons.data";
 
 /** Logos whose brand is not in Simple Icons, kept as files in public/icons. */
@@ -72,6 +73,16 @@ export type ResolvedIcon =
 /** Element id of a logo in the `/tech-icons.svg` sprite. */
 export function iconId(name: string) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
+const spriteVersion = createHash("sha256")
+  .update(JSON.stringify(techIcons))
+  .digest("hex")
+  .slice(0, 8);
+
+/** Address of a logo. The version keeps browsers from using a cached sprite without new logos. */
+export function iconHref(id: string) {
+  return `/tech-icons.svg?v=${spriteVersion}#${id}`;
 }
 
 /** Brands whose Simple Icons colour is plain black although their logo is known in colour. */

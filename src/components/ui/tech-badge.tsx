@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { techIcon, techUrl } from "@/lib/tech-icons";
+import { iconHref, techIcon, techUrl } from "@/lib/tech-icons";
 import { LogoMark, type LogoRef } from "./tech-logo-mark";
 
 export function TechLogo({ name, className }: { name: string; className?: string }) {
@@ -12,7 +12,9 @@ export function TechLogo({ name, className }: { name: string; className?: string
 export function logoRef(name: string): LogoRef | undefined {
   const icon = techIcon(name);
   if (!icon) return undefined;
-  return icon.kind === "image" ? icon : { kind: "path", id: icon.id, color: icon.color };
+  return icon.kind === "image"
+    ? icon
+    : { kind: "path", href: iconHref(icon.id), color: icon.color };
 }
 
 /** Links a technology to its official site in a new tab; plain content if the site is unknown. */
