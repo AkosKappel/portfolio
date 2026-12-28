@@ -90,6 +90,45 @@ test("language switcher keeps the current page", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Všetky projekty" })).toBeVisible();
 });
 
+test("links to the English version do not go through a redirect", async ({ page }) => {
+  await page.goto("/sk/projects/fakeshop");
+  await expect(page.locator("header a[hreflang=en]")).toHaveAttribute("href", "/projects/fakeshop");
+});
+
+test("the header fits the screen in every language", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the navigation bar is only on wide screens");
+  for (const locale of ["", "/sk", "/de", "/cs", "/hu"]) {
+    await page.goto(`${locale}/education`);
+    for (const width of [1024, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `${locale || "/en"} at ${width}px`).toBe(0);
+    }
+  }
+});
+
+test("section links stay on screen and mark the section being read", async ({ page }) => {
+  await page.goto("/projects/core3");
+  const link = page
+    .getByRole("navigation", { name: "On this page" })
+    .getByRole("link", { name: "Lessons learned" });
+  await link.click();
+  await expect(link).toHaveAttribute("aria-current", "true");
+  await expect(link).toBeInViewport();
+});
+
+test("the Projects link in the header clears the filters", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the navigation bar is only on wide screens");
+  await page.goto("/projects?q=phoenix&view=table");
+  await expect(page.getByLabel("Search projects")).toHaveValue("phoenix");
+  await page.getByRole("banner").getByRole("link", { name: "Projects", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page.getByLabel("Search projects")).toHaveValue("");
+  await expect(page.getByRole("table")).toBeHidden();
+});
+
 test("project search tolerates typos and keeps state in the URL", async ({ page }) => {
   await page.goto("/projects");
   const total = await page.getByText(/^\d+ projects$/).textContent();
@@ -135,6 +174,16 @@ test("skills link to the projects that use them", async ({ page }) => {
   await page.getByRole("link", { name: /^Elixir \(/ }).click();
   await expect(page).toHaveURL(/\/projects\?q=Elixir/);
   await expect(page.getByRole("main").getByRole("heading", { level: 2 }).first()).toBeVisible();
+});
+
+test("ongoing projects show the translated word for now", async ({ page }) => {
+  for (const [path, years] of [
+    ["/projects?q=Core3", "2025 – now"],
+    ["/de/projects?q=Core3", "2025 – heute"],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole("main").getByText(years)).toBeVisible();
+  }
 });
 
 test("project cards open their case study", async ({ page }) => {
