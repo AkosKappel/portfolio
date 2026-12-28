@@ -315,6 +315,50 @@
   }
 }
 
+/*
+  A native select whose open list looks like the site's other menus. Browsers that cannot
+  style the list yet show their own.
+*/
+@utility select-menu {
+  appearance: none;
+
+  @supports (appearance: base-select) {
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+
+    align-items: center;
+
+    /* The button already has its own arrow. */
+    &::picker-icon {
+      display: none;
+    }
+
+    &::picker(select) {
+      @apply my-2 rounded-xl border border-line bg-surface p-1.5 text-ink shadow-lg;
+      /* Opens downwards unless it does not fit there, not towards the side with more room. */
+      position-try-order: normal;
+    }
+
+    & option {
+      @apply flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm -outline-offset-2;
+    }
+
+    & option:is(:hover, :focus-visible) {
+      @apply bg-accent-soft text-accent;
+    }
+
+    & option:checked {
+      @apply font-medium;
+    }
+
+    & option::checkmark {
+      @apply order-1 ml-auto text-accent;
+    }
+  }
+}
+
 /* A row of links that scrolls sideways and fades out at both ends instead of showing a scrollbar. */
 .section-row {
   scrollbar-width: none;

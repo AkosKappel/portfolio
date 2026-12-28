@@ -250,7 +250,7 @@ export function ProjectArchive({
                 id={`${searchId}-sort`}
                 value={fromSorting(sorting)}
                 onChange={(event) => setParam("sort", event.target.value)}
-                className="h-10 cursor-pointer appearance-none rounded-full border border-line bg-paper pr-9 pl-4 text-sm text-ink hover:border-accent focus:border-accent focus:outline-none"
+                className="select-menu peer h-10 min-w-40 cursor-pointer rounded-full border border-line bg-paper pr-9 pl-4 text-sm text-ink hover:border-accent focus:border-accent focus:outline-none"
               >
                 {sortOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -261,7 +261,7 @@ export function ProjectArchive({
               <ChevronDown
                 aria-hidden
                 size={16}
-                className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted"
+                className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted transition-transform peer-open:rotate-180"
               />
             </div>
           </div>
