@@ -60,7 +60,7 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             // The chat's voice input needs the microphone; nothing else on the site does.
-            value: "camera=(), microphone=(self), geolocation=(), interest-cohort=()",
+            value: "camera=(), microphone=(self), geolocation=()",
           },
         ],
       },
