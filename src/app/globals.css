@@ -315,6 +315,18 @@
   }
 }
 
+/* A row of links that scrolls sideways and fades out at both ends instead of showing a scrollbar. */
+.section-row {
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 1.25rem,
+    #000 calc(100% - 1.25rem),
+    transparent
+  );
+}
+
 /* Markdown notes, rendered as plain HTML elements (src/lib/notes.ts). */
 .note-body {
   @apply space-y-5 text-lg leading-relaxed;

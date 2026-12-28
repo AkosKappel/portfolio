@@ -493,7 +493,6 @@ function CvSection({
 }) {
   return (
     <section
-      id={`section-${id}`}
       aria-labelledby={id}
       className="mb-14 border-t border-line pt-8 first-of-type:border-t-0 first-of-type:pt-0"
     >
