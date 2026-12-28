@@ -1,6 +1,13 @@
 # Portfolio: agent guide
 
-Personal portfolio and CV of Ákos Kappel at https://akoskappel.dev. Next.js (App Router) with next-intl, Tailwind CSS 4, Biome, Vitest and Playwright, deployed on Vercel. The README describes the architecture and how to add content; read it before larger changes.
+Personal portfolio and CV of Ákos Kappel at https://akoskappel.dev. Next.js (App Router) with next-intl, Tailwind CSS 4, Biome, Vitest and Playwright, deployed on Vercel. [docs/](docs/README.md) describes the site; read what your task touches:
+
+- structure, rendering, budgets, tests: [ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- texts, projects, notes, the CV: [CONTENT.md](docs/CONTENT.md)
+- look, themes, motion: [DESIGN.md](docs/DESIGN.md)
+- endpoints and the chat's Worker: [API.md](docs/API.md)
+- settings, releases, scheduled jobs: [OPERATIONS.md](docs/OPERATIONS.md)
+- undoing or questioning a choice: [DECISIONS.md](docs/DECISIONS.md)
 
 ## Before writing code
 
@@ -34,10 +41,14 @@ Personal portfolio and CV of Ákos Kappel at https://akoskappel.dev. Next.js (Ap
 
 To see the chat locally, start the dev server with `NEXT_PUBLIC_ASSISTANT_URL=https://assistant.test` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA`, the values CI uses. Stop every server and browser you start, and delete the screenshots and reports you make.
 
+## Documentation
+
+Update the affected file in `docs/` in the same commit as the change: a new page or feature in `FEATURES.md`, a choice with a reason in `DECISIONS.md`, a bug that teaches something in `BUGS.md`. Keep the files short, link instead of repeating, and leave the README to what a visitor needs.
+
 ## Git
 
 - Small, focused commits with imperative messages.
-- Work on the long-lived `preview` branch, never on `main`: a push to `main` deploys https://akoskappel.dev without waiting for CI. Pushing `preview` deploys https://preview.akoskappel.dev (see the README). Promote with `git push origin preview:main` only after the owner has approved that release on the preview.
+- Work on the long-lived `preview` branch, never on `main`: a push to `main` deploys https://akoskappel.dev without waiting for CI. Pushing `preview` deploys https://preview.akoskappel.dev ([releasing](docs/OPERATIONS.md#releasing)). Promote with `git push origin preview:main` only after the owner has approved that release on the preview.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

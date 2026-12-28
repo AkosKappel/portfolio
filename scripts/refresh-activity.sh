@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Refreshes the activity page with the work sources that GitHub Actions cannot reach (the
 # IGT repositories and the IGT GitLab behind the VPN) and pushes the data. Runs weekly on
-# the home server from a systemd user timer (scripts/systemd/, see the README).
+# the home server from a systemd user timer (scripts/systemd/, see docs/OPERATIONS.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
