@@ -292,22 +292,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </ul>
       </section>
 
-      <section aria-labelledby="workflow" className="mt-24 border-t border-line pt-14">
-        <h2 id="workflow" className="text-3xl font-semibold sm:text-4xl">
-          {t("workflow")}
-        </h2>
-        <p className="mt-3 max-w-2xl text-muted">{t("workflowLead")}</p>
-        <WorkflowShowcase
-          steps={site.workflow.map((step) => ({
-            id: step.id,
-            title: pick(step.title, locale),
-            text: pick(step.text, locale),
-          }))}
-          pauseLabel={t("workflowPause")}
-          playLabel={t("workflowPlay")}
-        />
-      </section>
-
       <section
         aria-labelledby="current-work"
         className="mt-24 grid gap-8 border-t border-line pt-14 lg:grid-cols-[1fr_2fr]"
@@ -369,6 +353,22 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="workflow" className="mt-24 border-t border-line pt-14">
+        <h2 id="workflow" className="text-3xl font-semibold sm:text-4xl">
+          {t("workflow")}
+        </h2>
+        <p className="mt-3 max-w-2xl text-muted">{t("workflowLead")}</p>
+        <WorkflowShowcase
+          steps={site.workflow.map((step) => ({
+            id: step.id,
+            title: pick(step.title, locale),
+            text: pick(step.text, locale),
+          }))}
+          pauseLabel={t("workflowPause")}
+          playLabel={t("workflowPlay")}
+        />
       </section>
 
       <ActivityCard locale={locale} />
