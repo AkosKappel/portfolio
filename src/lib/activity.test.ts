@@ -16,8 +16,8 @@ import {
 const data: ActivityData = {
   generatedAt: "2026-10-16",
   sources: [
-    { id: "github", label: "GitHub", kind: "personal" },
-    { id: "work", label: "Work", kind: "work" },
+    { id: "github", label: "GitHub" },
+    { id: "work", label: "Work" },
   ],
   days: {
     "2026-10-10": { github: { commits: 2 } },
@@ -151,7 +151,7 @@ describe("languageYears", () => {
   it("gives a slot to a language that filled a year, ahead of a bigger total", () => {
     const sample: ActivityData = {
       ...data,
-      sources: [{ id: "github", label: "GitHub", kind: "personal" }],
+      sources: [{ id: "github", label: "GitHub" }],
       languages: { github: { "2020": { "C++": 1 }, "2026": { TypeScript: 50, JavaScript: 4 } } },
     };
     expect(chartLanguages(sample, 2)).toEqual(["TypeScript", "C++"]);
@@ -160,7 +160,7 @@ describe("languageYears", () => {
   it("shows variants under one name", () => {
     const sample: ActivityData = {
       ...data,
-      sources: [{ id: "github", label: "GitHub", kind: "personal" }],
+      sources: [{ id: "github", label: "GitHub" }],
       languages: { github: { "2023": { Python: 1, "Jupyter Notebook": 3 } } },
     };
     expect(languageYears(sample, ["github"]).rows[0].shares).toEqual([1]);

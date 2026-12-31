@@ -11,7 +11,7 @@ export const categories = [
 export type Category = (typeof categories)[number];
 export type Counts = Partial<Record<Category, number>>;
 
-export type ActivitySource = { id: string; label: string; kind: "personal" | "work" };
+export type ActivitySource = { id: string; label: string };
 
 /** The shape of `src/content/activity.json`, written by `scripts/activity.mts`. */
 export type ActivityData = {

@@ -238,20 +238,11 @@
   },
   "activity": {
     "title": "Aktivita",
-    "description": "Kalendár mojej osobnej aj pracovnej programátorskej aktivity z GitHubu, GitLabu a firemných repozitárov, s jazykmi, zmenenými riadkami a časom commitov.",
-    "lead": "Moje commity, code review a pull requesty z osobných projektov aj z práce v jednom kalendári, ktorý sa aktualizuje každý týždeň. Pracovné zdroje ukazujú iba počty za deň, nikdy názvy projektov. Vyberte obdobie alebo zdroj a uvidíte, aké jazyky používam a kedy zvyčajne commitujem.",
+    "description": "Kalendár mojej programátorskej aktivity na GitHube a GitLabe, s jazykmi, zmenenými riadkami a časom commitov.",
+    "lead": "Moje commity, code review a pull requesty z GitHubu a GitLabu v jednom kalendári, ktorý sa aktualizuje každý týždeň. Ukazuje iba počty za deň, nikdy názvy projektov. Vyberte obdobie alebo zdroj a uvidíte, aké jazyky používam a kedy zvyčajne commitujem.",
     "range": "Obdobie",
     "lastYear": "Posledných 12 mesiacov",
     "sources": "Zdroje",
-    "presets": {
-      "all": "Všetko",
-      "personal": "Osobné",
-      "work": "Práca"
-    },
-    "kinds": {
-      "personal": "osobné",
-      "work": "práca"
-    },
     "total": "{total} {count, plural, one {príspevok} few {príspevky} other {príspevkov}} {period}",
     "inLastYear": "za posledných 12 mesiacov",
     "inYear": "v roku {year}",
@@ -288,12 +279,12 @@
       "comments": "{count, plural, one {# komentár} few {# komentáre} other {# komentárov}}",
       "other": "{count, plural, one {# ďalší príspevok} few {# ďalšie príspevky} other {# ďalších príspevkov}}"
     },
-    "updated": "Aktualizované {date}, každý týždeň z API GitHubu a GitLabu a z mojich lokálnych pracovných repozitárov. Každá platforma počíta príspevky trochu inak, takže súčty sú približné.",
+    "updated": "Aktualizované {date}, každý týždeň z API GitHubu a GitLabu a z lokálnych klonov repozitárov. Každá platforma počíta príspevky trochu inak, takže súčty sú približné.",
     "pattern": {
       "title": "Kedy commitujem",
       "summary": "Najrušnejší deň je {weekday} a najrušnejšia hodina okolo {hour}:00. {weekend} % commitov pripadá na víkendy a {evening} % na čas po 19:00.",
       "cell": "{weekday}, {hour}:00: {count, plural, one {# commit} few {# commity} other {# commitov}}",
-      "note": "Všetky roky, v stredoeurópskom čase. GitLab hlási iba pushe, nie časy commitov, preto tu jeho osobný účet chýba.",
+      "note": "Všetky roky, v stredoeurópskom čase.",
       "empty": "Pre tieto zdroje nie sú údaje o commitoch."
     },
     "languages": {
@@ -305,7 +296,7 @@
       "year": "Rok",
       "note": {
         "commits": "Každý commit sa ráta raz, rozdelený podľa riadkov, ktoré zmenil v jednotlivých jazykoch. Príbuzné jazyky majú spoločnú farbu: notebooky sa rátajú ako Python, šablóny Blade ako PHP a HTML spolu s CSS.",
-        "lines": "Pridané plus odstránené riadky. Pre pracovné repozitáre presne; GitHub hlási riadky iba za celý commit, preto sú rozdelené podľa jazykov repozitára a zahŕňajú aj časť konfiguračných súborov. Commity nad 5 000 riadkov (generovaný alebo importovaný kód) sa nerátajú. Príbuzné jazyky majú spoločnú farbu."
+        "lines": "Pridané plus odstránené riadky. Pre GitLab presne; GitHub hlási riadky iba za celý commit, preto sú rozdelené podľa jazykov repozitára a zahŕňajú aj časť konfiguračných súborov. Commity nad 5 000 riadkov (generovaný alebo importovaný kód) sa nerátajú. Príbuzné jazyky majú spoločnú farbu."
       },
       "summary": "Od roku {from}: {commits, plural, one {# commit} few {# commity} other {# commitov}}, {added} pridaných a {removed} odstránených riadkov.",
       "measure": "Rozdeliť podľa",
@@ -320,7 +311,7 @@
     },
     "card": {
       "title": "Aktivita",
-      "lead": "{total} {count, plural, one {príspevok} few {príspevky} other {príspevkov}} za posledných 12 mesiacov z mojej osobnej aj pracovnej aktivity na GitHube a GitLabe.",
+      "lead": "{total} {count, plural, one {príspevok} few {príspevky} other {príspevkov}} za posledných 12 mesiacov na GitHube a GitLabe.",
       "link": "Celá aktivita"
     }
   },

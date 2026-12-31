@@ -1,7 +1,7 @@
 name: Activity
 
-# Refreshes the personal sources of the activity page every week. Work sources need the
-# local clones and the company VPN, so CI keeps their data from the last local run.
+# Refreshes GitHub on the activity page every week. GitLab needs local clones and a VPN, so CI
+# keeps its data from the last run of scripts/refresh-activity.sh.
 on:
   schedule:
     - cron: "0 5 * * 1"
@@ -28,7 +28,6 @@ jobs:
       - run: pnpm activity
         env:
           GITHUB_TOKEN: ${{ secrets.ACTIVITY_GITHUB_TOKEN }}
-          GITLAB_TOKEN: ${{ secrets.ACTIVITY_GITLAB_TOKEN }}
       - name: Commit the refreshed data
         run: |
           git diff --quiet src/content/activity.json && exit 0

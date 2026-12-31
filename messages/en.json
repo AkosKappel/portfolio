@@ -238,20 +238,11 @@
   },
   "activity": {
     "title": "Activity",
-    "description": "A calendar of my personal and work coding activity from GitHub, GitLab and company repositories, with languages, lines changed and when I commit.",
-    "lead": "My commits, reviews and pull requests from personal projects and work, in one calendar that is updated every week. Work sources show only daily counts, never project names. Filter by period or source to see which languages I use and when I usually commit.",
+    "description": "A calendar of my coding activity on GitHub and GitLab, with languages, lines changed and when I commit.",
+    "lead": "My commits, reviews and pull requests from GitHub and GitLab, in one calendar that is updated every week. It shows only daily counts, never project names. Filter by period or source to see which languages I use and when I usually commit.",
     "range": "Period",
     "lastYear": "Last 12 months",
     "sources": "Sources",
-    "presets": {
-      "all": "All",
-      "personal": "Personal",
-      "work": "Work"
-    },
-    "kinds": {
-      "personal": "personal",
-      "work": "work"
-    },
     "total": "{total} {count, plural, one {contribution} other {contributions}} {period}",
     "inLastYear": "in the last 12 months",
     "inYear": "in {year}",
@@ -288,12 +279,12 @@
       "comments": "{count, plural, one {# comment} other {# comments}}",
       "other": "{count, plural, one {# other contribution} other {# other contributions}}"
     },
-    "updated": "Updated {date}, refreshed weekly from the GitHub and GitLab APIs and my local work repositories. Each platform counts contributions a little differently, so totals are approximate.",
+    "updated": "Updated {date}, refreshed weekly from the GitHub and GitLab APIs and local clones. Each platform counts contributions a little differently, so totals are approximate.",
     "pattern": {
       "title": "When I commit",
       "summary": "Most commits land on {weekday}s around {hour}:00. {weekend}% fall on weekends and {evening}% after 19:00.",
       "cell": "{weekday}, {hour}:00: {count, plural, one {# commit} other {# commits}}",
-      "note": "All years, in Central European time. GitLab only reports pushes, not commit times, so its personal account is left out here.",
+      "note": "All years, in Central European time.",
       "empty": "No commit data for these sources."
     },
     "languages": {
@@ -305,7 +296,7 @@
       "year": "Year",
       "note": {
         "commits": "Each commit counts once, split by the lines it changed per language. Related languages share a colour: notebooks count as Python, Blade templates as PHP, and HTML and CSS go together.",
-        "lines": "Lines added plus removed. Exact for work repositories; GitHub reports lines per commit only, so they are split by each repository's languages and include some configuration files. Commits over 5,000 lines (generated or imported code) are left out. Related languages share a colour."
+        "lines": "Lines added plus removed. Exact for GitLab; GitHub reports lines per commit only, so they are split by each repository's languages and include some configuration files. Commits over 5,000 lines (generated or imported code) are left out. Related languages share a colour."
       },
       "summary": "Since {from}: {commits, plural, one {# commit} other {# commits}}, {added} lines added and {removed} removed.",
       "measure": "Split by",
@@ -320,7 +311,7 @@
     },
     "card": {
       "title": "Activity",
-      "lead": "{total} {count, plural, one {contribution} other {contributions}} in the last 12 months, across my personal and work GitHub and GitLab activity.",
+      "lead": "{total} {count, plural, one {contribution} other {contributions}} in the last 12 months, on GitHub and GitLab.",
       "link": "See the full activity"
     }
   },

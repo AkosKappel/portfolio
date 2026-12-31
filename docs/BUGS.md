@@ -4,14 +4,13 @@ Known bugs, and fixed ones that teach something. Small bugs found and fixed with
 
 ## Open
 
-| Since      | Bug                                                                                                                                                                                                                      | Way out                                           |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
-| 2026-12-14 | The weekly refresh of the work activity does nothing: `scripts/refresh-activity.sh` runs only on `main`, and the checkout on the home server is now on `preview`. Personal activity is still refreshed by GitHub Actions | Let the script work in its own worktree of `main` |
+None.
 
 ## Fixed
 
 | Date       | Bug                                                                                                                            | What it teaches                                                                                  |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| 2026-12-31 | GitLab activity stopped on 2026-12-07: the weekly script ran only on `main`, and the checkout had moved to `preview`           | A scheduled job uses its own worktree, and a skipped run must not look like a success            |
 | 2026-12-28 | `/projects` showed the key `common.present` instead of "now"                                                                   | A nested `NextIntlClientProvider` replaces the outer messages. Pass every key its components use |
 | 2026-12-28 | The header was wider than a small phone in some languages                                                                      | Check the header in all languages at 320 px                                                      |
 | 2026-11-25 | Every page grew when the 404 card and the chat button were added                                                               | Next.js ships client components of the layout and the 404 page with every page                   |

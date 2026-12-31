@@ -238,20 +238,11 @@
   },
   "activity": {
     "title": "Aktivitás",
-    "description": "Saját és munkahelyi fejlesztői aktivitásom naptára a GitHubról, a GitLabről és céges repozitóriumokból, nyelvekkel, módosított sorokkal és a commitok idejével.",
-    "lead": "A saját projektjeim és a munkám commitjai, review-i és pull requestjei egy naptárban, amely hetente frissül. A munkahelyi források csak napi számokat mutatnak, projektneveket soha. Szűrjön időszakra vagy forrásra, és láthatja, milyen nyelveket használok és mikor szoktam commitolni.",
+    "description": "Fejlesztői aktivitásom naptára a GitHubon és a GitLaben, nyelvekkel, módosított sorokkal és a commitok idejével.",
+    "lead": "A GitHubon és a GitLaben készült commitjaim, review-im és pull requestjeim egy naptárban, amely hetente frissül. Csak napi számokat mutat, projektneveket soha. Szűrjön időszakra vagy forrásra, és láthatja, milyen nyelveket használok és mikor szoktam commitolni.",
     "range": "Időszak",
     "lastYear": "Elmúlt 12 hónap",
     "sources": "Források",
-    "presets": {
-      "all": "Mind",
-      "personal": "Saját",
-      "work": "Munkahelyi"
-    },
-    "kinds": {
-      "personal": "saját",
-      "work": "munkahelyi"
-    },
     "total": "{total} {count, plural, one {hozzájárulás} other {hozzájárulás}} {period}",
     "inLastYear": "az elmúlt 12 hónapban",
     "inYear": "{year} során",
@@ -288,12 +279,12 @@
       "comments": "{count, plural, one {# hozzászólás} other {# hozzászólás}}",
       "other": "{count, plural, one {# egyéb hozzájárulás} other {# egyéb hozzájárulás}}"
     },
-    "updated": "Frissítve: {date}, hetente a GitHub és a GitLab API-jából, valamint a helyi munkahelyi repozitóriumaimból. Minden platform kicsit másképp számolja a hozzájárulásokat, ezért az összegek közelítőek.",
+    "updated": "Frissítve: {date}, hetente a GitHub és a GitLab API-jából, valamint a repozitóriumok helyi klónjaiból. Minden platform kicsit másképp számolja a hozzájárulásokat, ezért az összegek közelítőek.",
     "pattern": {
       "title": "Mikor commitolok",
       "summary": "A legaktívabb nap: {weekday}, a legaktívabb óra {hour}:00 körül. A commitok {weekend}%-a esik hétvégére, {evening}%-a 19:00 utánra.",
       "cell": "{weekday}, {hour}:00: {count, plural, one {# commit} other {# commit}}",
-      "note": "Minden év, közép-európai idő szerint. A GitLab csak a pusht jelzi, a commitok idejét nem, ezért a saját GitLab-fiókom itt nem szerepel.",
+      "note": "Minden év, közép-európai idő szerint.",
       "empty": "Ezekhez a forrásokhoz nincs commitadat."
     },
     "languages": {
@@ -305,7 +296,7 @@
       "year": "Év",
       "note": {
         "commits": "Minden commit egyszer számít, nyelvenként az általa módosított sorok szerint felosztva. A rokon nyelvek közös színt kapnak: a notebookok Pythonnak, a Blade-sablonok PHP-nak számítanak, a HTML és a CSS együtt szerepel.",
-        "lines": "Hozzáadott és törölt sorok összesen. A munkahelyi repozitóriumoknál pontos; a GitHub csak commitonként adja meg a sorokat, ezért a repozitórium nyelvei szerint vannak felosztva, és néhány konfigurációs fájlt is tartalmaznak. Az 5000 sornál nagyobb commitok (generált vagy importált kód) nem számítanak bele. A rokon nyelvek közös színt kapnak."
+        "lines": "Hozzáadott és törölt sorok összesen. A GitLabnél pontos; a GitHub csak commitonként adja meg a sorokat, ezért a repozitórium nyelvei szerint vannak felosztva, és néhány konfigurációs fájlt is tartalmaznak. Az 5000 sornál nagyobb commitok (generált vagy importált kód) nem számítanak bele. A rokon nyelvek közös színt kapnak."
       },
       "summary": "{from} óta: {commits, plural, one {# commit} other {# commit}}, {added} hozzáadott és {removed} törölt sor.",
       "measure": "Felosztás",
@@ -320,7 +311,7 @@
     },
     "card": {
       "title": "Aktivitás",
-      "lead": "{total} {count, plural, one {hozzájárulás} other {hozzájárulás}} az elmúlt 12 hónapban, a saját és munkahelyi GitHub- és GitLab-aktivitásomból.",
+      "lead": "{total} {count, plural, one {hozzájárulás} other {hozzájárulás}} az elmúlt 12 hónapban a GitHubon és a GitLaben.",
       "link": "A teljes aktivitás megtekintése"
     }
   },

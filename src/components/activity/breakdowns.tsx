@@ -1,5 +1,4 @@
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import { type ActivityData, type Category, categories, type summarize } from "@/lib/activity";
 import { Bars } from "./bars";
 
@@ -73,17 +72,7 @@ export function Breakdowns({
             .filter((source) => sourceIds.includes(source.id) && summary.bySource[source.id])
             .map((source) => ({
               key: source.id,
-              label:
-                source.kind === "work" ? (
-                  <Link
-                    href={`/experience#${source.id}`}
-                    className="underline-offset-4 hover:underline"
-                  >
-                    {source.label}
-                  </Link>
-                ) : (
-                  source.label
-                ),
+              label: source.label,
               value: summary.bySource[source.id],
             }))}
           max={max(Object.values(summary.bySource))}

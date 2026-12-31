@@ -69,3 +69,7 @@ Newest last. A changed decision keeps its entry and points to the one that repla
 ## DEC-17: Documentation in `docs/`
 
 2026-12-28, owner. The same structure as Movie Night and Vesper. The README is for visitors, `docs/` for working on the site. The backlog stays local.
+
+## DEC-18: Activity by platform, not by work and personal
+
+2026-12-31, owner. The page showed too clearly when I work on my job and when on my own projects. All GitLab accounts and work repositories are one source, also in the public data file.

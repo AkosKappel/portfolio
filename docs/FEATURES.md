@@ -37,7 +37,7 @@ Ctrl K, ⌘K or the search button opens pages, projects and sections, switches t
 
 ## Activity
 
-One calendar of personal and work contributions from GitHub, GitLab and local work repositories, with filters, streaks, commit times and languages per year. The data holds only counts, never names ([where it comes from](OPERATIONS.md#activity-data)).
+One calendar of contributions from GitHub and GitLab, with filters, streaks, commit times and languages per year. The data holds only counts, never names ([where it comes from](OPERATIONS.md#activity-data)).
 
 ## Notes
 

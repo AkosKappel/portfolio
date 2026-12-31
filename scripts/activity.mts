@@ -5,9 +5,9 @@
  * or issue names.
  *
  * Tokens come from .env.local: GITHUB_TOKEN (falls back to the gh CLI login), GITLAB_TOKEN and
- * IGT_GITLAB_TOKEN (read_api scope). A collector without its token is skipped; a source whose
- * collector fails keeps its previous data, so old jobs without access stay in the history. The
- * same goes for a missing clone folder, which lets CI refresh the personal sources alone.
+ * IGT_GITLAB_TOKEN (read_api scope). A source is replaced only when all of its collectors
+ * succeed. Without a token or a clone folder it keeps its previous data, which lets CI refresh
+ * GitHub alone.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -20,20 +20,14 @@ type Collector =
   | { type: "gitlab"; host: string; tokenEnv: string; commits?: boolean }
   | { type: "git"; path: string };
 
-/** Source ids match the job ids on the experience page. */
+/** The file is public, so GitLab is one source: it does not tell work and personal activity apart. */
 const sources: (ActivitySource & { collectors: Collector[] })[] = [
-  { id: "github", label: "GitHub", kind: "personal", collectors: [{ type: "github" }] },
+  { id: "github", label: "GitHub", collectors: [{ type: "github" }] },
   {
     id: "gitlab",
     label: "GitLab",
-    kind: "personal",
-    collectors: [{ type: "gitlab", host: "gitlab.com", tokenEnv: "GITLAB_TOKEN" }],
-  },
-  {
-    id: "igt-systems",
-    label: "IGT Systems",
-    kind: "work",
     collectors: [
+      { type: "gitlab", host: "gitlab.com", tokenEnv: "GITLAB_TOKEN" },
       { type: "git", path: "../IGT-systems" },
       {
         type: "gitlab",
@@ -41,14 +35,9 @@ const sources: (ActivitySource & { collectors: Collector[] })[] = [
         tokenEnv: "IGT_GITLAB_TOKEN",
         commits: false,
       },
+      { type: "git", path: "../Svarba" },
+      { type: "git", path: "../SoftPoint" },
     ],
-  },
-  { id: "svarba", label: "Švarba", kind: "work", collectors: [{ type: "git", path: "../Svarba" }] },
-  {
-    id: "softpoint",
-    label: "SoftPoint",
-    kind: "work",
-    collectors: [{ type: "git", path: "../SoftPoint" }],
   },
 ];
 
@@ -447,10 +436,11 @@ for (const { collectors, ...source } of sources) {
     if (previous.lines?.[source.id]) lines[source.id] = previous.lines[source.id];
   };
   try {
-    const results = (await Promise.all(collectors.map(collect))).filter(
-      (result) => result !== null,
-    );
-    if (!results.length) {
+    const collected = await Promise.all(collectors.map(collect));
+    const results = collected.filter((result) => result !== null);
+    // A partial result would erase what the missing collectors found before.
+    if (results.length < collected.length) {
+      console.warn(`${source.label}: kept previous data`);
       keepEverything();
       continue;
     }
@@ -499,7 +489,7 @@ for (const { collectors, ...source } of sources) {
 
 const used = sources
   .filter((source) => Object.values(days).some((day) => day[source.id]))
-  .map(({ id, label, kind }) => ({ id, label, kind }));
+  .map(({ id, label }) => ({ id, label }));
 const dates = Object.keys(days).sort();
 const jsonLines = (record: Record<string, unknown>) =>
   Object.entries(record)

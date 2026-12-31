@@ -70,26 +70,25 @@ This works only when `main` has nothing that `preview` lacks. The weekly job com
 
 ## Continuous integration
 
-| Workflow                                      | Runs                                          | Does                                                 |
-| --------------------------------------------- | --------------------------------------------- | ---------------------------------------------------- |
-| [CI](../.github/workflows/ci.yml)             | Pushes to `main` and `preview`, pull requests | Lint, types, unit, browser and Lighthouse checks     |
-| [Activity](../.github/workflows/activity.yml) | Mondays                                       | Refreshes personal activity and commits it to `main` |
-| [Links](../.github/workflows/links.yml)       | Mondays                                       | Checks external links, only warns                    |
-| [IndexNow](../.github/workflows/indexnow.yml) | After a production deployment                 | Sends the sitemap's addresses to search engines      |
+| Workflow                                      | Runs                                          | Does                                               |
+| --------------------------------------------- | --------------------------------------------- | -------------------------------------------------- |
+| [CI](../.github/workflows/ci.yml)             | Pushes to `main` and `preview`, pull requests | Lint, types, unit, browser and Lighthouse checks   |
+| [Activity](../.github/workflows/activity.yml) | Mondays                                       | Refreshes GitHub activity and commits it to `main` |
+| [Links](../.github/workflows/links.yml)       | Mondays                                       | Checks external links, only warns                  |
+| [IndexNow](../.github/workflows/indexnow.yml) | After a production deployment                 | Sends the sitemap's addresses to search engines    |
 
 Dependabot proposes updates of packages every week and of actions every month.
 
 ## Activity data
 
-`pnpm activity` writes `src/content/activity.json`. The file is public, so it holds only counts, never names of repositories or projects. A source without its token or folder keeps its previous data.
+`pnpm activity` writes `src/content/activity.json`. The file is public, so it holds only counts, never names of repositories or projects. A source is replaced only when everything it needs is there; otherwise it keeps its previous data.
 
-| Source                                   | Needs                                                           | Refreshed by                                                                                |
-| ---------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| GitHub                                   | `GITHUB_TOKEN` or the `gh` login                                | GitHub Actions, with the secret `ACTIVITY_GITHUB_TOKEN` (`read:user`, `repo`)               |
-| gitlab.com                               | `GITLAB_TOKEN` (`read_api`)                                     | GitHub Actions, with the secret `ACTIVITY_GITLAB_TOKEN`                                     |
-| Work repositories and the company GitLab | Clones beside this folder, `IGT_GITLAB_TOKEN` (`read_api`), VPN | A timer on the home server, Mondays at 08:00. It [does nothing at the moment](BUGS.md#open) |
+| Source                                      | Needs                                                                              | Refreshed by                                                                  |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| GitHub                                      | `GITHUB_TOKEN` or the `gh` login                                                   | GitHub Actions, with the secret `ACTIVITY_GITHUB_TOKEN` (`read:user`, `repo`) |
+| GitLab (all accounts and work repositories) | Clones beside this folder, `GITLAB_TOKEN` and `IGT_GITLAB_TOKEN` (`read_api`), VPN | A timer on the home server, Mondays at 08:00                                  |
 
-The timer runs `scripts/refresh-activity.sh`, which pushes only the data to `main` and skips the run when anything else is unpushed. To install it:
+The timer runs `scripts/refresh-activity.sh`, which works in a temporary worktree of `main` and pushes only the data. To install it:
 
 ```bash
 systemctl --user link ~/projects/portfolio/scripts/systemd/portfolio-activity.{service,timer}

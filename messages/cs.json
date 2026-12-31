@@ -238,20 +238,11 @@
   },
   "activity": {
     "title": "Aktivita",
-    "description": "Kalendář mé osobní i pracovní programátorské aktivity z GitHubu, GitLabu a firemních repozitářů, s jazyky, změněnými řádky a časem commitů.",
-    "lead": "Moje commity, code review a pull requesty z osobních projektů i z práce v jednom kalendáři, který se aktualizuje každý týden. Pracovní zdroje ukazují jen denní počty, nikdy názvy projektů. Vyberte období nebo zdroj a uvidíte, jaké jazyky používám a kdy obvykle commituji.",
+    "description": "Kalendář mé programátorské aktivity na GitHubu a GitLabu, s jazyky, změněnými řádky a časem commitů.",
+    "lead": "Moje commity, code review a pull requesty z GitHubu a GitLabu v jednom kalendáři, který se aktualizuje každý týden. Ukazuje jen denní počty, nikdy názvy projektů. Vyberte období nebo zdroj a uvidíte, jaké jazyky používám a kdy obvykle commituji.",
     "range": "Období",
     "lastYear": "Posledních 12 měsíců",
     "sources": "Zdroje",
-    "presets": {
-      "all": "Vše",
-      "personal": "Osobní",
-      "work": "Pracovní"
-    },
-    "kinds": {
-      "personal": "osobní",
-      "work": "pracovní"
-    },
     "total": "{total} {count, plural, one {příspěvek} few {příspěvky} other {příspěvků}} {period}",
     "inLastYear": "za posledních 12 měsíců",
     "inYear": "v roce {year}",
@@ -288,12 +279,12 @@
       "comments": "{count, plural, one {# komentář} few {# komentáře} other {# komentářů}}",
       "other": "{count, plural, one {# jiný příspěvek} few {# jiné příspěvky} other {# jiných příspěvků}}"
     },
-    "updated": "Aktualizováno {date}, každý týden z API GitHubu a GitLabu a z mých lokálních pracovních repozitářů. Každá platforma počítá příspěvky trochu jinak, takže součty jsou přibližné.",
+    "updated": "Aktualizováno {date}, každý týden z API GitHubu a GitLabu a z lokálních klonů repozitářů. Každá platforma počítá příspěvky trochu jinak, takže součty jsou přibližné.",
     "pattern": {
       "title": "Kdy commituji",
       "summary": "Nejrušnější den je {weekday} a nejrušnější hodina kolem {hour}:00. {weekend} % commitů připadá na víkendy a {evening} % na dobu po 19:00.",
       "cell": "{weekday}, {hour}:00: {count, plural, one {# commit} few {# commity} other {# commitů}}",
-      "note": "Všechny roky, ve středoevropském čase. GitLab hlásí jen pushe, ne časy commitů, proto tu osobní účet na GitLabu chybí.",
+      "note": "Všechny roky, ve středoevropském čase.",
       "empty": "Pro tyto zdroje nejsou žádná data o commitech."
     },
     "languages": {
@@ -305,7 +296,7 @@
       "year": "Rok",
       "note": {
         "commits": "Každý commit se počítá jednou, rozdělený podle řádků, které změnil v jednotlivých jazycích. Příbuzné jazyky mají společnou barvu: notebooky se počítají jako Python, šablony Blade jako PHP a HTML spolu s CSS.",
-        "lines": "Přidané plus odebrané řádky. U pracovních repozitářů přesně; GitHub hlásí řádky jen za celý commit, proto jsou rozdělené podle jazyků repozitáře a zahrnují i část konfiguračních souborů. Commity nad 5 000 řádků (generovaný nebo importovaný kód) se nepočítají. Příbuzné jazyky mají společnou barvu."
+        "lines": "Přidané plus odebrané řádky. U GitLabu přesně; GitHub hlásí řádky jen za celý commit, proto jsou rozdělené podle jazyků repozitáře a zahrnují i část konfiguračních souborů. Commity nad 5 000 řádků (generovaný nebo importovaný kód) se nepočítají. Příbuzné jazyky mají společnou barvu."
       },
       "summary": "Od roku {from}: {commits, plural, one {# commit} few {# commity} other {# commitů}}, {added} přidaných a {removed} odebraných řádků.",
       "measure": "Rozdělit podle",
@@ -320,7 +311,7 @@
     },
     "card": {
       "title": "Aktivita",
-      "lead": "{total} {count, plural, one {příspěvek} few {příspěvky} other {příspěvků}} za posledních 12 měsíců, z mé osobní i pracovní aktivity na GitHubu a GitLabu.",
+      "lead": "{total} {count, plural, one {příspěvek} few {příspěvky} other {příspěvků}} za posledních 12 měsíců na GitHubu a GitLabu.",
       "link": "Zobrazit celou aktivitu"
     }
   },
