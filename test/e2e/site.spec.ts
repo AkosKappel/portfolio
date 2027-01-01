@@ -335,6 +335,16 @@ test("switching language keeps the theme", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
+test("contact form says so when the hidden spam field stops a message", async ({ page }) => {
+  await page.goto("/contact");
+  await page.getByRole("textbox", { name: "Name" }).fill("Jane");
+  await page.getByRole("textbox", { name: "Email" }).fill("jane@example.com");
+  await page.getByRole("textbox", { name: "Message" }).fill("Hello, I would like to talk.");
+  await page.locator('input[name="website"]').fill("https://jane.example", { force: true });
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("The message could not be sent.")).toBeVisible();
+});
+
 test("contact form explains invalid fields and clears fixed ones", async ({ page }) => {
   await page.goto("/contact");
   const form = page.locator("form");

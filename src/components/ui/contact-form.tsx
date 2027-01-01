@@ -25,6 +25,9 @@ export function ContactForm() {
       const errors = formApi.state.errorMap.onChange;
       const first = fields.find(({ name }) => errors?.[name]);
       if (first) document.getElementById(`contact-${first.name}`)?.focus();
+      // Only the hidden field is filled. A browser or an extension can do that too, and then the
+      // visitor has to learn that nothing was sent.
+      else setStatus("failed");
     },
     onSubmit: async ({ value, formApi }) => {
       // Cleared first, so that a second failure is announced again.
