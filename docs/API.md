@@ -2,15 +2,15 @@
 
 ## Our own
 
-| Address                                   | Returns                                                                                                                                                   |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/api/demo-status`                        | `{ checkedAt, demos: { <slug>: "up" \| "down" } }`. A demo is up when it answers below 500 within five seconds. The CDN keeps the answer for five minutes |
-| `/commands/<language>.json`               | Entries of the command palette                                                                                                                            |
-| `/llms.txt`                               | Overview of the site for language models                                                                                                                  |
-| `/llms-full.txt`                          | The content in one file, at most 40,000 characters (tested), without e-mail or phone                                                                      |
-| `/projects/<slug>.md`, `/notes/<slug>.md` | One page as Markdown                                                                                                                                      |
-| `/notes/rss.xml`                          | Feed of the notes                                                                                                                                         |
-| `/tech-icons.svg`                         | Sprite with the technology logos                                                                                                                          |
+| Address                                   | Returns                                                                                                                                                                                                              |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/demo-status`                        | `{ checkedAt, demos: { <slug>: "up" \| "down" } }`. A demo is up when it answers below 500 within five seconds. The CDN keeps the answer for five minutes, and a request that skips it gets one at most a minute old |
+| `/commands/<language>.json`               | Entries of the command palette                                                                                                                                                                                       |
+| `/llms.txt`                               | Overview of the site for language models                                                                                                                                                                             |
+| `/llms-full.txt`                          | The content in one file, at most 40,000 characters (tested), without e-mail or phone                                                                                                                                 |
+| `/projects/<slug>.md`, `/notes/<slug>.md` | One page as Markdown                                                                                                                                                                                                 |
+| `/notes/rss.xml`                          | Feed of the notes                                                                                                                                                                                                    |
+| `/tech-icons.svg`                         | Sprite with the technology logos                                                                                                                                                                                     |
 
 All but the first are static files made at build time. The [assistant](#portfolio-assistant) and the [MCP server](https://github.com/AkosKappel/portfolio-mcp) read the `llms` and Markdown files, so moving one breaks them.
 

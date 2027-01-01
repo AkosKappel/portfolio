@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { projects } from "../content/projects";
-import { checkDemo, checkDemos } from "./demo-status";
+import { checkDemo, checkDemos, recentStatus } from "./demo-status";
 
 const answer = (status: number) => (async () => new Response(null, { status })) as typeof fetch;
 
@@ -27,5 +27,17 @@ describe("checkDemos", () => {
     const deployed = projects.filter((project) => project.liveUrl).map((p) => p.slug);
     expect(Object.keys(status).sort()).toEqual(deployed.sort());
     expect(Object.values(status)).not.toContain("down");
+  });
+});
+
+describe("recentStatus", () => {
+  it("checks the demos at most once a minute", async () => {
+    const fetcher = vi.fn(answer(200));
+    const first = await recentStatus(fetcher, 0);
+    const checks = fetcher.mock.calls.length;
+    expect(await recentStatus(fetcher, 59_999)).toBe(first);
+    expect(fetcher).toHaveBeenCalledTimes(checks);
+    await recentStatus(fetcher, 60_000);
+    expect(fetcher).toHaveBeenCalledTimes(2 * checks);
   });
 });
