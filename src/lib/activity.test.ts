@@ -7,6 +7,7 @@ import {
   categories,
   chartLanguages,
   commitHours,
+  keepEarlier,
   languageYears,
   level,
   summarize,
@@ -173,6 +174,26 @@ describe("level", () => {
     expect(level(1, [1, 2, 5])).toBe(1);
     expect(level(3, [1, 2, 5])).toBe(3);
     expect(level(50, [1, 2, 5])).toBe(4);
+  });
+});
+
+describe("keepEarlier", () => {
+  it("keeps what left GitLab's three years without losing fresh commits", () => {
+    const days: ActivityData["days"] = {
+      "2025-03-20": { work: { commits: 5 } },
+      "2025-03-22": { work: { commits: 1 } },
+    };
+    const previous = {
+      "2025-03-20": { work: { commits: 4, reviews: 2 }, github: { commits: 9 } },
+      "2025-03-21": { work: { issues: 1 } },
+      "2025-03-22": { work: { commits: 1, other: 7 } },
+    };
+    keepEarlier(days, previous, "work", "2025-03-21");
+    expect(days).toEqual({
+      "2025-03-20": { work: { commits: 5, reviews: 2 } },
+      "2025-03-21": { work: { issues: 1 } },
+      "2025-03-22": { work: { commits: 1 } },
+    });
   });
 });
 

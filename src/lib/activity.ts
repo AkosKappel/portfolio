@@ -44,6 +44,28 @@ export function addDays(isoDate: string, days: number) {
   return date.toISOString().slice(0, 10);
 }
 
+/**
+ * Adds what the last run knew about a source, up to and including the day `until`, to `days`. A
+ * day can have both: local clones reach further back than GitLab's events. Each type then keeps
+ * its higher count, so that neither loses what the other one saw.
+ */
+export function keepEarlier(
+  days: ActivityData["days"],
+  previous: ActivityData["days"],
+  sourceId: string,
+  until: string,
+) {
+  for (const [date, day] of Object.entries(previous)) {
+    if (!day[sourceId] || date > until) continue;
+    days[date] ??= {};
+    days[date][sourceId] ??= {};
+    const counts = days[date][sourceId];
+    for (const [category, count] of Object.entries(day[sourceId]) as [Category, number][]) {
+      counts[category] = Math.max(counts[category] ?? 0, count);
+    }
+  }
+}
+
 export function sum(counts: Counts) {
   return categories.reduce((total, category) => total + (counts[category] ?? 0), 0);
 }

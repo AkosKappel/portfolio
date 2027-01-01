@@ -12,7 +12,13 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { ActivityData, ActivitySource, Category, Counts } from "../src/lib/activity";
+import {
+  type ActivityData,
+  type ActivitySource,
+  type Category,
+  type Counts,
+  keepEarlier,
+} from "../src/lib/activity.ts";
 
 type Collector =
   | { type: "github" }
@@ -49,7 +55,7 @@ const today = new Date().toISOString().slice(0, 10);
 type Days = Record<string, Counts>;
 type Languages = ActivityData["languages"][string];
 type Lines = ActivityData["lines"][string];
-/** `since` is the first day the collector can see; older days are kept from the last run. */
+/** The collector sees only days after `since`; earlier ones are kept from the last run. */
 type Collected = {
   days: Days;
   since?: string;
@@ -424,13 +430,8 @@ function countsOf(date: string, sourceId: string) {
 }
 
 for (const { collectors, ...source } of sources) {
-  const keepPrevious = (before: string) => {
-    for (const [date, day] of Object.entries(previous.days)) {
-      if (day[source.id] && date < before) Object.assign(countsOf(date, source.id), day[source.id]);
-    }
-  };
   const keepEverything = () => {
-    keepPrevious(today);
+    keepEarlier(days, previous.days, source.id, today);
     if (previous.hours?.[source.id]) hours[source.id] = previous.hours[source.id];
     if (previous.languages?.[source.id]) languages[source.id] = previous.languages[source.id];
     if (previous.lines?.[source.id]) lines[source.id] = previous.lines[source.id];
@@ -478,7 +479,9 @@ for (const { collectors, ...source } of sources) {
         }
       }
     }
-    keepPrevious(results.map((result) => result.since ?? "").sort()[0]);
+    // Local clones have no `since`, but the GitLab accounts beside them do: the latest one counts.
+    const since = results.map((result) => result.since ?? "").sort();
+    keepEarlier(days, previous.days, source.id, since[since.length - 1]);
     console.log(`${source.label}: ${total} contributions collected`);
   } catch (error) {
     console.warn(`${source.label}: kept previous data (${(error as Error).message})`);
